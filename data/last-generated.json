@@ -1,18 +1,18 @@
 {
-  "slug": "pyckamil-skyfall-macos-computer-use-agent",
-  "date": "2027-01-01T15:52:52.253Z",
-  "shift": "tool",
-  "category": "tool",
-  "sourceName": "GitHub",
-  "sourceUrl": "https://github.com/PycKamil/skyfall",
+  "slug": "gemini-decision-2-frontier-decision-model",
+  "date": "2027-01-01T20:45:35.721Z",
+  "shift": "news",
+  "category": "model",
+  "sourceName": "Google DeepMind Blog",
+  "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
   "en": {
-    "title": "PycKamil/skyfall: A local-first macOS computer-use agent",
-    "excerpt": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI, designed to understand your screen and propose actions privately.",
-    "url": "https://news.artech-ict.com/en/posts/pyckamil-skyfall-macos-computer-use-agent/"
+    "title": "Gemini Decision 2: A Frontier Decision Model",
+    "excerpt": "Google DeepMind has released Gemini Decision 2, offering native multimodality, faster speeds, and a score of 79 on the Artificial Analysis Decision Index.",
+    "url": "https://news.artech-ict.com/en/posts/gemini-decision-2-frontier-decision-model/"
   },
   "fa": {
-    "title": "PycKamil/skyfall: یک عامل خودکار رایانه محلی برای مک‌اواس",
-    "excerpt": "یک عامل خودکار محلی برای مک‌اواس که با Gemma و Apple Core AI قدرت گرفته است و برای درک صفحه نمایش و پیشنهاد اقدامات به صورت خصوصی طراحی شده است.",
-    "url": "https://news.artech-ict.com/fa/posts/pyckamil-skyfall-macos-computer-use-agent/"
+    "title": "مدل تصمیم‌گیری Gemini Decision 2: یک مدل تصمیم‌گیری پیشرو",
+    "excerpt": "شرکت Google DeepMind مدل Gemini Decision 2 را منتشر کرده است که قابلیت چندوجهی بومی، سرعت بالاتر و امتیاز ۷۹ را در شاخص تصمیم‌گیری Artificial Analysis ارائه می‌دهد.",
+    "url": "https://news.artech-ict.com/fa/posts/gemini-decision-2-frontier-decision-model/"
   }
 }

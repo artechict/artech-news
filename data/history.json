@@ -1,9 +1,18 @@
 {
   "seenUrls": [
     "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
-    "https://github.com/PycKamil/skyfall"
+    "https://github.com/PycKamil/skyfall",
+    "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model"
   ],
   "posts": [
+    {
+      "slug": "gemini-decision-2-frontier-decision-model",
+      "date": "2027-01-01T20:45:35.721Z",
+      "shift": "news",
+      "category": "model",
+      "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+      "title": "Gemini Decision 2: A Frontier Decision Model"
+    },
     {
       "slug": "pyckamil-skyfall-macos-computer-use-agent",
       "date": "2027-01-01T15:52:52.253Z",
