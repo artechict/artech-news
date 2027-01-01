@@ -7,7 +7,7 @@ date: 2027-01-01T14:00:00Z
 shift: tool
 category: tool
 readingTime: 4
-cover: /covers/mcp-developer-workflows.svg
+cover: /covers/mcp-developer-workflows.webp
 featured: true
 tags: [mcp, ئامرازی-گەشەپێدەر, سەرچاوەکراوە, ئۆتۆمەیشن]
 tldr:

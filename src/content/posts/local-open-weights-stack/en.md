@@ -7,7 +7,7 @@ date: 2026-12-31T14:00:00Z
 shift: tool
 category: ecosystem
 readingTime: 4
-cover: /covers/local-open-weights-stack.svg
+cover: /covers/local-open-weights-stack.webp
 featured: false
 tags: [open-weights, local-ai, hugging-face, privacy]
 tldr:

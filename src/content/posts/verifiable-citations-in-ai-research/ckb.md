@@ -7,7 +7,7 @@ date: 2026-12-31T06:00:00Z
 shift: news
 category: research
 readingTime: 3
-cover: /covers/verifiable-citations-in-ai-research.svg
+cover: /covers/verifiable-citations-in-ai-research.webp
 featured: false
 tags: [توێژینەوە, سەرچاوە, پشتڕاستکردنەوە, arxiv]
 tldr:

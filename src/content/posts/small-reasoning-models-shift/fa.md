@@ -7,7 +7,7 @@ date: 2027-01-01T06:00:00Z
 shift: news
 category: model
 readingTime: 4
-cover: /covers/small-reasoning-models-shift.svg
+cover: /covers/small-reasoning-models-shift.webp
 featured: true
 tags: [استدلال, بهینه‌سازی, ایجنت‌ها, مدل‌ها]
 tldr:

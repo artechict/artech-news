@@ -273,16 +273,54 @@ function loadHistory() {
   }
 }
 
-async function fetchSourceExcerpt(url) {
+async function fetchSourceBundle(url) {
   try {
     const res = await fetchWithTimeout(url, {}, 12000);
-    if (!res.ok) return '';
+    if (!res.ok) return { text: '', ogImageUrl: null };
     const contentType = res.headers.get('content-type') || '';
-    if (!contentType.includes('text/html') && !contentType.includes('text/plain')) return '';
+    if (!contentType.includes('text/html') && !contentType.includes('text/plain')) {
+      return { text: '', ogImageUrl: null };
+    }
     const html = await res.text();
-    return stripTags(html).slice(0, 6500);
+    const ogMatch =
+      html.match(/<meta[^>]+(?:property|name)=["'](?:og:image|og:image:secure_url|twitter:image|twitter:image:src)["'][^>]+content=["']([^"']+)["']/i) ||
+      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|og:image:secure_url|twitter:image|twitter:image:src)["']/i);
+    let ogImageUrl = null;
+    if (ogMatch?.[1]) {
+      try {
+        const candidate = new URL(decodeHtml(ogMatch[1].trim()), url).toString();
+        if (/^https?:\/\//.test(candidate) && !/\.svg(\?|$)/i.test(candidate)) {
+          ogImageUrl = candidate;
+        }
+      } catch {}
+    }
+    return { text: stripTags(html).slice(0, 6500), ogImageUrl };
   } catch {
-    return '';
+    return { text: '', ogImageUrl: null };
+  }
+}
+
+async function tryDownloadOgImage(imageUrl, slug) {
+  if (!imageUrl) return null;
+  try {
+    const res = await fetchWithTimeout(imageUrl, {}, 10000);
+    if (!res.ok) return null;
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    let ext = null;
+    if (ct.includes('image/webp')) ext = 'webp';
+    else if (ct.includes('image/jpeg') || ct.includes('image/jpg')) ext = 'jpg';
+    else if (ct.includes('image/png')) ext = 'png';
+    if (!ext) return null;
+
+    const buf = Buffer.from(await res.arrayBuffer());
+    // Skip tiny tracking pixels / logos (<12KB) and oversized files (>1.8MB)
+    if (buf.length < 12000 || buf.length > 1800000) return null;
+    mkdirSync(COVERS_DIR, { recursive: true });
+    writeFileSync(join(COVERS_DIR, `${slug}.${ext}`), buf);
+    console.log(`[Artech News] Downloaded real source cover: public/covers/${slug}.${ext} (${Math.round(buf.length / 1024)} KB)`);
+    return `/covers/${slug}.${ext}`;
+  } catch {
+    return null;
   }
 }
 
@@ -445,8 +483,8 @@ Return JSON choosing the single best index.`,
   const winner = fresh[Math.max(0, Math.min(fresh.length - 1, selection.selectedIndex || 0))];
   console.log(`[Artech News] Winner: ${winner.title} (${winner.url}) | reason: ${selection.reason}`);
 
-  // Fetch full text of winner page for grounded writing
-  const fetchedText = await fetchSourceExcerpt(winner.url);
+  // Fetch full text + official OpenGraph thumbnail of winner page
+  const { text: fetchedText, ogImageUrl } = await fetchSourceBundle(winner.url);
   const allowlist = [winner.url, winner.repoUrl, winner.homepage].filter(Boolean);
 
   // Step 2: Draft grounded English master post
@@ -517,7 +555,7 @@ Formatting rules:
   const datePrefix = dateIso.slice(0, 10);
   const baseSlug = slugify(master.slug || master.title) || `dispatch-${Date.now()}`;
   const slug = existsSync(join(POSTS_DIR, baseSlug)) ? `${datePrefix}-${baseSlug}` : baseSlug;
-  const coverPath = `/covers/${slug}.svg`;
+  let coverPath = `/covers/${slug}.svg`;
   const verifiedSources = sanitizeSources(master.sources, allowlist, winner.url, winner.sourceName);
   const toolMetaBase =
     SHIFT === 'tool' || master.category === 'tool'
@@ -607,19 +645,24 @@ ${payloadToTranslate}`,
     return;
   }
 
-  // Write cover SVG
-  mkdirSync(COVERS_DIR, { recursive: true });
-  writeFileSync(
-    join(COVERS_DIR, `${slug}.svg`),
-    generateCoverSvg({
-      slug,
-      category: master.category,
-      title: master.title,
-      sourceName: winner.sourceName,
-      date: datePrefix,
-    }),
-    'utf8'
-  );
+  // Download real source OpenGraph image if valid, otherwise fall back to varied editorial SVG art
+  const realCover = await tryDownloadOgImage(ogImageUrl, slug);
+  if (realCover) {
+    coverPath = realCover;
+  } else {
+    mkdirSync(COVERS_DIR, { recursive: true });
+    writeFileSync(
+      join(COVERS_DIR, `${slug}.svg`),
+      generateCoverSvg({
+        slug,
+        category: master.category,
+        title: master.title,
+        sourceName: winner.sourceName,
+        date: datePrefix,
+      }),
+      'utf8'
+    );
+  }
 
   // Write 4 language markdown files
   const postDir = join(POSTS_DIR, slug);
