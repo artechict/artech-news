@@ -5,9 +5,18 @@
     "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
     "https://github.com/oy-ai/konyok",
     "https://huggingface.co/blog/tokenizers-v1-release",
-    "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+    "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents"
   ],
   "posts": [
+    {
+      "slug": "bringing-real-time-security-oversight-to-ai-agents",
+      "date": "2027-01-01T20:53:12.585Z",
+      "shift": "news",
+      "category": "ecosystem",
+      "sourceUrl": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+      "title": "Google DeepMind Details Real-Time Security Oversight for AI Agents"
+    },
     {
       "slug": "liquid-ai-lfm3-dflash2-drafters",
       "date": "2027-01-01T20:49:15.369Z",
