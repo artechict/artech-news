@@ -381,42 +381,52 @@ async function callGeminiJson({ model, prompt, schema }) {
   }
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(API_KEY)}`;
-  const body = {
-    model,
-    input: prompt,
-    response_format: {
-      type: 'text',
-      mime_type: 'application/json',
-      schema,
-    },
-  };
+  const modelsToTry = model === FAST_MODEL ? [FAST_MODEL] : [model, FAST_MODEL, 'gemini-2.5-flash-lite'];
 
   let lastErr;
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    try {
-      const res = await fetchWithTimeout(
-        endpoint,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-        },
-        90000
-      );
-      const rawText = await res.text();
-      if (!res.ok) {
-        throw new Error(`Gemini HTTP ${res.status}: ${rawText.slice(0, 400)}`);
-      }
-      const data = JSON.parse(rawText);
-      const outputText = extractGeminiText(data);
-      if (!outputText) {
-        throw new Error(`Empty Gemini response payload: ${rawText.slice(0, 600)}`);
-      }
-      return parseJsonLoose(outputText);
-    } catch (err) {
-      lastErr = err;
-      if (attempt < 3) {
-        await new Promise((r) => setTimeout(r, 2000 * attempt));
+  for (const activeModel of modelsToTry) {
+    const body = {
+      model: activeModel,
+      input: prompt,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema,
+      },
+    };
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const res = await fetchWithTimeout(
+          endpoint,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          },
+          90000
+        );
+        const rawText = await res.text();
+        if (!res.ok) {
+          const err = new Error(`Gemini HTTP ${res.status} (${activeModel}): ${rawText.slice(0, 400)}`);
+          if (res.status === 503 || res.status === 429) {
+            console.warn(`[Artech News] Transient ${res.status} on ${activeModel} (attempt ${attempt}); retrying/falling back...`);
+            lastErr = err;
+            if (attempt < 2) await new Promise((r) => setTimeout(r, 2500));
+            continue;
+          }
+          throw err;
+        }
+        const data = JSON.parse(rawText);
+        const outputText = extractGeminiText(data);
+        if (!outputText) {
+          throw new Error(`Empty Gemini response payload: ${rawText.slice(0, 600)}`);
+        }
+        return parseJsonLoose(outputText);
+      } catch (err) {
+        lastErr = err;
+        if (attempt < 2) {
+          await new Promise((r) => setTimeout(r, 2000));
+        }
       }
     }
   }
