@@ -13,10 +13,17 @@ const year = new Date().getFullYear();
 <footer class="border-t hairline mt-24 hide-in-focus">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
     <div class="space-y-1.5">
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <span class="font-display font-bold text-sm text-[var(--ink)]">Artech News</span>
         <span class="text-[var(--border-strong)]">·</span>
-        <span class="text-xs text-[var(--ink-muted)]">{t.brandTagline}</span>
+        <a
+          href="https://artech-ict.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs font-medium text-[var(--accent)] hover:underline underline-offset-4"
+        >
+          {t.partOfBrand} (artech-ict.com) ↗
+        </a>
       </div>
       <p class="text-xs text-[var(--ink-muted)]">{t.footer.note}</p>
     </div>
@@ -24,6 +31,14 @@ const year = new Date().getFullYear();
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--ink-muted)]">
       <a href={`/${lang}/about/`} class="hover:text-[var(--ink)] transition-colors">{t.nav.about}</a>
       <a href={`/${lang}/archive/`} class="hover:text-[var(--ink)] transition-colors">{t.nav.archive}</a>
+      <a
+        href="https://artech-ict.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--ink)] transition-colors"
+      >
+        {t.visitMainSite}
+      </a>
       {LANGS.map((l) => (
         <a href={`/${l}/rss.xml`} class="hover:text-[var(--ink)] transition-colors">
           {LANG_META[l].shortLabel} RSS

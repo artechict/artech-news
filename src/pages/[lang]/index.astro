@@ -39,8 +39,12 @@ const jsonLd = {
   <!-- Subtle Editorial Masthead -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 flex flex-wrap items-end justify-between gap-4 border-b hairline">
     <div>
-      <p class="text-xs font-semibold uppercase tracking-[0.14em] cat-label">
-        {t.brandTagline}
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] cat-label flex flex-wrap items-center gap-2">
+        <span>{t.brandTagline}</span>
+        <span class="text-[var(--border-strong)]">·</span>
+        <a href="https://artech-ict.com" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
+          {t.partOfBrand}
+        </a>
       </p>
       <p class="mt-1 text-sm text-[var(--ink-muted)] max-w-xl">
         {t.siteDescription}

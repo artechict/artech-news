@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { DICT, LANGS, LANG_META, type Lang } from '../../lib/i18n';
-import { EDITORIAL_TEAM } from '../../lib/posts';
+import { ARTECH_URL, AUTHOR_ARAM } from '../../lib/posts';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -12,8 +12,18 @@ const t = DICT[lang];
 ---
 
 <BaseLayout lang={lang} title={t.aboutPage.title} description={t.aboutPage.subtitle} pagePath="/about/">
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 space-y-14">
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 space-y-12">
     <header class="space-y-3 pb-8 border-b hairline">
+      <a
+        href={ARTECH_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] cat-label hover:underline underline-offset-4"
+      >
+        <span>{t.partOfBrand}</span>
+        <span>·</span>
+        <span dir="ltr">artech-ict.com</span>
+      </a>
       <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)]">
         {t.aboutPage.title}
       </h1>
@@ -29,27 +39,34 @@ const t = DICT[lang];
       </p>
     </section>
 
-    <section class="space-y-6">
+    <section class="space-y-4">
       <div>
         <h2 class="text-lg font-bold text-[var(--ink)]">{t.aboutPage.teamTitle}</h2>
         <p class="mt-1 text-sm text-[var(--ink-muted)]">{t.aboutPage.teamSubtitle}</p>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {EDITORIAL_TEAM.map((member) => (
-          <div class="editorial-card rounded-2xl p-6 flex items-start gap-4">
-            <span
-              class="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold text-white shrink-0"
-              style={`background:${member.color}`}
+      <div class="editorial-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-5 max-w-2xl">
+        <span
+          class="w-14 h-14 rounded-full flex items-center justify-center text-lg font-bold text-white shrink-0"
+          style={`background:${AUTHOR_ARAM.color}`}
+        >
+          {AUTHOR_ARAM.initials}
+        </span>
+        <div class="space-y-1.5 min-w-0">
+          <h3 class="font-bold text-lg text-[var(--ink)]">{AUTHOR_ARAM.name[lang]}</h3>
+          <div class="text-xs font-semibold cat-label">{AUTHOR_ARAM.role[lang]}</div>
+          <p class="text-sm text-[var(--ink-muted)] leading-relaxed pt-1">{AUTHOR_ARAM.bio[lang]}</p>
+          <div class="pt-2">
+            <a
+              href={ARTECH_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] underline decoration-[var(--accent)] underline-offset-4 hover:text-[var(--accent)]"
             >
-              {member.initials}
-            </span>
-            <div class="space-y-1 min-w-0">
-              <h3 class="font-bold text-base text-[var(--ink)]">{member.name[lang]}</h3>
-              <div class="text-xs font-medium cat-label">{member.role[lang]}</div>
-              <p class="text-xs text-[var(--ink-muted)] leading-relaxed pt-1">{member.bio[lang]}</p>
-            </div>
+              <span>{t.visitMainSite} (artech-ict.com)</span>
+              <span>↗</span>
+            </a>
           </div>
-        ))}
+        </div>
       </div>
     </section>
 
@@ -74,7 +91,7 @@ const t = DICT[lang];
           {t.aboutPage.contactBody}
         </p>
         <a
-          href="https://artech-ict.com"
+          href={ARTECH_URL}
           target="_blank"
           rel="noopener noreferrer"
           class="inline-block text-sm font-semibold underline decoration-[var(--accent)] underline-offset-4"

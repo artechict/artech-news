@@ -54,6 +54,8 @@ export const LANG_META: Record<Lang, LangMeta> = {
 
 export interface Dictionary {
   brandTagline: string;
+  partOfBrand: string;
+  visitMainSite: string;
   siteDescription: string;
   nav: {
     briefing: string;
@@ -164,6 +166,8 @@ export interface Dictionary {
 export const DICT: Record<Lang, Dictionary> = {
   en: {
     brandTagline: 'AI & Technology',
+    partOfBrand: 'Part of Artech',
+    visitMainSite: 'Visit Artech',
     siteDescription:
       'Independent editorial coverage of artificial intelligence, breakthrough research, and practical new software.',
     nav: {
@@ -256,25 +260,27 @@ export const DICT: Record<Lang, Dictionary> = {
     },
     aboutPage: {
       title: 'About Artech News',
-      subtitle: 'Clear, independent coverage of artificial intelligence and emerging software — published in four languages.',
+      subtitle: 'The official AI and technology publication of Artech — published in four languages.',
       missionTitle: 'What we cover',
       missionBody:
-        'Artech News focuses on developments that genuinely matter to builders, researchers, and curious readers. We cut through noise to bring thoughtful briefings on model releases, scientific papers, industry shifts, and practical tools across English, Persian, Arabic, and Sorani Kurdish.',
-      teamTitle: 'Editorial Desk',
-      teamSubtitle: 'The editors covering each beat at Artech News.',
+        'Artech News focuses on developments that genuinely matter to builders, researchers, and curious readers. We cut through noise to bring clear briefings on model releases, scientific papers, industry shifts, and practical tools across English, Persian, Arabic, and Sorani Kurdish.',
+      teamTitle: 'Editor & Publisher',
+      teamSubtitle: 'Published by Aram Azarm as part of Artech (artech-ict.com).',
       editionsTitle: 'Editions & RSS',
       contactTitle: 'Part of Artech',
-      contactBody: 'Artech News is an independent editorial publication under artech-ict.com.',
+      contactBody: 'Artech News is an official division and publication of the Artech brand and main website.',
     },
     footer: {
-      note: 'Independent coverage of AI, research, and emerging software.',
+      note: 'An official publication of Artech (artech-ict.com) covering AI, research, and emerging software.',
       rssFeeds: 'RSS',
-      rights: 'Artech News',
+      rights: 'Artech',
     },
   },
 
   fa: {
     brandTagline: 'هوش مصنوعی و فناوری',
+    partOfBrand: 'بخشی از برند Artech',
+    visitMainSite: 'وب‌سایت اصلی Artech',
     siteDescription:
       'پوشش مستقل و گزیده اخبار هوش مصنوعی، پژوهش‌های علمی و ابزارهای کاربردی جدید به چهار زبان.',
     nav: {
@@ -367,25 +373,27 @@ export const DICT: Record<Lang, Dictionary> = {
     },
     aboutPage: {
       title: 'درباره Artech News',
-      subtitle: 'پوشش روشن، دقیق و مستقل هوش مصنوعی و نرم‌افزارهای نوظهور — به چهار زبان.',
+      subtitle: 'رسانه رسمی هوش مصنوعی و فناوری مجموعه Artech — منتشرشده به چهار زبان.',
       missionTitle: 'چه چیزهایی را پوشش می‌دهیم؟',
       missionBody:
-        'Artech News بر تحولاتی تمرکز دارد که واقعاً برای برنامه‌نویسان، پژوهشگران و خوانندگان علاقه‌مند به فناوری اهمیت دارند. ما به‌دور از هیاهو، گزارش‌های گزیده‌ای از مدل‌های جدید، مقالات علمی، تغییرات صنعت و ابزارهای کاربردی را به فارسی، انگلیسی، عربی و کوردی سورانی منتشر می‌کنیم.',
-      teamTitle: 'تحریریه',
-      teamSubtitle: 'اعضای تیم تحریریه و دبیران بخش‌های مختلف Artech News.',
+        'Artech News بر تحولاتی تمرکز دارد که واقعاً برای برنامه‌نویسان، پژوهشگران و علاقه‌مندان به فناوری اهمیت دارند. به‌دور از هیاهو، گزارش‌های گزیده‌ای از مدل‌های جدید، مقالات علمی، تغییرات صنعت و ابزارهای کاربردی را به فارسی، انگلیسی، عربی و کوردی سورانی منتشر می‌کنیم.',
+      teamTitle: 'سردبیر و ناشر',
+      teamSubtitle: 'منتشرشده توسط Aram Azarm به‌عنوان بخشی از برند Artech (artech-ict.com).',
       editionsTitle: 'نسخه‌ها و RSS',
-      contactTitle: 'بخشی از Artech',
-      contactBody: 'Artech News رسانه مستقل زیرمجموعه artech-ict.com است.',
+      contactTitle: 'بخشی از برند Artech',
+      contactBody: 'Artech News زیرمجموعه و رسانه رسمی برند و وب‌سایت Artech است.',
     },
     footer: {
-      note: 'پوشش مستقل هوش مصنوعی، پژوهش و نرم‌افزارهای نوظهور.',
+      note: 'رسانه رسمی مجموعه Artech (artech-ict.com) در حوزه هوش مصنوعی، پژوهش و نرم‌افزار.',
       rssFeeds: 'RSS',
-      rights: 'Artech News',
+      rights: 'Artech',
     },
   },
 
   ar: {
     brandTagline: 'الذكاء الاصطناعي والتقنية',
+    partOfBrand: 'جزء من Artech',
+    visitMainSite: 'موقع Artech الرئيسي',
     siteDescription:
       'تغطية تحريرية مستقلة لأبرز أخبار الذكاء الاصطناعي والأبحاث العلمية والأدوات العملية بأربع لغات.',
     nav: {
@@ -478,25 +486,27 @@ export const DICT: Record<Lang, Dictionary> = {
     },
     aboutPage: {
       title: 'حول Artech News',
-      subtitle: 'تغطية واضحة ومستقلة للذكاء الاصطناعي والبرمجيات الناشئة بأربع لغات.',
+      subtitle: 'المنصة الرسمية لأخبار الذكاء الاصطناعي والتقنية التابعة لـ Artech بأربع لغات.',
       missionTitle: 'ما الذي نغطيه',
       missionBody:
         'يركّز Artech News على التطورات التي تهمّ المطورين والباحثين والقراء المهتمين بالتقنية. نبتعد عن الضجيج لنقدم تقارير رصينة حول النماذج الجديدة والأبحاث العلمية وتحولات الصناعة والأدوات العملية بالعربية والإنجليزية والفارسية والكردية السورانية.',
-      teamTitle: 'هيئة التحرير',
-      teamSubtitle: 'المحررون المسؤولون عن أقسام Artech News.',
+      teamTitle: 'المحرر والناشر',
+      teamSubtitle: 'يُصدره Aram Azarm كجزء من علامة Artech وموقعها (artech-ict.com).',
       editionsTitle: 'النسخ و RSS',
       contactTitle: 'جزء من Artech',
-      contactBody: 'Artech News منصة تحريرية مستقلة تابعة لـ artech-ict.com.',
+      contactBody: 'Artech News منصة رسمية تابعة للعلامة التجارية والموقع الرئيسي لـ Artech.',
     },
     footer: {
-      note: 'تغطية مستقلة للذكاء الاصطناعي والأبحاث والبرمجيات.',
+      note: 'المنصة الرسمية التابعة لـ Artech (artech-ict.com) لتغطية الذكاء الاصطناعي والأبحاث والبرمجيات.',
       rssFeeds: 'RSS',
-      rights: 'Artech News',
+      rights: 'Artech',
     },
   },
 
   ckb: {
     brandTagline: 'ژیری دەستکرد و تەکنەلۆجیا',
+    partOfBrand: 'بەشێک لە Artech',
+    visitMainSite: 'ماڵپەڕی سەرەکی Artech',
     siteDescription:
       'ڕووماڵی سەربەخۆ و پوختی هەواڵەکانی ژیری دەستکرد، توێژینەوەی زانستی و ئامرازە بەسوودە نوێیەکان بە چوار زمان.',
     nav: {
@@ -589,20 +599,20 @@ export const DICT: Record<Lang, Dictionary> = {
     },
     aboutPage: {
       title: 'دەربارەی Artech News',
-      subtitle: 'ڕووماڵی ڕوون، ورد و سەربەخۆی ژیری دەستکرد و نەرمەکاڵا نوێیەکان بە چوار زمان.',
+      subtitle: 'پەخشی فەرمی ژیری دەستکرد و تەکنەلۆجیای براندی Artech بە چوار زمان.',
       missionTitle: 'چی دەخەینە ڕوو؟',
       missionBody:
         'Artech News تیشک دەخاتە سەر ئەو پێشکەوتنانەی کە بەڕاستی گرنگن بۆ گەشەپێدەر، توێژەر و خوێنەرانی تەکنەلۆجیا. دوور لە هەڵڵا، ڕاپۆرتی پوخت لەسەر مۆدێلە نوێیەکان، توێژینەوەی زانستی و ئامرازە کردارییەکان بە کوردی سۆرانی، فارسی، عەرەبی و ئینگلیزی بڵاو دەکەینەوە.',
-      teamTitle: 'دەستەی نووسەران',
-      teamSubtitle: 'سەرنووسەرانی بەشە جیاوازەکانی Artech News.',
+      teamTitle: 'سەرنووسەر و بڵاوکەرەوە',
+      teamSubtitle: 'لەلایەن Aram Azarm وەک بەشێک لە براندی Artech (artech-ict.com) بڵاو دەکرێتەوە.',
       editionsTitle: 'وەشانەکان و RSS',
       contactTitle: 'بەشێک لە Artech',
-      contactBody: 'Artech News بڵاوکراوەیەکی سەربەخۆی سەر بە artech-ict.comە.',
+      contactBody: 'Artech News بەش و پەخشی فەرمی براند و ماڵپەڕی سەرەکی Artechە.',
     },
     footer: {
-      note: 'ڕووماڵی سەربەخۆی ژیری دەستکرد، توێژینەوە و نەرمەکاڵای نوێ.',
+      note: 'پەخشی فەرمی Artech (artech-ict.com) بۆ ژیری دەستکرد، توێژینەوە و نەرمەکاڵای نوێ.',
       rssFeeds: 'RSS',
-      rights: 'Artech News',
+      rights: 'Artech',
     },
   },
 };

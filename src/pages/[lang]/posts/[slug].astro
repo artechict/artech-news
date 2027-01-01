@@ -37,11 +37,16 @@ const jsonLd = {
   dateModified: d.date.toISOString(),
   inLanguage: lang,
   image: [`https://news.artech-ict.com${d.cover}`],
-  author: { '@type': 'Person', name: editor.name[lang] },
+  author: { '@type': 'Person', name: 'Aram Azarm', url: 'https://artech-ict.com' },
   publisher: {
     '@type': 'Organization',
-    name: 'Artech News',
-    url: 'https://news.artech-ict.com',
+    name: 'Artech',
+    url: 'https://artech-ict.com',
+  },
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Artech',
+    url: 'https://artech-ict.com',
   },
   mainEntityOfPage: canonicalUrl,
 };
