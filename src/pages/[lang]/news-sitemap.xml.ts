@@ -20,6 +20,8 @@ export async function GET(context: APIContext) {
   const siteUrl = (context.site?.toString() ?? 'https://news.artech-ict.com').replace(/\/$/, '');
   const posts = await getPostsByLang(lang);
 
+  // Google News <news:language> requires ISO 639-1 (2-letter) codes; map Sorani 'ckb' -> 'ku'
+  const newsLang = lang === 'ckb' ? 'ku' : lang;
   // Google News sitemap includes recent stories (up to 1000)
   const urls = posts.slice(0, 1000).map((post) => {
     const loc = `${siteUrl}/${lang}/posts/${post.data.postSlug}/`;
@@ -31,7 +33,7 @@ export async function GET(context: APIContext) {
     <news:news>
       <news:publication>
         <news:name>Artech News</news:name>
-        <news:language>${lang}</news:language>
+        <news:language>${newsLang}</news:language>
       </news:publication>
       <news:publication_date>${pubDate}</news:publication_date>
       <news:title>${title}</news:title>
