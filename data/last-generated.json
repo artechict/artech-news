@@ -1,18 +1,18 @@
 {
-  "slug": "oy-ai-konyok-rust-llm-inference-engine-apple-silicon",
-  "date": "2027-01-01T20:46:47.664Z",
-  "shift": "tool",
-  "category": "tool",
-  "sourceName": "GitHub",
-  "sourceUrl": "https://github.com/oy-ai/konyok",
+  "slug": "tokenizers-v1-release",
+  "date": "2027-01-01T20:47:50.264Z",
+  "shift": "news",
+  "category": "ecosystem",
+  "sourceName": "Hugging Face Blog",
+  "sourceUrl": "https://huggingface.co/blog/tokenizers-v1-release",
   "en": {
-    "title": "oy-ai/konyok: Fast Local LLM Inference for Apple Silicon",
-    "excerpt": "A high-performance local LLM inference engine written in Rust, purpose-built for Macs with Apple silicon and GGUF models.",
-    "url": "https://news.artech-ict.com/en/posts/oy-ai-konyok-rust-llm-inference-engine-apple-silicon/"
+    "title": "Hugging Face Releases tokenizers v1.0.0",
+    "excerpt": "Hugging Face has released tokenizers v1.0.0, bringing up to 50x faster performance, zero-allocation hot paths, and robust multi-threading.",
+    "url": "https://news.artech-ict.com/en/posts/tokenizers-v1-release/"
   },
   "fa": {
-    "title": "oy-ai/konyok: استنتاج محلی سریع مدل‌های زبانی بزرگ برای Apple Silicon",
-    "excerpt": "یک موتور استنتاج محلی با عملکرد بالا برای مدل‌های زبانی بزرگ که با زبان Rust نوشته شده و به‌طور اختصاصی برای مک‌های دارای تراشه Apple silicon و مدل‌های GGUF ساخته شده است.",
-    "url": "https://news.artech-ict.com/fa/posts/oy-ai-konyok-rust-llm-inference-engine-apple-silicon/"
+    "title": "انتشار نسخه ۱.۰.۰ کتابخانه tokenizers توسط Hugging Face",
+    "excerpt": "شرکت Hugging Face نسخه ۱.۰.۰ کتابخانه tokenizers را منتشر کرد که عملکردی تا ۵۰ برابر سریع‌تر، مسیرهای پردازشی بدون تخصیص حافظه و قابلیت چندرشته‌ای قدرتمند را به همراه دارد.",
+    "url": "https://news.artech-ict.com/fa/posts/tokenizers-v1-release/"
   }
 }

@@ -3,9 +3,18 @@
     "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
     "https://github.com/PycKamil/skyfall",
     "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
-    "https://github.com/oy-ai/konyok"
+    "https://github.com/oy-ai/konyok",
+    "https://huggingface.co/blog/tokenizers-v1-release"
   ],
   "posts": [
+    {
+      "slug": "tokenizers-v1-release",
+      "date": "2027-01-01T20:47:50.264Z",
+      "shift": "news",
+      "category": "ecosystem",
+      "sourceUrl": "https://huggingface.co/blog/tokenizers-v1-release",
+      "title": "Hugging Face Releases tokenizers v1.0.0"
+    },
     {
       "slug": "oy-ai-konyok-rust-llm-inference-engine-apple-silicon",
       "date": "2027-01-01T20:46:47.664Z",
