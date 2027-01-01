@@ -3,30 +3,44 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #faf9f6;
+  --bg: #f6f5f1;
   --bg-elevated: #ffffff;
-  --bg-soft: #f2f0eb;
-  --ink: #121316;
-  --ink-secondary: #373c45;
-  --ink-muted: #666d78;
-  --border: rgba(18, 19, 22, 0.09);
-  --border-strong: rgba(18, 19, 22, 0.18);
+  --bg-soft: #eeece6;
+  --ink: #111317;
+  --ink-secondary: #343a44;
+  --ink-muted: #5f6774;
+  --border: rgba(17, 19, 23, 0.095);
+  --border-strong: rgba(17, 19, 23, 0.19);
   --accent: #0f766e;
-  --accent-soft: rgba(15, 118, 110, 0.08);
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.1);
+  --blue: #1d4ed8;
+  --blue-soft: rgba(29, 78, 216, 0.09);
+  --slate-soft: rgba(71, 85, 105, 0.1);
+  --shadow-soft: 0 12px 34px -24px rgba(17, 19, 23, 0.22);
+  --shadow-hover: 0 22px 46px -26px rgba(17, 19, 23, 0.28);
   --reader-scale: 1;
 }
 
 .dark {
-  --bg: #0c0e11;
-  --bg-elevated: #12151a;
-  --bg-soft: #181c23;
-  --ink: #f3f4f6;
-  --ink-secondary: #c9cfd8;
-  --ink-muted: #8a93a2;
+  --bg: #0b0e13;
+  --bg-elevated: #121720;
+  --bg-soft: #19202c;
+  --ink: #f3f5f8;
+  --ink-secondary: #cbd2dd;
+  --ink-muted: #8b95a7;
   --border: rgba(255, 255, 255, 0.085);
   --border-strong: rgba(255, 255, 255, 0.17);
   --accent: #38c9b9;
-  --accent-soft: rgba(56, 201, 185, 0.09);
+  --accent-soft: rgba(56, 201, 185, 0.13);
+  --amber: #f5b942;
+  --amber-soft: rgba(245, 185, 66, 0.12);
+  --blue: #60a5fa;
+  --blue-soft: rgba(96, 165, 250, 0.13);
+  --slate-soft: rgba(148, 163, 184, 0.12);
+  --shadow-soft: 0 16px 40px -28px rgba(0, 0, 0, 0.72);
+  --shadow-hover: 0 26px 54px -28px rgba(0, 0, 0, 0.85);
 }
 
 @layer base {
@@ -78,11 +92,13 @@
 .editorial-card {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .editorial-card:hover {
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
 }
 
 .editorial-soft {
@@ -90,9 +106,25 @@
   border: 1px solid var(--border);
 }
 
-/* Refined understated category text labels */
 .cat-label {
   color: var(--accent);
+}
+
+.cat-pill-model {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.cat-pill-tool {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+.cat-pill-research {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+.cat-pill-ecosystem {
+  color: var(--ink-secondary);
+  background: var(--slate-soft);
 }
 
 /* Article reading typography */

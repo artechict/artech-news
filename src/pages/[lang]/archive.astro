@@ -23,7 +23,7 @@ const categories = ['all', 'model', 'tool', 'research', 'ecosystem'] as const;
 
 <BaseLayout lang={lang} title={t.archive.title} description={t.archive.subtitle} pagePath="/archive/">
   <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12">
-    <div class="pb-6 border-b hairline mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div class="pb-6 border-b hairline mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <h1 class="text-3xl font-extrabold tracking-tight text-[var(--ink)]">
           {t.archive.title}
@@ -33,16 +33,16 @@ const categories = ['all', 'model', 'tool', 'research', 'ecosystem'] as const;
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-4">
+      <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[var(--bg-soft)] border hairline self-start sm:self-auto">
         {categories.map((cat, idx) => (
           <button
             type="button"
             data-archive-filter={cat}
             class:list={[
-              'pb-1.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer',
+              'px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer',
               idx === 0
-                ? 'border-[var(--ink)] text-[var(--ink)]'
-                : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]',
+                ? 'bg-[var(--bg-elevated)] text-[var(--ink)] shadow-sm border border-[var(--border)]'
+                : 'text-[var(--ink-muted)] hover:text-[var(--ink)] border border-transparent',
             ]}
           >
             {t.categories[cat]}
@@ -51,13 +51,13 @@ const categories = ['all', 'model', 'tool', 'research', 'ecosystem'] as const;
       </div>
     </div>
 
-    <div class="space-y-12">
+    <div class="space-y-10">
       {[...groups.entries()].map(([monthLabel, monthPosts]) => (
         <div data-archive-group>
           <h2 class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)] mb-4">
             {monthLabel}
           </h2>
-          <div class="divide-y divide-[var(--border)] border-t border-b hairline">
+          <div class="space-y-3">
             {monthPosts.map((p) => {
               const ed = getEditorForCategory(p.data.category);
               return (
@@ -65,22 +65,27 @@ const categories = ['all', 'model', 'tool', 'research', 'ecosystem'] as const;
                   data-archive-item
                   data-category={p.data.category}
                   href={`/${lang}/posts/${p.data.postSlug}/`}
-                  class="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 group"
+                  class="editorial-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 group"
                 >
-                  <div class="min-w-0">
-                    <span class="text-[11px] font-semibold uppercase tracking-wide cat-label">
-                      {t.categories[p.data.category]}
-                    </span>
-                    <h3 class="mt-1 text-base font-bold text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                  <div class="hidden sm:block w-28 aspect-[16/10] rounded-xl overflow-hidden bg-[var(--bg-soft)] border hairline shrink-0">
+                    <img src={p.data.cover} alt={p.data.title} loading="lazy" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2 mb-1.5">
+                      <span class={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full cat-pill-${p.data.category}`}>
+                        {t.categories[p.data.category]}
+                      </span>
+                      <time class="text-[11px] text-[var(--ink-muted)]" datetime={p.data.date.toISOString()}>
+                        {formatDate(p.data.date, lang)}
+                      </time>
+                    </div>
+                    <h3 class="text-base font-bold text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
                       {p.data.title}
                     </h3>
                     <div class="mt-1 text-xs text-[var(--ink-muted)]">
                       {ed.name[lang]} · {p.data.readingTime} {t.article.minRead}
                     </div>
                   </div>
-                  <time class="text-xs text-[var(--ink-muted)] shrink-0" datetime={p.data.date.toISOString()}>
-                    {formatDate(p.data.date, lang)}
-                  </time>
                 </a>
               );
             })}
@@ -89,7 +94,7 @@ const categories = ['all', 'model', 'tool', 'research', 'ecosystem'] as const;
       ))}
     </div>
 
-    <div id="archive-empty" class="hidden py-16 text-center text-sm text-[var(--ink-muted)]">
+    <div id="archive-empty" class="hidden editorial-soft rounded-2xl p-12 text-center text-sm text-[var(--ink-muted)]">
       {t.archive.noResults}
     </div>
   </section>
@@ -107,8 +112,8 @@ const categories = ['all', 'model', 'tool', 'research', 'ecosystem'] as const;
         btns.forEach(function (b) {
           var active = b === btn;
           b.className = active
-            ? 'pb-1.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer border-[var(--ink)] text-[var(--ink)]'
-            : 'pb-1.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]';
+            ? 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer bg-[var(--bg-elevated)] text-[var(--ink)] shadow-sm border border-[var(--border)]'
+            : 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer text-[var(--ink-muted)] hover:text-[var(--ink)] border border-transparent';
         });
         var totalVisible = 0;
         groups.forEach(function (g) {
