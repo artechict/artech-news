@@ -307,9 +307,51 @@ async function fetchSourceBundle(url) {
   }
 }
 
+function hasValidImageMagicBytes(buf, ext) {
+  if (!buf || buf.length < 16) return false;
+  if (ext === 'jpg') return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  if (ext === 'png') {
+    return (
+      buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47 &&
+      buf[4] === 0x0d && buf[5] === 0x0a && buf[6] === 0x1a && buf[7] === 0x0a
+    );
+  }
+  if (ext === 'webp') {
+    return (
+      buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
+      buf.subarray(8, 12).toString('ascii') === 'WEBP'
+    );
+  }
+  return false;
+}
+
+function sanitizeMarkdownSecurity(md) {
+  return String(md || '')
+    // Strip dangerous embedded HTML elements
+    .replace(/<(script|style|iframe|object|embed|applet|form|input|button|textarea|meta|link|base)\b[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(script|style|iframe|object|embed|applet|form|input|button|textarea|meta|link|base)\b[^>]*\/?>/gi, '')
+    // Neutralize inline event handlers (onerror=, onclick=, etc.)
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    // Neutralize javascript:/vbscript:/data: links in Markdown
+    .replace(/\]\(\s*(?:javascript|vbscript|data):[^)]*\)/gi, '](#)')
+    // Ensure no top-level H1 sneaks into article body (breaks SEO hierarchy)
+    .replace(/^#\s+/gm, '## ')
+    .trim();
+}
+
+function clampSeoText(text, maxLen) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.slice(0, maxLen);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,:;.\-–—]+$/, '').trim() + '…';
+}
+
 async function tryDownloadOgImage(imageUrl, slug) {
   if (!imageUrl) return null;
   try {
+    const u = new URL(imageUrl);
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
     const res = await fetchWithTimeout(imageUrl, {}, 10000);
     if (!res.ok) return null;
     const ct = (res.headers.get('content-type') || '').toLowerCase();
@@ -320,11 +362,15 @@ async function tryDownloadOgImage(imageUrl, slug) {
     if (!ext) return null;
 
     const buf = Buffer.from(await res.arrayBuffer());
-    // Skip tiny tracking pixels / logos (<12KB) and oversized files (>1.8MB)
+    // Skip tiny tracking pixels / logos (<12KB), oversized files (>1.8MB), and fake/corrupt payloads
     if (buf.length < 12000 || buf.length > 1800000) return null;
+    if (!hasValidImageMagicBytes(buf, ext)) {
+      console.warn(`[Artech News] Rejected image failing magic-byte verification: ${imageUrl}`);
+      return null;
+    }
     mkdirSync(COVERS_DIR, { recursive: true });
     writeFileSync(join(COVERS_DIR, `${slug}.${ext}`), buf);
-    console.log(`[Artech News] Downloaded real source cover: public/covers/${slug}.${ext} (${Math.round(buf.length / 1024)} KB)`);
+    console.log(`[Artech News] Verified & downloaded real source cover: public/covers/${slug}.${ext} (${Math.round(buf.length / 1024)} KB)`);
     return `/covers/${slug}.${ext}`;
   } catch {
     return null;
@@ -560,13 +606,14 @@ Fetched Source Page Excerpt:
 ${fetchedText || '(Source page could not be fetched directly; stick strictly to the title and snippet facts above and explicitly note limited details where appropriate.)'}
 
 Formatting rules:
-- Title: sharp, non-clickbait, max 85 chars.
-- Excerpt: 1-2 crisp sentences, max 190 chars.
+- Title: sharp, search-friendly, non-clickbait, 40-68 chars (fits Google SERP cleanly).
+- Excerpt: compelling meta description, 120-160 chars summarizing the core value clearly.
+- slug: clean lowercase ASCII kebab-case, 3-6 words, keyword-rich.
 - tldr: exactly 3 concise high-signal bullets.
 - whyItMatters: 1-2 sentences explaining real practical impact for someone following AI daily.
-- bodyMarkdown: 320-520 words with clean ## headings, bullet lists, practical takeaways, and zero filler. Do NOT include a top-level # H1 title or YAML frontmatter.
+- bodyMarkdown: 340-560 words with clear semantic ## headings, bullet lists, practical takeaways, and zero filler. Do NOT include a top-level # H1 title, raw HTML/script tags, or YAML frontmatter.
 - readingTime: integer 3-6.
-- tags: 3-5 lowercase English slugs.
+- tags: 4-6 clean descriptive topical tags (lowercase).
 - sources: only URLs from this exact allowlist: ${JSON.stringify(allowlist)}.
 - If shift is "tool" or category is "tool", fill toolMeta accurately.`,
     schema: {
@@ -730,28 +777,31 @@ ${payloadToTranslate}`,
 
   const langDrafts = { en: master, fa: localized.fa, ar: localized.ar, ckb: localized.ckb };
   for (const [lang, content] of Object.entries(langDrafts)) {
+    const safeTitle = clampSeoText(content.title, 78);
+    const safeExcerpt = clampSeoText(content.excerpt, 165);
+    const safeBody = sanitizeMarkdownSecurity(content.bodyMarkdown);
     const fm = {
       slug,
       lang,
-      title: content.title,
-      excerpt: content.excerpt,
+      title: safeTitle,
+      excerpt: safeExcerpt,
       date: dateIso,
       shift: SHIFT,
       category: master.category,
       readingTime: Math.max(2, Math.min(10, Number(master.readingTime) || 4)),
       cover: coverPath,
       featured: true,
-      tags: (content.tags || []).slice(0, 5),
-      tldr: (content.tldr || []).slice(0, 4),
-      whyItMatters: content.whyItMatters,
+      tags: (content.tags || []).slice(0, 6).map((t) => String(t).trim()).filter(Boolean),
+      tldr: (content.tldr || []).slice(0, 4).map((x) => clampSeoText(x, 220)),
+      whyItMatters: clampSeoText(content.whyItMatters, 320),
       sourceName: winner.sourceName,
       sourceUrl: winner.url,
       sources: verifiedSources,
       toolMeta: toolMetaBase
-        ? { ...toolMetaBase, bestFor: content.bestFor || toolMetaBase.bestFor }
+        ? { ...toolMetaBase, bestFor: clampSeoText(content.bestFor || toolMetaBase.bestFor, 160) }
         : undefined,
     };
-    writeFileSync(join(postDir, `${lang}.md`), buildMarkdownFile(fm, content.bodyMarkdown), 'utf8');
+    writeFileSync(join(postDir, `${lang}.md`), buildMarkdownFile(fm, safeBody), 'utf8');
   }
 
   // Update history.json
