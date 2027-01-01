@@ -4,9 +4,18 @@
     "https://github.com/PycKamil/skyfall",
     "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
     "https://github.com/oy-ai/konyok",
-    "https://huggingface.co/blog/tokenizers-v1-release"
+    "https://huggingface.co/blog/tokenizers-v1-release",
+    "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
   ],
   "posts": [
+    {
+      "slug": "liquid-ai-lfm3-dflash2-drafters",
+      "date": "2027-01-01T20:49:15.369Z",
+      "shift": "tool",
+      "category": "tool",
+      "sourceUrl": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "title": "Liquid AI Releases LFM3-DFlash2 Speculative Decoding Drafters"
+    },
     {
       "slug": "tokenizers-v1-release",
       "date": "2027-01-01T20:47:50.264Z",

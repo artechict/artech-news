@@ -1,18 +1,18 @@
 {
-  "slug": "tokenizers-v1-release",
-  "date": "2027-01-01T20:47:50.264Z",
-  "shift": "news",
-  "category": "ecosystem",
+  "slug": "liquid-ai-lfm3-dflash2-drafters",
+  "date": "2027-01-01T20:49:15.369Z",
+  "shift": "tool",
+  "category": "tool",
   "sourceName": "Hugging Face Blog",
-  "sourceUrl": "https://huggingface.co/blog/tokenizers-v1-release",
+  "sourceUrl": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
   "en": {
-    "title": "Hugging Face Releases tokenizers v1.0.0",
-    "excerpt": "Hugging Face has released tokenizers v1.0.0, bringing up to 50x faster performance, zero-allocation hot paths, and robust multi-threading.",
-    "url": "https://news.artech-ict.com/en/posts/tokenizers-v1-release/"
+    "title": "Liquid AI Releases LFM3-DFlash2 Speculative Decoding Drafters",
+    "excerpt": "Liquid AI introduced LFM3-DFlash2 drafter models, accelerating edge inference for 4-bit LFM3-1.7B and LFM3-VL-2B by up to 4.5x on phones and laptops using hardware-aware draft trees.",
+    "url": "https://news.artech-ict.com/en/posts/liquid-ai-lfm3-dflash2-drafters/"
   },
   "fa": {
-    "title": "انتشار نسخه ۱.۰.۰ کتابخانه tokenizers توسط Hugging Face",
-    "excerpt": "شرکت Hugging Face نسخه ۱.۰.۰ کتابخانه tokenizers را منتشر کرد که عملکردی تا ۵۰ برابر سریع‌تر، مسیرهای پردازشی بدون تخصیص حافظه و قابلیت چندرشته‌ای قدرتمند را به همراه دارد.",
-    "url": "https://news.artech-ict.com/fa/posts/tokenizers-v1-release/"
+    "title": "معرفی مدل‌های پیش‌بینی‌کننده LFM3-DFlash2 Speculative Decoding توسط Liquid AI",
+    "excerpt": "شرکت Liquid AI مدل‌های پیش‌بینی‌کننده LFM3-DFlash2 را معرفی کرد که با استفاده از درختان پیش‌بینی آگاه از سخت‌افزار، استنتاج لبه را برای مدل‌های 4 بیتی LFM3-1.7B و LFM3-VL-2B تا 4.5 برابر روی گوشی‌ها و لپ‌تاپ‌ها تسریع می‌کند.",
+    "url": "https://news.artech-ict.com/fa/posts/liquid-ai-lfm3-dflash2-drafters/"
   }
 }
