@@ -21,6 +21,8 @@ export async function GET(context: APIContext) {
       category: p.data.category,
       categoryLabel: t.categories[p.data.category],
       authorName: editor.name[lang],
+      authorAvatar: editor.avatar,
+      authorUrl: editor.url,
       date: p.data.date.toISOString(),
       dateLabel: formatDate(p.data.date, lang),
       cover: p.data.cover,

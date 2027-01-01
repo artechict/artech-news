@@ -73,15 +73,25 @@ const pillClass = `cat-pill-${d.category}`;
     </a>
 
     <div class="mt-5 pt-3.5 border-t hairline flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
-      <div class="flex items-center gap-2 min-w-0">
-        <span
-          class="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-bold text-white shrink-0"
-          style={`background:${editor.color}`}
-        >
-          {editor.initials}
+      <a
+        href={editor.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-2 min-w-0 hover:text-[var(--accent)] transition-colors group/author"
+      >
+        <img
+          src={editor.avatar}
+          alt={editor.name[lang]}
+          width="24"
+          height="24"
+          loading="lazy"
+          decoding="async"
+          class="w-6 h-6 rounded-full object-cover object-top ring-1 ring-[var(--border-strong)] shrink-0"
+        />
+        <span class="font-medium text-[var(--ink-secondary)] group-hover/author:text-[var(--accent)] truncate transition-colors">
+          {editor.name[lang]}
         </span>
-        <span class="font-medium text-[var(--ink-secondary)] truncate">{editor.name[lang]}</span>
-      </div>
+      </a>
       <span class="flex items-center gap-1.5 shrink-0">
         <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
         <span>·</span>

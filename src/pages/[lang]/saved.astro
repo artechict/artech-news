@@ -95,7 +95,10 @@ const t = DICT[lang];
               '<a href="' + esc(it.url) + '" class="font-bold text-lg text-[var(--ink)] hover:text-[var(--accent)] leading-snug">' + esc(it.title) + '</a>' +
               '<p class="mt-2 text-sm text-[var(--ink-muted)] line-clamp-2 flex-1">' + esc(it.excerpt) + '</p>' +
               '<div class="mt-4 pt-3 border-t hairline flex items-center justify-between text-xs text-[var(--ink-muted)]">' +
-                '<span>' + esc(it.authorName || '') + '</span>' +
+                '<a href="' + esc(it.authorUrl || 'https://artech-ict.com') + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent)]">' +
+                  '<img src="' + esc(it.authorAvatar || '/images/aram-azarm.webp') + '" alt="' + esc(it.authorName || 'Aram Azarm') + '" class="w-5 h-5 rounded-full object-cover object-top ring-1 ring-[var(--border-strong)]" />' +
+                  '<span>' + esc(it.authorName || 'Aram Azarm') + '</span>' +
+                '</a>' +
                 '<a href="' + esc(it.url) + '" class="font-semibold text-[var(--ink)] hover:text-[var(--accent)]">' + esc(readLabel) + '</a>' +
               '</div>' +
             '</article>'

@@ -6,6 +6,8 @@ export type PostEntry = CollectionEntry<'posts'>;
 export interface EditorProfile {
   id: string;
   initials: string;
+  avatar: string;
+  url: string;
   color: string;
   name: Record<Lang, string>;
   role: Record<Lang, string>;
@@ -17,6 +19,8 @@ export const ARTECH_URL = 'https://artech-ict.com';
 export const AUTHOR_ARAM: EditorProfile = {
   id: 'aram-azarm',
   initials: 'AA',
+  avatar: '/images/aram-azarm.webp',
+  url: ARTECH_URL,
   color: '#0f766e',
   name: {
     en: 'Aram Azarm',

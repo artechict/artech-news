@@ -45,14 +45,31 @@ const t = DICT[lang];
         <p class="mt-1 text-sm text-[var(--ink-muted)]">{t.aboutPage.teamSubtitle}</p>
       </div>
       <div class="editorial-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-5 max-w-2xl">
-        <span
-          class="w-14 h-14 rounded-full flex items-center justify-center text-lg font-bold text-white shrink-0"
-          style={`background:${AUTHOR_ARAM.color}`}
+        <a
+          href={AUTHOR_ARAM.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0"
         >
-          {AUTHOR_ARAM.initials}
-        </span>
+          <img
+            src={AUTHOR_ARAM.avatar}
+            alt={AUTHOR_ARAM.name[lang]}
+            width="80"
+            height="80"
+            class="w-20 h-20 rounded-full object-cover object-top ring-2 ring-[var(--border-strong)] hover:ring-[var(--accent)] transition-all"
+          />
+        </a>
         <div class="space-y-1.5 min-w-0">
-          <h3 class="font-bold text-lg text-[var(--ink)]">{AUTHOR_ARAM.name[lang]}</h3>
+          <h3 class="font-bold text-lg text-[var(--ink)]">
+            <a
+              href={AUTHOR_ARAM.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--accent)] transition-colors"
+            >
+              {AUTHOR_ARAM.name[lang]}
+            </a>
+          </h3>
           <div class="text-xs font-semibold cat-label">{AUTHOR_ARAM.role[lang]}</div>
           <p class="text-sm text-[var(--ink-muted)] leading-relaxed pt-1">{AUTHOR_ARAM.bio[lang]}</p>
           <div class="pt-2">
