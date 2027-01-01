@@ -114,12 +114,17 @@ function parseXmlItems(xml, sourceName, weight) {
       block.match(/<pubDate\b[^>]*>([\s\S]*?)<\/pubDate>/i) ||
       block.match(/<published\b[^>]*>([\s\S]*?)<\/published>/i) ||
       block.match(/<updated\b[^>]*>([\s\S]*?)<\/updated>/i);
+    const mediaMatch =
+      block.match(/<media:(?:content|thumbnail)\b[^>]*url=["']([^"']+)["'][^>]*\/?>/i) ||
+      block.match(/<enclosure\b[^>]*type=["']image\/[^"']+["'][^>]*url=["']([^"']+)["'][^>]*\/?>/i) ||
+      block.match(/<enclosure\b[^>]*url=["']([^"']+)["'][^>]*type=["']image\/[^"']+["'][^>]*\/?>/i);
 
     const title = stripTags(titleMatch?.[1] || '').slice(0, 220);
     const url = decodeHtml((linkHref?.[1] || linkText?.[1] || '').trim());
     const snippet = stripTags(descMatch?.[1] || '').slice(0, 500);
     const dateRaw = dateMatch ? stripTags(dateMatch[1]) : '';
     const parsedDate = dateRaw ? new Date(dateRaw) : new Date();
+    const feedImage = mediaMatch?.[1] ? decodeHtml(mediaMatch[1].trim()) : undefined;
 
     if (title && /^https?:\/\//.test(url)) {
       items.push({
@@ -128,6 +133,7 @@ function parseXmlItems(xml, sourceName, weight) {
         snippet,
         sourceName,
         weight,
+        feedImage: feedImage && /^https?:\/\//.test(feedImage) ? feedImage : undefined,
         publishedAt: Number.isNaN(parsedDate.getTime()) ? new Date().toISOString() : parsedDate.toISOString(),
       });
     }
@@ -246,6 +252,7 @@ async function collectCandidates() {
             weight: 9,
             publishedAt: repo.pushed_at || repo.created_at || new Date().toISOString(),
             repoUrl: normalizeUrl(repo.html_url),
+            feedImage: `https://opengraph.githubassets.com/1/${repo.full_name}`,
             homepage: repo.homepage && /^https?:\/\//.test(repo.homepage) ? normalizeUrl(repo.homepage) : undefined,
           });
         }
@@ -324,6 +331,46 @@ async function tryDownloadOgImage(imageUrl, slug) {
   }
 }
 
+function extractGeminiText(data) {
+  if (typeof data?.output_text === 'string' && data.output_text.trim()) {
+    return data.output_text.trim();
+  }
+  // Modern Interactions API REST shape: data.steps[].content[] where step.type === 'model_output'
+  if (Array.isArray(data?.steps)) {
+    for (let i = data.steps.length - 1; i >= 0; i--) {
+      const step = data.steps[i];
+      if (step?.type === 'model_output' && Array.isArray(step.content)) {
+        const textParts = step.content
+          .filter((c) => c && (c.type === 'text' || (typeof c.text === 'string' && c.type !== 'thought')))
+          .map((c) => c.text || '');
+        if (textParts.join('').trim()) return textParts.join('').trim();
+      }
+    }
+  }
+  // Legacy / SDK fallback shapes
+  if (Array.isArray(data?.outputs)) {
+    for (let i = data.outputs.length - 1; i >= 0; i--) {
+      const out = data.outputs[i];
+      if (typeof out?.text === 'string' && out.text.trim()) return out.text.trim();
+      if (Array.isArray(out?.content)) {
+        const txt = out.content.filter((c) => c?.type === 'text').map((c) => c.text || '').join('').trim();
+        if (txt) return txt;
+      }
+    }
+  }
+  return '';
+}
+
+function parseJsonLoose(text) {
+  const cleaned = String(text || '')
+    .trim()
+    .replace(/^```json\s*/i, '')
+    .replace(/^```\s*/i, '')
+    .replace(/\s*```$/, '')
+    .trim();
+  return JSON.parse(cleaned);
+}
+
 /**
  * Call Gemini Interactions API (v1beta/interactions) with strict JSON schema output.
  * Does NOT pass deprecated temperature/top_p/top_k parameters.
@@ -361,14 +408,11 @@ async function callGeminiJson({ model, prompt, schema }) {
         throw new Error(`Gemini HTTP ${res.status}: ${rawText.slice(0, 400)}`);
       }
       const data = JSON.parse(rawText);
-      const outputText =
-        data.output_text ||
-        (Array.isArray(data.outputs) && data.outputs.length ? data.outputs[data.outputs.length - 1]?.text : '') ||
-        '';
+      const outputText = extractGeminiText(data);
       if (!outputText) {
-        throw new Error(`Empty Gemini response payload: ${rawText.slice(0, 300)}`);
+        throw new Error(`Empty Gemini response payload: ${rawText.slice(0, 600)}`);
       }
-      return JSON.parse(outputText);
+      return parseJsonLoose(outputText);
     } catch (err) {
       lastErr = err;
       if (attempt < 3) {
@@ -645,8 +689,13 @@ ${payloadToTranslate}`,
     return;
   }
 
-  // Download real source OpenGraph image if valid, otherwise fall back to varied editorial SVG art
-  const realCover = await tryDownloadOgImage(ogImageUrl, slug);
+  // Prefer real source OpenGraph image → RSS feed thumbnail → GitHub social card → fallback varied SVG art
+  const imageCandidates = [ogImageUrl, winner.feedImage].filter(Boolean);
+  let realCover = null;
+  for (const imgUrl of imageCandidates) {
+    realCover = await tryDownloadOgImage(imgUrl, slug);
+    if (realCover) break;
+  }
   if (realCover) {
     coverPath = realCover;
   } else {
