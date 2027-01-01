@@ -7,7 +7,7 @@ date: 2027-01-01T20:47:50.264Z
 shift: news
 category: ecosystem
 readingTime: 3
-cover: /covers/tokenizers-v1-release.svg
+cover: /covers/tokenizers-v1-release.webp
 featured: true
 tags: ["tokenizers", "huggingface", "performance", "nlp"]
 tldr:

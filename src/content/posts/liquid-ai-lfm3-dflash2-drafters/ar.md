@@ -7,7 +7,7 @@ date: 2027-01-01T20:49:15.369Z
 shift: tool
 category: tool
 readingTime: 3
-cover: /covers/liquid-ai-lfm3-dflash2-drafters.svg
+cover: /covers/liquid-ai-lfm3-dflash2-drafters.webp
 featured: true
 tags: ["edge-ai", "speculative-decoding", "lfm3", "inference"]
 tldr:

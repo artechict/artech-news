@@ -280,30 +280,56 @@ function loadHistory() {
   }
 }
 
+function extractArticleImageCandidates(html, pageUrl) {
+  const urls = [];
+  const add = (raw) => {
+    if (!raw) return;
+    try {
+      const candidate = new URL(decodeHtml(String(raw).trim()), pageUrl).toString();
+      if (/^https?:\/\//.test(candidate) && !/\.svg(\?|$)/i.test(candidate) && !/avatar|favicon|logo|icon|badge|emoji|1x1|pixel/i.test(candidate)) {
+        if (!urls.includes(candidate)) urls.push(candidate);
+      }
+    } catch {}
+  };
+
+  // 1. OpenGraph & Twitter meta images
+  for (const m of html.matchAll(/<meta[^>]+(?:property|name)=["'](?:og:image|og:image:secure_url|twitter:image|twitter:image:src)["'][^>]+content=["']([^"']+)["']/gi)) {
+    add(m[1]);
+  }
+  for (const m of html.matchAll(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|og:image:secure_url|twitter:image|twitter:image:src)["']/gi)) {
+    add(m[1]);
+  }
+
+  // 2. JSON-LD "image"
+  for (const m of html.matchAll(/"image"\s*:\s*"(https?:\/\/[^"]+)"/gi)) {
+    add(m[1]);
+  }
+
+  // 3. First real inline article images (prefer PNG/WEBP/JPG before GIF)
+  const bodyImgs = [];
+  for (const m of html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) {
+    bodyImgs.push(m[1]);
+  }
+  const staticImgs = bodyImgs.filter((s) => /\.(?:webp|png|jpe?g)(\?|$)/i.test(s) || /lh3\.googleusercontent\.com/i.test(s));
+  for (const s of staticImgs.slice(0, 5)) add(s);
+  for (const s of bodyImgs.slice(0, 5)) add(s);
+
+  return urls;
+}
+
 async function fetchSourceBundle(url) {
   try {
     const res = await fetchWithTimeout(url, {}, 12000);
-    if (!res.ok) return { text: '', ogImageUrl: null };
+    if (!res.ok) return { text: '', imageUrls: [] };
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('text/html') && !contentType.includes('text/plain')) {
-      return { text: '', ogImageUrl: null };
+      return { text: '', imageUrls: [] };
     }
     const html = await res.text();
-    const ogMatch =
-      html.match(/<meta[^>]+(?:property|name)=["'](?:og:image|og:image:secure_url|twitter:image|twitter:image:src)["'][^>]+content=["']([^"']+)["']/i) ||
-      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|og:image:secure_url|twitter:image|twitter:image:src)["']/i);
-    let ogImageUrl = null;
-    if (ogMatch?.[1]) {
-      try {
-        const candidate = new URL(decodeHtml(ogMatch[1].trim()), url).toString();
-        if (/^https?:\/\//.test(candidate) && !/\.svg(\?|$)/i.test(candidate)) {
-          ogImageUrl = candidate;
-        }
-      } catch {}
-    }
-    return { text: stripTags(html).slice(0, 6500), ogImageUrl };
+    const imageUrls = extractArticleImageCandidates(html, url);
+    return { text: stripTags(html).slice(0, 6500), imageUrls };
   } catch {
-    return { text: '', ogImageUrl: null };
+    return { text: '', imageUrls: [] };
   }
 }
 
@@ -321,6 +347,10 @@ function hasValidImageMagicBytes(buf, ext) {
       buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
       buf.subarray(8, 12).toString('ascii') === 'WEBP'
     );
+  }
+  if (ext === 'gif') {
+    const sig = buf.subarray(0, 6).toString('ascii');
+    return sig === 'GIF87a' || sig === 'GIF89a';
   }
   return false;
 }
@@ -359,11 +389,12 @@ async function tryDownloadOgImage(imageUrl, slug) {
     if (ct.includes('image/webp')) ext = 'webp';
     else if (ct.includes('image/jpeg') || ct.includes('image/jpg')) ext = 'jpg';
     else if (ct.includes('image/png')) ext = 'png';
+    else if (ct.includes('image/gif')) ext = 'gif';
     if (!ext) return null;
 
     const buf = Buffer.from(await res.arrayBuffer());
-    // Skip tiny tracking pixels / logos (<12KB), oversized files (>1.8MB), and fake/corrupt payloads
-    if (buf.length < 12000 || buf.length > 1800000) return null;
+    // Skip tiny tracking pixels / logos (<12KB), oversized files (>3.5MB), and fake/corrupt payloads
+    if (buf.length < 12000 || buf.length > 3670016) return null;
     if (!hasValidImageMagicBytes(buf, ext)) {
       console.warn(`[Artech News] Rejected image failing magic-byte verification: ${imageUrl}`);
       return null;
@@ -583,8 +614,8 @@ Return JSON choosing the single best index.`,
   const winner = fresh[Math.max(0, Math.min(fresh.length - 1, selection.selectedIndex || 0))];
   console.log(`[Artech News] Winner: ${winner.title} (${winner.url}) | reason: ${selection.reason}`);
 
-  // Fetch full text + official OpenGraph thumbnail of winner page
-  const { text: fetchedText, ogImageUrl } = await fetchSourceBundle(winner.url);
+  // Fetch full text + ranked real image candidates from winner page
+  const { text: fetchedText, imageUrls } = await fetchSourceBundle(winner.url);
   const allowlist = [winner.url, winner.repoUrl, winner.homepage].filter(Boolean);
 
   // Step 2: Draft grounded English master post
@@ -747,10 +778,12 @@ ${payloadToTranslate}`,
     return;
   }
 
-  // Prefer real source OpenGraph image → RSS feed thumbnail → GitHub social card → fallback varied SVG art
-  const imageCandidates = [ogImageUrl, winner.feedImage].filter(Boolean);
+  // Prefer real source images (og:image / JSON-LD / inline article img / RSS thumbnail / GitHub card) -> fallback SVG only as last resort
+  const imageCandidates = [...(imageUrls || []), winner.feedImage].filter(Boolean);
+  // Sort so crisp static raster images (.webp/.png/.jpg) are tried before animated .gif when both exist
+  imageCandidates.sort((a, b) => (/\.gif(\?|$)/i.test(a) ? 1 : 0) - (/\.gif(\?|$)/i.test(b) ? 1 : 0));
   let realCover = null;
-  for (const imgUrl of imageCandidates) {
+  for (const imgUrl of imageCandidates.slice(0, 8)) {
     realCover = await tryDownloadOgImage(imgUrl, slug);
     if (realCover) break;
   }
