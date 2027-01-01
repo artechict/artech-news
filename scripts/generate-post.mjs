@@ -642,6 +642,7 @@ Formatting rules:
 
 Strict rules:
 - Preserve every fact, number, markdown heading structure (## / ###), bullet list, and inline code block faithfully.
+- Keep exact proper nouns for AI models, labs, repos, and products (e.g., AlphaFold, OpenAI, DeepMind, Gemini, Claude, GitHub, Hugging Face, PyTorch) in Latin script or exact accurate spelling — NEVER distort or misspell brand names.
 - Never invent extra claims or URLs.
 
 English master JSON:
