@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import { DICT, LANGS, formatDate, type Lang } from '../../lib/i18n';
-import { getEditorForCategory, getPostsByLang } from '../../lib/posts';
+import { ARTECH_URL, getEditorForCategory, getPostsByLang } from '../../lib/posts';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -14,10 +14,9 @@ const posts = await getPostsByLang(lang);
 
 const leadPost = posts[0];
 const leadEditor = leadPost ? getEditorForCategory(leadPost.data.category) : null;
-const sidePosts = posts.slice(1, 5);
-const gridPosts = posts.length > 2 ? posts.slice(1) : posts;
-const toolPreview = posts.filter((p) => p.data.category === 'tool' || Boolean(p.data.toolMeta)).slice(0, 2);
-const latestDate = posts[0]?.data.date;
+const secondaryPosts = posts.slice(1, 3);
+const topSlugs = new Set([leadPost?.data.postSlug, ...secondaryPosts.map((p) => p.data.postSlug)].filter(Boolean));
+const toolPreview = posts.filter((p) => p.data.category === 'tool' || Boolean(p.data.toolMeta)).slice(0, 3);
 const categories = ['all', 'model', 'tool', 'research', 'ecosystem'] as const;
 
 const jsonLd = {
@@ -29,220 +28,139 @@ const jsonLd = {
   inLanguage: lang,
   publisher: {
     '@type': 'Organization',
-    name: 'Artech News',
-    url: 'https://news.artech-ict.com',
+    name: 'Artech',
+    url: ARTECH_URL,
   },
 };
 ---
 
 <BaseLayout lang={lang} pagePath="/" jsonLd={jsonLd}>
-  <!-- Subtle Editorial Masthead -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 flex flex-wrap items-end justify-between gap-4 border-b hairline">
-    <div>
-      <p class="text-xs font-semibold uppercase tracking-[0.14em] cat-label flex flex-wrap items-center gap-2">
-        <span>{t.brandTagline}</span>
-        <span class="text-[var(--border-strong)]">·</span>
-        <a href="https://artech-ict.com" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
-          {t.partOfBrand}
+  <!-- Clean Newsroom Header Title -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-7">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <a
+          href={ARTECH_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] text-xs font-semibold hover:opacity-85 transition-opacity"
+        >
+          <span>{t.partOfBrand}</span>
+          <span>·</span>
+          <span dir="ltr">artech-ict.com</span>
         </a>
-      </p>
-      <p class="mt-1 text-sm text-[var(--ink-muted)] max-w-xl">
-        {t.siteDescription}
-      </p>
-    </div>
-    {latestDate && (
-      <div class="text-xs text-[var(--ink-muted)]">
-        <time datetime={latestDate.toISOString()}>{formatDate(latestDate, lang)}</time>
+        <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-[var(--ink)]">
+          Artech News
+        </h1>
+        <p class="text-[15px] sm:text-base text-[var(--ink-muted)] max-w-2xl leading-relaxed">
+          {t.siteDescription}
+        </p>
       </div>
-    )}
+    </div>
   </section>
 
-  <!-- Featured Story + Editors' Picks -->
+  <!-- Full-Width Apple Newsroom Lead Feature Card -->
   {leadPost && leadEditor && (
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-        <!-- Lead Feature Card -->
-        <article class="lg:col-span-8 editorial-card rounded-3xl overflow-hidden flex flex-col group">
-          <a
-            href={`/${lang}/posts/${leadPost.data.postSlug}/`}
-            class="block aspect-[16/9] bg-[var(--bg-soft)] border-b hairline overflow-hidden"
-          >
-            <img
-              src={leadPost.data.cover}
-              alt={leadPost.data.title}
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
-            />
-          </a>
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+      <article class="group newsroom-card rounded-[30px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <a
+          href={`/${lang}/posts/${leadPost.data.postSlug}/`}
+          class="lg:col-span-7 relative block aspect-[16/10] lg:aspect-auto lg:min-h-[380px] bg-[var(--bg-soft)] overflow-hidden"
+        >
+          <img
+            src={leadPost.data.cover}
+            alt={leadPost.data.title}
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+          />
+        </a>
 
-          <div class="p-6 sm:p-8 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-3 mb-3.5">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class={`text-xs font-semibold px-3 py-1 rounded-full cat-pill-${leadPost.data.category}`}>
-                  {t.categories[leadPost.data.category]}
-                </span>
-                <span class="text-xs font-medium px-2.5 py-1 rounded-full border hairline text-[var(--ink-muted)]">
-                  {t.home.featuredLabel}
-                </span>
-              </div>
-
+        <div class="lg:col-span-5 p-6 sm:p-9 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class={`text-xs font-semibold px-3 py-1 rounded-full cat-pill-${leadPost.data.category}`}>
+                {t.categories[leadPost.data.category]}
+              </span>
               <button
                 type="button"
                 data-bookmark-slug={leadPost.data.postSlug}
                 data-label-save={t.actions.bookmark}
                 data-label-saved={t.actions.bookmarked}
                 aria-pressed="false"
-                class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border hairline hover:border-[var(--border-strong)] text-[var(--ink-secondary)] [&.is-bookmarked]:border-[var(--accent)] [&.is-bookmarked]:text-[var(--accent)] cursor-pointer transition-colors"
+                class="w-9 h-9 rounded-full bg-[var(--bg-soft)] flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--accent)] [&.is-bookmarked]:text-[var(--accent)] cursor-pointer transition-colors"
+                aria-label={t.actions.bookmark}
               >
-                <svg data-bm-outline class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <svg data-bm-outline class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                   <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
                 </svg>
-                <svg data-bm-solid class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor">
+                <svg data-bm-solid class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M6 3a2 2 0 0 0-2 2v16l8-4.5L20 21V5a2 2 0 0 0-2-2H6z" />
                 </svg>
-                <span data-bm-label>{t.actions.bookmark}</span>
               </button>
             </div>
 
             <a href={`/${lang}/posts/${leadPost.data.postSlug}/`} class="block">
-              <h1 class="text-2xl sm:text-[2.15rem] font-extrabold leading-[1.2] tracking-tight text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-[1.2] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
                 {leadPost.data.title}
-              </h1>
-              <p class="mt-3 text-[15px] sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+              </h2>
+              <p class="mt-3.5 text-[15px] text-[var(--ink-secondary)] leading-relaxed">
                 {leadPost.data.excerpt}
               </p>
             </a>
+          </div>
 
-            <!-- Brief Takeaways Strip -->
-            {leadPost.data.tldr?.length > 0 && (
-              <ul class="mt-5 p-4 rounded-2xl bg-[var(--bg-soft)] border hairline space-y-2 text-sm text-[var(--ink-secondary)]">
-                {leadPost.data.tldr.slice(0, 2).map((point) => (
-                  <li class="flex items-start gap-2.5 leading-relaxed">
-                    <span class="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"></span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <div class="mt-auto pt-6">
-              <div class="pt-5 flex flex-wrap items-center justify-between gap-4 border-t hairline">
-              <div class="flex items-center gap-3 text-xs">
-                <a
-                  href={leadEditor.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="flex items-center gap-2.5 group/author"
-                >
-                  <img
-                    src={leadEditor.avatar}
-                    alt={leadEditor.name[lang]}
-                    width="36"
-                    height="36"
-                    class="w-9 h-9 rounded-full object-cover object-top ring-1 ring-[var(--border-strong)] shrink-0"
-                  />
-                  <div>
-                    <div class="font-semibold text-[var(--ink)] group-hover/author:text-[var(--accent)] transition-colors">
-                      {leadEditor.name[lang]}
-                    </div>
-                    <div class="text-[var(--ink-muted)]">
-                      <time datetime={leadPost.data.date.toISOString()}>{formatDate(leadPost.data.date, lang)}</time>
-                      {' · '}
-                      {leadPost.data.readingTime} {t.article.minRead}
-                    </div>
-                  </div>
-                </a>
+          <div class="mt-7 pt-5 border-t hairline flex flex-wrap items-center justify-between gap-4">
+            <a
+              href={leadEditor.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2.5 text-xs group/author"
+            >
+              <img
+                src={leadEditor.avatar}
+                alt={leadEditor.name[lang]}
+                width="36"
+                height="36"
+                class="w-9 h-9 rounded-full object-cover object-top ring-1 ring-[var(--border-strong)] shrink-0"
+              />
+              <div>
+                <div class="font-semibold text-[var(--ink)] group-hover/author:text-[var(--accent)] transition-colors">
+                  {leadEditor.name[lang]}
+                </div>
+                <div class="text-[var(--ink-muted)]">
+                  <time datetime={leadPost.data.date.toISOString()}>{formatDate(leadPost.data.date, lang)}</time>
+                  {' · '}
+                  {leadPost.data.readingTime} {t.article.minRead}
+                </div>
               </div>
+            </a>
 
-              <a
-                href={`/${lang}/posts/${leadPost.data.postSlug}/`}
-                class="px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--bg)] text-xs font-semibold hover:opacity-90 transition-opacity"
-              >
-                {t.actions.readMore}
-              </a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Editors' Picks Panel -->
-        <aside class="lg:col-span-4 editorial-card rounded-3xl p-6 flex flex-col">
-          <div class="flex items-center justify-between pb-4 border-b hairline mb-2">
-            <h2 class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink)]">
-              {t.home.latestSidebarTitle}
-            </h2>
-            <a href={`/${lang}/archive/`} class="text-xs text-[var(--accent)] font-medium hover:underline underline-offset-4">
-              {t.nav.archive}
+            <a
+              href={`/${lang}/posts/${leadPost.data.postSlug}/`}
+              class="px-4 py-2 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold transition-colors"
+            >
+              {t.actions.readMore}
             </a>
           </div>
+        </div>
+      </article>
+    </section>
+  )}
 
-          <div class="divide-y divide-[var(--border)] flex-1">
-            {sidePosts.map((p) => {
-              const ed = getEditorForCategory(p.data.category);
-              return (
-                <article class="py-4 group">
-                  <div class="space-y-2.5">
-                    <a href={`/${lang}/posts/${p.data.postSlug}/`} class="block space-y-2.5">
-                      <div class="aspect-[16/9] rounded-xl overflow-hidden bg-[var(--bg-soft)] border hairline">
-                        <img
-                          src={p.data.cover}
-                          alt={p.data.title}
-                          loading="lazy"
-                          class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                        />
-                      </div>
-                      <span class={`inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full cat-pill-${p.data.category}`}>
-                        {t.categories[p.data.category]}
-                      </span>
-                      <h3 class="text-base font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-                        {p.data.title}
-                      </h3>
-                      <p class="text-xs text-[var(--ink-muted)] line-clamp-2 leading-relaxed">
-                        {p.data.excerpt}
-                      </p>
-                    </a>
-                    <div class="flex items-center gap-2 text-[11px] text-[var(--ink-muted)] pt-0.5">
-                      <a
-                        href={ed.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent)] transition-colors"
-                      >
-                        <img
-                          src={ed.avatar}
-                          alt={ed.name[lang]}
-                          width="20"
-                          height="20"
-                          loading="lazy"
-                          class="w-5 h-5 rounded-full object-cover object-top ring-1 ring-[var(--border-strong)] shrink-0"
-                        />
-                        <span>{ed.name[lang]}</span>
-                      </a>
-                      <span>·</span>
-                      <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          <div class="pt-4 mt-2 border-t hairline flex items-center justify-between text-xs">
-            <a href={`/${lang}/about/`} class="font-semibold text-[var(--ink-secondary)] hover:text-[var(--accent)] transition-colors">
-              {t.aboutPage.teamTitle} →
-            </a>
-            <a href={`/${lang}/rss.xml`} class="text-[var(--ink-muted)] hover:text-[var(--ink)]">
-              RSS
-            </a>
-          </div>
-        </aside>
+  <!-- Secondary 2-Column Newsroom Feature Row -->
+  {secondaryPosts.length > 0 && (
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {secondaryPosts.map((post) => (
+          <PostCard post={post} lang={lang} size="large" />
+        ))}
       </div>
     </section>
   )}
 
-  <!-- Latest Stories Grid with Clean Segmented Filter Pills (Zero clipping!) -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b hairline mb-8">
-      <h2 class="text-2xl font-extrabold tracking-tight text-[var(--ink)]">
+  <!-- Latest Stories Grid + Clean Segmented Filter Pills -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7">
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)]">
         {t.home.latestTitle}
       </h2>
 
@@ -260,8 +178,8 @@ const jsonLd = {
             class:list={[
               'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer',
               idx === 0
-                ? 'bg-[var(--bg-elevated)] text-[var(--ink)] shadow-sm border border-[var(--border)]'
-                : 'text-[var(--ink-muted)] hover:text-[var(--ink)] border border-transparent',
+                ? 'bg-[var(--bg-elevated)] text-[var(--ink)] shadow-xs'
+                : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
             ]}
           >
             {t.categories[cat]}
@@ -271,50 +189,57 @@ const jsonLd = {
     </div>
 
     <div id="feed-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {gridPosts.map((post) => (
-        <PostCard post={post} lang={lang} />
+      {posts.map((post) => (
+        <div
+          data-grid-item
+          data-category={post.data.category}
+          data-is-top={topSlugs.has(post.data.postSlug) ? 'true' : 'false'}
+          class:list={[topSlugs.has(post.data.postSlug) && 'hidden']}
+        >
+          <PostCard post={post} lang={lang} />
+        </div>
       ))}
     </div>
 
-    <div id="feed-empty" class="hidden editorial-soft rounded-2xl p-12 text-center text-sm text-[var(--ink-muted)] mt-6">
+    <div id="feed-empty" class="hidden editorial-card rounded-[24px] p-12 text-center text-sm text-[var(--ink-muted)] mt-6">
       {t.home.emptyFilter}
     </div>
   </section>
 
-  <!-- Tools Spotlight Band (if tools exist) -->
+  <!-- Tools & Software Showcase Band -->
   {toolPreview.length > 0 && (
     <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
-      <div class="editorial-card rounded-3xl p-6 sm:p-8">
+      <div class="editorial-card rounded-[30px] p-6 sm:p-9">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--amber)]">
+            <span class="text-xs font-semibold px-3 py-1 rounded-full cat-pill-tool">
               {t.categories.tool}
-            </p>
-            <h2 class="mt-1 text-xl sm:text-2xl font-bold text-[var(--ink)]">
+            </span>
+            <h2 class="mt-3 font-display text-2xl font-extrabold text-[var(--ink)]">
               {t.toolsPage.title}
             </h2>
           </div>
-          <a href={`/${lang}/tools/`} class="text-xs font-semibold text-[var(--accent)] hover:underline underline-offset-4">
+          <a href={`/${lang}/tools/`} class="text-sm font-semibold text-[var(--accent)] hover:underline underline-offset-4">
             {t.nav.tools} →
           </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           {toolPreview.map((tool) => (
             <a
               href={`/${lang}/posts/${tool.data.postSlug}/`}
-              class="editorial-soft rounded-2xl p-4 flex items-center gap-4 hover:border-[var(--border-strong)] transition-colors group"
+              class="rounded-2xl p-3.5 bg-[var(--bg-soft)] border hairline hover:border-[var(--border-strong)] transition-all group flex items-center gap-3.5"
             >
-              <div class="w-24 sm:w-28 aspect-[16/10] rounded-xl overflow-hidden bg-[var(--bg-elevated)] border hairline shrink-0">
+              <div class="w-20 aspect-[4/3] rounded-xl overflow-hidden bg-[var(--bg-elevated)] shrink-0">
                 <img src={tool.data.cover} alt={tool.data.title} loading="lazy" class="w-full h-full object-cover" />
               </div>
               <div class="min-w-0 flex-1">
                 {tool.data.toolMeta && (
-                  <span class="text-[10px] font-semibold uppercase tracking-wide text-[var(--amber)]">
+                  <span class="text-[10px] font-semibold uppercase tracking-wide text-[var(--indigo)]">
                     {t.pricing[tool.data.toolMeta.pricing]}
                   </span>
                 )}
-                <h3 class="text-sm sm:text-base font-bold text-[var(--ink)] group-hover:text-[var(--accent)] line-clamp-2 mt-0.5">
+                <h3 class="text-sm font-bold text-[var(--ink)] group-hover:text-[var(--accent)] line-clamp-2 mt-0.5 leading-snug">
                   {tool.data.title}
                 </h3>
               </div>
@@ -329,7 +254,7 @@ const jsonLd = {
 <script is:inline>
   (function () {
     var btns = document.querySelectorAll('[data-filter-btn]');
-    var cards = document.querySelectorAll('#feed-grid [data-post-card]');
+    var items = document.querySelectorAll('#feed-grid [data-grid-item]');
     var empty = document.getElementById('feed-empty');
     if (!btns.length) return;
 
@@ -340,17 +265,18 @@ const jsonLd = {
           var active = b === btn;
           b.setAttribute('aria-selected', active ? 'true' : 'false');
           b.className = active
-            ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer bg-[var(--bg-elevated)] text-[var(--ink)] shadow-sm border border-[var(--border)]'
-            : 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer text-[var(--ink-muted)] hover:text-[var(--ink)] border border-transparent';
+            ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer bg-[var(--bg-elevated)] text-[var(--ink)] shadow-xs'
+            : 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer text-[var(--ink-muted)] hover:text-[var(--ink)]';
         });
 
-        var visible = 0;
-        cards.forEach(function (card) {
-          var show = cat === 'all' || card.getAttribute('data-category') === cat;
-          card.classList.toggle('hidden', !show);
-          if (show) visible++;
+        var visibleInGrid = 0;
+        items.forEach(function (item) {
+          var isTop = item.getAttribute('data-is-top') === 'true';
+          var show = cat === 'all' ? !isTop : item.getAttribute('data-category') === cat;
+          item.classList.toggle('hidden', !show);
+          if (show) visibleInGrid++;
         });
-        if (empty) empty.classList.toggle('hidden', visible > 0);
+        if (empty) empty.classList.toggle('hidden', visibleInGrid > 0);
       });
     });
   })();

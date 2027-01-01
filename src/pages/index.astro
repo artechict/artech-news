@@ -6,7 +6,7 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://news.artec
 ---
 
 <!doctype html>
-<html lang="en" dir="ltr" data-lang="en" class="dark">
+<html lang="en" dir="ltr" data-lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -38,8 +38,7 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://news.artec
 
         try {
           var savedTheme = localStorage.getItem('artech-theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : prefersDark !== false);
+          document.documentElement.classList.toggle('dark', savedTheme === 'dark');
         } catch (e) {}
 
         var target = null;

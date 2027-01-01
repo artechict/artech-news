@@ -165,18 +165,21 @@ const pagePath = `/posts/${d.postSlug}/`;
         </header>
 
         <!-- Cover Image -->
-        <figure class="mt-8 rounded-2xl overflow-hidden bg-[var(--bg-soft)]">
+        <figure class="mt-8 rounded-[26px] overflow-hidden bg-[var(--bg-soft)] border hairline shadow-md">
           <img src={d.cover} alt={d.title} class="w-full h-auto block" />
         </figure>
 
         <!-- Key Takeaways -->
-        <section class="mt-9 ps-5 border-s-2 border-[var(--accent)] space-y-2.5">
-          <h2 class="text-xs font-bold uppercase tracking-[0.12em] cat-label">
+        <section class="mt-9 editorial-card rounded-[22px] p-6 space-y-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-[0.1em] cat-label">
             {t.article.tldr}
           </h2>
           <ul class="space-y-2 text-[15px] text-[var(--ink)] leading-relaxed">
             {d.tldr.map((bullet) => (
-              <li>{bullet}</li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"></span>
+                <span>{bullet}</span>
+              </li>
             ))}
           </ul>
         </section>
@@ -229,8 +232,8 @@ const pagePath = `/posts/${d.postSlug}/`;
         </div>
 
         <!-- Editorial Perspective -->
-        <section class="mt-10 p-5 rounded-xl bg-[var(--bg-soft)] border hairline">
-          <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)] mb-1.5">
+        <section class="mt-10 p-6 rounded-[22px] bg-[var(--accent-soft)] border hairline">
+          <div class="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--accent)] mb-1.5">
             {t.article.whyItMatters}
           </div>
           <p class="text-sm sm:text-[15px] text-[var(--ink)] leading-relaxed">

@@ -10,22 +10,22 @@ const t = DICT[lang];
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t hairline mt-24 hide-in-focus">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<footer class="mt-20 border-t hairline bg-[var(--bg-elevated)] hide-in-focus">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
     <div class="space-y-1.5">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="font-display font-bold text-sm text-[var(--ink)]">Artech News</span>
+        <span class="font-display font-bold text-[15px] text-[var(--ink)]">Artech News</span>
         <span class="text-[var(--border-strong)]">·</span>
         <a
           href="https://artech-ict.com"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-xs font-medium text-[var(--accent)] hover:underline underline-offset-4"
+          class="text-xs font-semibold text-[var(--accent)] hover:underline underline-offset-4"
         >
           {t.partOfBrand} (artech-ict.com) ↗
         </a>
       </div>
-      <p class="text-xs text-[var(--ink-muted)]">{t.footer.note}</p>
+      <p class="text-xs text-[var(--ink-muted)] max-w-md">{t.footer.note}</p>
     </div>
 
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--ink-muted)]">
@@ -47,11 +47,11 @@ const year = new Date().getFullYear();
       <button
         type="button"
         id="pwa-install-btn"
-        class="hidden text-[var(--accent)] hover:underline cursor-pointer"
+        class="hidden text-[var(--accent)] font-semibold hover:underline cursor-pointer"
       >
         {t.actions.installApp}
       </button>
-      <span class="text-[var(--ink-muted)]">© {year} {t.footer.rights}</span>
+      <span>© {year} {t.footer.rights}</span>
     </div>
   </div>
 </footer>

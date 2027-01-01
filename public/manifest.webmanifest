@@ -4,8 +4,8 @@
   "description": "Independent coverage of artificial intelligence, research, and emerging software.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0C0E11",
-  "theme_color": "#0C0E11",
+  "background_color": "#F5F5F7",
+  "theme_color": "#F5F5F7",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -38,7 +38,7 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
 ---
 
 <!doctype html>
-<html lang={meta.code} dir={meta.dir} data-lang={meta.code} class="dark">
+<html lang={meta.code} dir={meta.dir} data-lang={meta.code}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -58,7 +58,7 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#0C0E11" />
+    <meta name="theme-color" content="#F5F5F7" />
 
     <meta property="og:site_name" content="Artech News" />
     <meta property="og:type" content={type} />
@@ -88,11 +88,10 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
       (function () {
         try {
           var saved = localStorage.getItem('artech-theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var useDark = saved ? saved === 'dark' : prefersDark !== false;
+          var useDark = saved === 'dark';
           document.documentElement.classList.toggle('dark', useDark);
           var metaTheme = document.querySelector('meta[name="theme-color"]');
-          if (metaTheme) metaTheme.setAttribute('content', useDark ? '#0C0E11' : '#FAF9F6');
+          if (metaTheme) metaTheme.setAttribute('content', useDark ? '#000000' : '#F5F5F7');
         } catch (e) {}
       })();
     </script>

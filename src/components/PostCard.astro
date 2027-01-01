@@ -5,14 +5,16 @@ import { getEditorForCategory, type PostEntry } from '../lib/posts';
 interface Props {
   post: PostEntry;
   lang: Lang;
+  size?: 'normal' | 'large';
 }
 
-const { post, lang } = Astro.props;
+const { post, lang, size = 'normal' } = Astro.props;
 const t = DICT[lang];
 const d = post.data;
 const editor = getEditorForCategory(d.category);
 const href = `/${lang}/posts/${d.postSlug}/`;
 const pillClass = `cat-pill-${d.category}`;
+const isLarge = size === 'large';
 ---
 
 <article
@@ -20,26 +22,32 @@ const pillClass = `cat-pill-${d.category}`;
   data-category={d.category}
   data-slug={d.postSlug}
   data-pricing={d.toolMeta?.pricing ?? ''}
-  class="group editorial-card rounded-2xl overflow-hidden flex flex-col hover:-translate-y-0.5"
+  class="group newsroom-card rounded-[26px] overflow-hidden flex flex-col"
 >
-  <a href={href} class="block relative aspect-[16/10] overflow-hidden bg-[var(--bg-soft)] border-b hairline">
+  <a
+    href={href}
+    class:list={[
+      'block relative overflow-hidden bg-[var(--bg-soft)]',
+      isLarge ? 'aspect-[16/9]' : 'aspect-[16/10]',
+    ]}
+  >
     <img
       src={d.cover}
       alt={d.title}
       loading="lazy"
       decoding="async"
-      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.035]"
+      class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
     />
   </a>
 
-  <div class="p-5 flex-1 flex flex-col">
+  <div class:list={['flex-1 flex flex-col', isLarge ? 'p-6 sm:p-7' : 'p-5 sm:p-6']}>
     <div class="flex items-center justify-between gap-2 mb-3">
       <div class="flex items-center gap-2 flex-wrap">
-        <span class={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${pillClass}`}>
+        <span class={`text-[11px] font-semibold px-2.5 py-1 rounded-full ${pillClass}`}>
           {t.categories[d.category]}
         </span>
         {d.toolMeta && (
-          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border hairline text-[var(--ink-muted)]">
+          <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[var(--bg-soft)] text-[var(--ink-secondary)]">
             {t.pricing[d.toolMeta.pricing]}
           </span>
         )}
@@ -52,9 +60,9 @@ const pillClass = `cat-pill-${d.category}`;
         data-label-saved={t.actions.bookmarked}
         aria-label={t.actions.bookmark}
         aria-pressed="false"
-        class="p-1.5 -m-1 rounded-lg hover:bg-[var(--bg-soft)] text-[var(--ink-muted)] hover:text-[var(--ink)] [&.is-bookmarked]:text-[var(--accent)] cursor-pointer transition-colors"
+        class="w-8 h-8 -me-1 rounded-full hover:bg-[var(--bg-soft)] flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--accent)] [&.is-bookmarked]:text-[var(--accent)] cursor-pointer transition-colors"
       >
-        <svg data-bm-outline class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <svg data-bm-outline class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
         </svg>
         <svg data-bm-solid class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
@@ -64,15 +72,25 @@ const pillClass = `cat-pill-${d.category}`;
     </div>
 
     <a href={href} class="block flex-1">
-      <h3 class="text-lg font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors line-clamp-2">
+      <h3
+        class:list={[
+          'font-display font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors line-clamp-2',
+          isLarge ? 'text-xl sm:text-2xl' : 'text-[18px]',
+        ]}
+      >
         {d.title}
       </h3>
-      <p class="mt-2.5 text-sm text-[var(--ink-muted)] leading-relaxed line-clamp-3">
+      <p
+        class:list={[
+          'mt-2.5 text-[var(--ink-muted)] leading-relaxed',
+          isLarge ? 'text-[15px] line-clamp-3' : 'text-sm line-clamp-2',
+        ]}
+      >
         {d.excerpt}
       </p>
     </a>
 
-    <div class="mt-5 pt-3.5 border-t hairline flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+    <div class="mt-5 pt-4 border-t hairline flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
       <a
         href={editor.url}
         target="_blank"
@@ -88,7 +106,7 @@ const pillClass = `cat-pill-${d.category}`;
           decoding="async"
           class="w-6 h-6 rounded-full object-cover object-top ring-1 ring-[var(--border-strong)] shrink-0"
         />
-        <span class="font-medium text-[var(--ink-secondary)] group-hover/author:text-[var(--accent)] truncate transition-colors">
+        <span class="font-semibold text-[var(--ink-secondary)] group-hover/author:text-[var(--accent)] truncate transition-colors">
           {editor.name[lang]}
         </span>
       </a>
