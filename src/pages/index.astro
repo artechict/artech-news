@@ -1,0 +1,118 @@
+---
+import { LANGS, LANG_META } from '../lib/i18n';
+import '../styles/global.css';
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://news.artech-ict.com';
+---
+
+<!doctype html>
+<html lang="en" dir="ltr" data-lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artech News — AI Signal Lab</title>
+    <meta
+      name="description"
+      content="Artech News: Daily source-grounded AI briefings and practical tools in English, Persian, Arabic, and Sorani Kurdish."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="canonical" href={`${siteUrl}/en/`} />
+    {LANGS.map((l) => (
+      <link rel="alternate" hreflang={LANG_META[l].hreflang} href={`${siteUrl}/${l}/`} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/en/`} />
+
+    <!-- Auto-detect user's browser/OS language (respecting manual saved override) -->
+    <script is:inline>
+      (function () {
+        var SUPPORTED = ['en', 'fa', 'ar', 'ckb'];
+        function mapLang(tag) {
+          if (!tag) return null;
+          var t = String(tag).toLowerCase().trim();
+          if (t === 'fa' || t.startsWith('fa-') || t === 'prs') return 'fa';
+          if (t === 'ar' || t.startsWith('ar-')) return 'ar';
+          if (t === 'ckb' || t.startsWith('ckb-') || t === 'ku' || t.startsWith('ku-')) return 'ckb';
+          if (t === 'en' || t.startsWith('en-')) return 'en';
+          return null;
+        }
+
+        try {
+          var savedTheme = localStorage.getItem('artech-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : prefersDark !== false);
+        } catch (e) {}
+
+        var target = null;
+        try {
+          var saved = localStorage.getItem('artech-lang');
+          if (saved && SUPPORTED.indexOf(saved) !== -1) {
+            target = saved;
+          }
+        } catch (e) {}
+
+        if (!target) {
+          var langs = (navigator.languages && navigator.languages.length)
+            ? navigator.languages
+            : [navigator.language || navigator.userLanguage || 'en'];
+          for (var i = 0; i < langs.length; i++) {
+            var matched = mapLang(langs[i]);
+            if (matched) {
+              target = matched;
+              break;
+            }
+          }
+        }
+
+        if (!target) target = 'en';
+        window.location.replace('/' + target + '/' + window.location.search + window.location.hash);
+      })();
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0;url=/en/" />
+    </noscript>
+  </head>
+  <body class="min-h-screen flex items-center justify-center p-6">
+    <main class="max-w-xl w-full surface-card rounded-3xl p-8 sm:p-10 text-center space-y-6">
+      <div class="mx-auto w-14 h-14 rounded-2xl bg-[#0B0E14] border border-[var(--border-strong)] flex items-center justify-center">
+        <svg viewBox="0 0 32 32" class="w-8 h-8" fill="none" aria-hidden="true">
+          <path d="M8 23.5L16 7L24 23.5" stroke="#EEF2F6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M11.2 18.5H20.8" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="24.5" cy="8.5" r="2.4" fill="#F59E0B" />
+        </svg>
+      </div>
+
+      <div class="space-y-2">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+          ARTECH <span class="text-[var(--accent)]">NEWS</span>
+        </h1>
+        <p class="text-sm text-[var(--ink-muted)]">
+          Detecting your browser language · Choose your edition below
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        {LANGS.map((l) => (
+          <a
+            href={`/${l}/`}
+            data-pick={l}
+            dir={LANG_META[l].dir}
+            class="px-4 py-3 rounded-xl border hairline bg-[var(--bg-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] font-semibold text-sm transition-colors"
+          >
+            {LANG_META[l].nativeName}
+          </a>
+        ))}
+      </div>
+    </main>
+
+    <script is:inline>
+      document.addEventListener('click', function (ev) {
+        var el = ev.target && ev.target.closest ? ev.target.closest('[data-pick]') : null;
+        if (!el) return;
+        try {
+          localStorage.setItem('artech-lang', el.getAttribute('data-pick'));
+        } catch (e) {}
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,210 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchModal from '../components/SearchModal.astro';
+import { DICT, LANGS, LANG_META, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  jsonLd?: Record<string, unknown>;
+  /** Path suffix after `/{lang}` so language switcher keeps users on the same page */
+  pagePath?: string;
+}
+
+const {
+  lang,
+  title,
+  description,
+  image = '/favicon.svg',
+  type = 'website',
+  publishedTime,
+  jsonLd,
+  pagePath = '/',
+} = Astro.props;
+
+const meta = LANG_META[lang];
+const t = DICT[lang];
+const pageTitle = title ? `${title} · Artech News` : `Artech News — ${t.brandTagline}`;
+const pageDescription = description ?? t.siteDescription;
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://news.artech-ict.com';
+const normalizedPath = pagePath.startsWith('/') ? pagePath : `/${pagePath}`;
+const canonicalUrl = `${siteUrl}/${lang}${normalizedPath === '/' ? '/' : normalizedPath}`;
+const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
+---
+
+<!doctype html>
+<html lang={meta.code} dir={meta.dir} data-lang={meta.code} class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {LANGS.map((l) => (
+      <link
+        rel="alternate"
+        hreflang={LANG_META[l].hreflang}
+        href={`${siteUrl}/${l}${normalizedPath === '/' ? '/' : normalizedPath}`}
+      />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/en${normalizedPath === '/' ? '/' : normalizedPath}`} />
+    <link rel="alternate" type="application/rss+xml" title={`Artech News (${meta.nativeName})`} href={`/${lang}/rss.xml`} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0A0D12" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:site_name" content="Artech News" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={meta.intlLocale.replace('-', '_')} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Fonts: crisp Latin + full Persian/Arabic/Sorani Kurdish glyph coverage -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    {jsonLd && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+
+    <!-- Zero-FOUC theme init -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('artech-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var useDark = saved ? saved === 'dark' : prefersDark !== false;
+          document.documentElement.classList.toggle('dark', useDark);
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', useDark ? '#0A0D12' : '#F5F2EB');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="flex flex-col min-h-screen overflow-x-clip">
+    <Header lang={lang} pagePath={normalizedPath} />
+    <main class="flex-1 w-full">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <SearchModal lang={lang} />
+
+    <!-- Shared bookmark & theme & language utilities -->
+    <script is:inline>
+      (function () {
+        var STORAGE_KEY = 'artech-bookmarks-v1';
+
+        window.ArtechBookmarks = {
+          getAll: function () {
+            try {
+              var raw = localStorage.getItem(STORAGE_KEY);
+              var arr = raw ? JSON.parse(raw) : [];
+              return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+              return [];
+            }
+          },
+          has: function (slug) {
+            return this.getAll().indexOf(slug) !== -1;
+          },
+          toggle: function (slug) {
+            var list = this.getAll();
+            var idx = list.indexOf(slug);
+            var added = false;
+            if (idx === -1) {
+              list.unshift(slug);
+              added = true;
+            } else {
+              list.splice(idx, 1);
+            }
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {}
+            window.dispatchEvent(new CustomEvent('artech:bookmarks-changed', { detail: { list: list, slug: slug, added: added } }));
+            return added;
+          },
+          clear: function () {
+            try {
+              localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+            window.dispatchEvent(new CustomEvent('artech:bookmarks-changed', { detail: { list: [] } }));
+          }
+        };
+
+        function syncBookmarkButtons() {
+          var buttons = document.querySelectorAll('[data-bookmark-slug]');
+          buttons.forEach(function (btn) {
+            var slug = btn.getAttribute('data-bookmark-slug');
+            if (!slug) return;
+            var active = window.ArtechBookmarks.has(slug);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.classList.toggle('is-bookmarked', active);
+            var iconOutline = btn.querySelector('[data-bm-outline]');
+            var iconSolid = btn.querySelector('[data-bm-solid]');
+            var labelEl = btn.querySelector('[data-bm-label]');
+            if (iconOutline && iconSolid) {
+              iconOutline.classList.toggle('hidden', active);
+              iconSolid.classList.toggle('hidden', !active);
+            }
+            if (labelEl) {
+              labelEl.textContent = active
+                ? (btn.getAttribute('data-label-saved') || 'Saved')
+                : (btn.getAttribute('data-label-save') || 'Save');
+            }
+          });
+
+          var countBadges = document.querySelectorAll('[data-saved-count]');
+          var count = window.ArtechBookmarks.getAll().length;
+          countBadges.forEach(function (el) {
+            el.textContent = count > 0 ? String(count) : '';
+            el.classList.toggle('hidden', count === 0);
+          });
+        }
+
+        document.addEventListener('click', function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest('[data-bookmark-slug]') : null;
+          if (!btn) return;
+          ev.preventDefault();
+          ev.stopPropagation();
+          var slug = btn.getAttribute('data-bookmark-slug');
+          if (slug) {
+            window.ArtechBookmarks.toggle(slug);
+          }
+        });
+
+        window.addEventListener('artech:bookmarks-changed', syncBookmarkButtons);
+        document.addEventListener('DOMContentLoaded', syncBookmarkButtons);
+        syncBookmarkButtons();
+
+        // Remember user manual language choice
+        document.addEventListener('click', function (ev) {
+          var langLink = ev.target && ev.target.closest ? ev.target.closest('[data-set-lang]') : null;
+          if (!langLink) return;
+          try {
+            localStorage.setItem('artech-lang', langLink.getAttribute('data-set-lang'));
+          } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>

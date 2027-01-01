@@ -1,0 +1,143 @@
+---
+import { DICT, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = DICT[lang];
+---
+
+<div
+  id="search-modal"
+  class="fixed inset-0 z-50 hidden items-start justify-center pt-[10vh] px-4 bg-black/60 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-label={t.actions.search}
+  data-search-index={`/${lang}/search.json`}
+  data-empty-text={t.actions.searchEmpty}
+>
+  <div class="w-full max-w-2xl rounded-2xl surface-card overflow-hidden border border-[var(--border-strong)]">
+    <div class="flex items-center gap-3 px-4 py-3.5 border-b hairline">
+      <svg class="w-5 h-5 text-[var(--accent)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <input
+        id="search-input"
+        type="search"
+        autocomplete="off"
+        placeholder={t.actions.searchPlaceholder}
+        class="flex-1 bg-transparent outline-none text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+      />
+      <button
+        type="button"
+        id="search-close"
+        class="font-mono-tech text-[11px] px-2 py-1 rounded border hairline text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+        dir="ltr"
+      >
+        ESC
+      </button>
+    </div>
+
+    <div id="search-results" class="max-h-[60vh] overflow-y-auto divide-y divide-[var(--border)] p-2"></div>
+
+    <div class="px-4 py-2.5 border-t hairline bg-[var(--bg-soft)] flex items-center justify-between text-[11px] text-[var(--ink-muted)]">
+      <span>{t.actions.searchHint}</span>
+      <span class="font-mono-tech" dir="ltr">Artech Index · {lang.toUpperCase()}</span>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var modal = document.getElementById('search-modal');
+    var input = document.getElementById('search-input');
+    var resultsEl = document.getElementById('search-results');
+    var closeBtn = document.getElementById('search-close');
+    if (!modal || !input || !resultsEl) return;
+
+    var indexUrl = modal.getAttribute('data-search-index');
+    var emptyText = modal.getAttribute('data-empty-text') || 'No matches.';
+    var cache = null;
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function ensureIndex() {
+      if (cache) return Promise.resolve(cache);
+      return fetch(indexUrl)
+        .then(function (r) { return r.json(); })
+        .then(function (data) { cache = Array.isArray(data) ? data : []; return cache; })
+        .catch(function () { cache = []; return cache; });
+    }
+
+    function render(query) {
+      ensureIndex().then(function (items) {
+        var q = String(query || '').trim().toLowerCase();
+        var matches = !q
+          ? items.slice(0, 6)
+          : items.filter(function (it) {
+              var hay = [it.title, it.excerpt, it.sourceName, it.category, (it.tags || []).join(' '), (it.tldr || []).join(' ')].join(' ').toLowerCase();
+              return q.split(/\s+/).every(function (part) { return hay.indexOf(part) !== -1; });
+            });
+
+        if (!matches.length) {
+          resultsEl.innerHTML = '<div class="py-10 text-center text-sm text-[var(--ink-muted)]">' + escapeHtml(emptyText) + '</div>';
+          return;
+        }
+
+        resultsEl.innerHTML = matches.map(function (it) {
+          return (
+            '<a href="' + escapeHtml(it.url) + '" class="block px-3 py-3 rounded-xl hover:bg-[var(--bg-soft)] transition-colors">' +
+              '<div class="flex items-center justify-between gap-3 mb-1">' +
+                '<span class="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--accent)]">' + escapeHtml(it.categoryLabel || it.category) + '</span>' +
+                '<span class="font-mono-tech text-[10px] text-[var(--ink-muted)]" dir="ltr">' + escapeHtml(it.dateLabel || it.date) + '</span>' +
+              '</div>' +
+              '<div class="font-semibold text-sm text-[var(--ink)]">' + escapeHtml(it.title) + '</div>' +
+              '<div class="text-xs text-[var(--ink-muted)] mt-1 line-clamp-2">' + escapeHtml(it.excerpt) + '</div>' +
+            '</a>'
+          );
+        }).join('');
+      });
+    }
+
+    function openModal() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(function () { input.focus(); }, 20);
+      render(input.value);
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('[data-open-search]')) {
+        ev.preventDefault();
+        openModal();
+      }
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (ev) {
+      if (ev.target === modal) closeModal();
+    });
+    input.addEventListener('input', function () { render(input.value); });
+
+    document.addEventListener('keydown', function (ev) {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+        ev.preventDefault();
+        if (modal.classList.contains('hidden')) openModal();
+        else closeModal();
+      } else if (ev.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  })();
+</script>

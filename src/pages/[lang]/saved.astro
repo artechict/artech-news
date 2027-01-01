@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DICT, LANGS, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = DICT[lang];
+---
+
+<BaseLayout lang={lang} title={t.savedPage.title} description={t.savedPage.subtitle} pagePath="/saved/">
+  <section
+    class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12"
+    data-saved-page
+    data-index-url={`/${lang}/search.json`}
+    data-remove-label={t.actions.bookmarked}
+    data-read-label={t.actions.readMore}
+  >
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)]">
+          {t.savedPage.title}
+        </h1>
+        <p class="mt-2 text-sm text-[var(--ink-muted)]">{t.savedPage.subtitle}</p>
+        <p class="mt-1 font-mono-tech text-[11px] text-[var(--accent)]">{t.savedPage.localNotice}</p>
+      </div>
+      <button
+        type="button"
+        id="clear-saved-btn"
+        class="hidden px-3.5 py-2 rounded-xl border hairline bg-[var(--bg-elevated)] hover:border-[var(--signal-rose)] hover:text-[var(--signal-rose)] text-xs font-semibold cursor-pointer shrink-0"
+      >
+        {t.actions.clearAll}
+      </button>
+    </div>
+
+    <div id="saved-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <div id="saved-empty" class="surface-card rounded-3xl p-12 text-center space-y-4">
+      <div class="mx-auto w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        </svg>
+      </div>
+      <h2 class="text-lg font-bold text-[var(--ink)]">{t.savedPage.emptyTitle}</h2>
+      <p class="text-sm text-[var(--ink-muted)] max-w-md mx-auto">{t.savedPage.emptyDesc}</p>
+      <div class="pt-2">
+        <a
+          href={`/${lang}/`}
+          class="inline-flex px-5 py-2.5 rounded-xl bg-[var(--accent)] text-[#061114] text-sm font-bold hover:opacity-90"
+        >
+          {t.savedPage.exploreBtn}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-saved-page]');
+    var grid = document.getElementById('saved-grid');
+    var empty = document.getElementById('saved-empty');
+    var clearBtn = document.getElementById('clear-saved-btn');
+    if (!root || !grid || !empty) return;
+
+    var indexUrl = root.getAttribute('data-index-url');
+    var readLabel = root.getAttribute('data-read-label') || 'Read';
+    var itemsCache = null;
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function renderSaved() {
+      var savedSlugs = window.ArtechBookmarks ? window.ArtechBookmarks.getAll() : [];
+      var load = itemsCache
+        ? Promise.resolve(itemsCache)
+        : fetch(indexUrl).then(function (r) { return r.json(); }).then(function (d) { itemsCache = d; return d; });
+
+      load.then(function (all) {
+        var map = {};
+        (all || []).forEach(function (it) { map[it.slug] = it; });
+        var matched = savedSlugs.map(function (s) { return map[s]; }).filter(Boolean);
+
+        empty.classList.toggle('hidden', matched.length > 0);
+        if (clearBtn) clearBtn.classList.toggle('hidden', matched.length === 0);
+
+        grid.innerHTML = matched.map(function (it) {
+          return (
+            '<article class="surface-card rounded-2xl overflow-hidden flex flex-col">' +
+              '<a href="' + esc(it.url) + '" class="block aspect-[1200/630] bg-[#0B0E14] border-b hairline overflow-hidden">' +
+                '<img src="' + esc(it.cover) + '" alt="' + esc(it.title) + '" class="w-full h-full object-cover" />' +
+              '</a>' +
+              '<div class="p-5 flex-1 flex flex-col">' +
+                '<div class="flex items-center justify-between text-[11px] font-mono-tech text-[var(--ink-muted)] mb-2">' +
+                  '<span class="text-[var(--accent)] font-bold uppercase">' + esc(it.categoryLabel) + '</span>' +
+                  '<span>' + esc(it.dateLabel) + '</span>' +
+                '</div>' +
+                '<a href="' + esc(it.url) + '" class="font-bold text-base text-[var(--ink)] hover:text-[var(--accent)] leading-snug">' + esc(it.title) + '</a>' +
+                '<p class="mt-2 text-xs text-[var(--ink-muted)] line-clamp-2 flex-1">' + esc(it.excerpt) + '</p>' +
+                '<div class="mt-4 pt-3 border-t hairline flex items-center justify-between">' +
+                  '<a href="' + esc(it.url) + '" class="text-xs font-bold text-[var(--accent)]">' + esc(readLabel) + '</a>' +
+                  '<button type="button" data-bookmark-slug="' + esc(it.slug) + '" class="text-xs text-[var(--signal-rose)] hover:underline cursor-pointer">×</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        if (window.ArtechBookmarks) window.ArtechBookmarks.clear();
+      });
+    }
+
+    window.addEventListener('artech:bookmarks-changed', renderSaved);
+    renderSaved();
+  })();
+</script>

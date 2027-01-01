@@ -1,0 +1,33 @@
+---
+import { LANGS, LANG_META } from '../lib/i18n';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en" dir="ltr" data-lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 · Artech News</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="min-h-screen flex items-center justify-center p-6">
+    <main class="max-w-lg w-full surface-card rounded-3xl p-8 text-center space-y-5">
+      <div class="font-mono-tech text-5xl font-bold text-[var(--accent)]">404</div>
+      <h1 class="text-xl font-bold text-[var(--ink)]">Signal not found</h1>
+      <p class="text-sm text-[var(--ink-muted)]">
+        The dispatch you requested does not exist or may have moved.
+      </p>
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        {LANGS.map((l) => (
+          <a
+            href={`/${l}/`}
+            class="px-4 py-2.5 rounded-xl border hairline bg-[var(--bg-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-sm font-semibold transition-colors"
+          >
+            {LANG_META[l].nativeName}
+          </a>
+        ))}
+      </div>
+    </main>
+  </body>
+</html>

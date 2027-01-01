@@ -1,0 +1,79 @@
+name: Daily AI Signal Briefing
+
+on:
+  schedule:
+    # Morning shift (05:30 UTC ≈ 08:30 Erbil/Baghdad, 09:00 Tehran) — Major News & Research
+    - cron: '30 5 * * *'
+    # Evening shift (14:30 UTC ≈ 17:30 Erbil/Baghdad, 18:00 Tehran) — Practical Tool / Open-Source Repo
+    - cron: '30 14 * * *'
+  workflow_dispatch:
+    inputs:
+      shift:
+        description: 'Shift type'
+        required: true
+        default: 'news'
+        type: choice
+        options:
+          - news
+          - tool
+      dry_run:
+        description: 'Run without committing files'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artech-daily-news
+  cancel-in-progress: false
+
+jobs:
+  publish-briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Generate 4-language AI dispatch
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
+          GEMINI_FAST_MODEL: ${{ vars.GEMINI_FAST_MODEL || 'gemini-3.5-flash-lite' }}
+          SHIFT: ${{ github.event.inputs.shift || '' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/generate-post.mjs
+
+      - name: Commit and push new dispatch
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "artech-news-bot"
+          git config user.email "bot@artech-ict.com"
+          if git status --porcelain | grep -q .; then
+            git add src/content/posts public/covers data/history.json data/last-generated.json
+            git commit -m "chore(news): publish automated AI dispatch ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          else
+            echo "No new changes to commit."
+          fi
+
+      - name: Cross-post to Telegram & Bluesky (if configured)
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: node scripts/post-social.mjs

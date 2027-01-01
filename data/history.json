@@ -1,0 +1,42 @@
+{
+  "seenUrls": [
+    "https://huggingface.co/blog",
+    "https://github.com/modelcontextprotocol",
+    "https://huggingface.co/papers",
+    "https://huggingface.co/models"
+  ],
+  "posts": [
+    {
+      "slug": "mcp-developer-workflows",
+      "date": "2027-01-01T14:00:00Z",
+      "shift": "tool",
+      "category": "tool",
+      "sourceUrl": "https://github.com/modelcontextprotocol",
+      "title": "Building Reliable Daily AI Tooling with Model Context Protocol (MCP)"
+    },
+    {
+      "slug": "small-reasoning-models-shift",
+      "date": "2027-01-01T06:00:00Z",
+      "shift": "news",
+      "category": "model",
+      "sourceUrl": "https://huggingface.co/blog",
+      "title": "Why Compact Reasoning Models Are Reshaping Everyday AI Workflows"
+    },
+    {
+      "slug": "local-open-weights-stack",
+      "date": "2026-12-31T14:00:00Z",
+      "shift": "tool",
+      "category": "ecosystem",
+      "sourceUrl": "https://huggingface.co/models",
+      "title": "Zero-Subscription Local AI Stack — Exploring Open-Weights Ecosystems"
+    },
+    {
+      "slug": "verifiable-citations-in-ai-research",
+      "date": "2026-12-31T06:00:00Z",
+      "shift": "news",
+      "category": "research",
+      "sourceUrl": "https://huggingface.co/papers",
+      "title": "Why Source-Grounded Citations Matter More Than Ever in AI Research Digests"
+    }
+  ]
+}

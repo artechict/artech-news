@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a0b14"/>
+      <stop offset="1" stop-color="#2c1322"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(923 328) rotate(90) scale(360 420)">
+      <stop stop-color="#fb7185" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- Concentric signal rings -->
+  <circle cx="923" cy="328" r="110" stroke="#fb7185" stroke-opacity="0.24" stroke-width="1.5"/>
+  <circle cx="923" cy="328" r="195" stroke="#fbbf24" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="6 10"/>
+  <circle cx="923" cy="328" r="285" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+
+  <line x1="1058" y1="146" x2="889" y2="83" stroke="#fb7185" stroke-opacity="0.22" stroke-width="1.5"/><line x1="1058" y1="146" x2="836" y2="222" stroke="#fbbf24" stroke-opacity="0.14" stroke-width="1"/><line x1="889" y1="83" x2="847" y2="-206" stroke="#fb7185" stroke-opacity="0.22" stroke-width="1.5"/><line x1="847" y1="-206" x2="836" y2="222" stroke="#fb7185" stroke-opacity="0.22" stroke-width="1.5"/><line x1="847" y1="-206" x2="718" y2="-129" stroke="#fbbf24" stroke-opacity="0.14" stroke-width="1"/><line x1="836" y1="222" x2="834" y2="159" stroke="#fb7185" stroke-opacity="0.22" stroke-width="1.5"/><line x1="834" y1="159" x2="718" y2="-129" stroke="#fb7185" stroke-opacity="0.22" stroke-width="1.5"/><line x1="834" y1="159" x2="1113" y2="235" stroke="#fbbf24" stroke-opacity="0.14" stroke-width="1"/><line x1="718" y1="-129" x2="1034" y2="298" stroke="#fb7185" stroke-opacity="0.22" stroke-width="1.5"/><line x1="1034" y1="298" x2="1113" y2="235" stroke="#fb7185" stroke-opacity="0.22" stroke-width="1.5"/><line x1="1034" y1="298" x2="889" y2="83" stroke="#fbbf24" stroke-opacity="0.14" stroke-width="1"/>
+  <circle cx="1058" cy="146" r="18" fill="#fb7185" fill-opacity="0.12"/>
+         <circle cx="1058" cy="146" r="12" fill="#fb7185" fill-opacity="0.72"/><circle cx="889" cy="83" r="15" fill="#fbbf24" fill-opacity="0.12"/>
+         <circle cx="889" cy="83" r="9" fill="#fbbf24" fill-opacity="0.72"/><circle cx="847" cy="-206" r="12" fill="#fb7185" fill-opacity="0.12"/>
+         <circle cx="847" cy="-206" r="6" fill="#fb7185" fill-opacity="0.72"/><circle cx="836" cy="222" r="19" fill="#fbbf24" fill-opacity="0.12"/>
+         <circle cx="836" cy="222" r="13" fill="#fbbf24" fill-opacity="0.72"/><circle cx="834" cy="159" r="16" fill="#fb7185" fill-opacity="0.12"/>
+         <circle cx="834" cy="159" r="10" fill="#fb7185" fill-opacity="0.72"/><circle cx="718" cy="-129" r="13" fill="#fbbf24" fill-opacity="0.12"/>
+         <circle cx="718" cy="-129" r="7" fill="#fbbf24" fill-opacity="0.72"/><circle cx="1034" cy="298" r="10" fill="#fb7185" fill-opacity="0.12"/>
+         <circle cx="1034" cy="298" r="4" fill="#fb7185" fill-opacity="0.72"/><circle cx="1113" cy="235" r="17" fill="#fbbf24" fill-opacity="0.12"/>
+         <circle cx="1113" cy="235" r="11" fill="#fbbf24" fill-opacity="0.72"/>
+
+  <!-- Frame -->
+  <rect x="28" y="28" width="1144" height="574" rx="20" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+
+  <!-- Brand Header -->
+  <g transform="translate(72, 74)">
+    <rect width="38" height="38" rx="10" fill="#0B0E14" stroke="#fb7185" stroke-opacity="0.65" stroke-width="1.5"/>
+    <path d="M10 28L19 9.5L28 28" stroke="#EEF2F6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.5 22H24.5" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="29" cy="11" r="2.6" fill="#fbbf24"/>
+    <text x="52" y="16" fill="#EEF2F6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="2.2">ARTECH NEWS</text>
+    <text x="52" y="34" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="12" letter-spacing="1.4">SIG-398 · 2026-12-31</text>
+  </g>
+
+  <!-- Category Pill -->
+  <g transform="translate(72, 166)">
+    <rect width="212" height="34" rx="17" fill="#fb7185" fill-opacity="0.16" stroke="#fb7185" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle cx="19" cy="17" r="4.5" fill="#fb7185"/>
+    <text x="34" y="22" fill="#fb7185" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.6">ECOSYSTEM SHIFT</text>
+  </g>
+
+  <!-- Title -->
+  <text x="72" y="274" fill="#F8FAFC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="50" font-weight="800" letter-spacing="-1">
+    <tspan x="72" dy="0">Zero-Subscription Open-Weights</tspan><tspan x="72" dy="62">AI Stack</tspan>
+  </text>
+
+  <!-- Footer -->
+  <line x1="72" y1="518" x2="720" y2="518" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="72" y="556" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="14" letter-spacing="1.4">SOURCE // HUGGING FACE HUB</text>
+  <text x="1128" y="556" text-anchor="end" fill="#64748B" font-family="JetBrains Mono, Consolas, monospace" font-size="14" letter-spacing="1.2">news.artech-ict.com</text>
+</svg>

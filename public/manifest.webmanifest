@@ -1,0 +1,17 @@
+{
+  "name": "Artech News",
+  "short_name": "Artech News",
+  "description": "Daily AI & technology signal briefing in English, Persian, Arabic, and Sorani Kurdish.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

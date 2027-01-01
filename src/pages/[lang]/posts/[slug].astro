@@ -1,0 +1,455 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { DICT, LANGS, LANG_META, formatDate, type Lang } from '../../../lib/i18n';
+import { getAllPosts, getCategoryBadgeClass, getDomainFromUrl, getPostsByLang } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({
+    params: { lang: post.data.lang, slug: post.data.postSlug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const lang = post.data.lang as Lang;
+const d = post.data;
+const t = DICT[lang];
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const allLangPosts = await getPostsByLang(lang);
+const idx = allLangPosts.findIndex((p) => p.data.postSlug === d.postSlug);
+const prevPost = idx < allLangPosts.length - 1 ? allLangPosts[idx + 1] : null;
+const nextPost = idx > 0 ? allLangPosts[idx - 1] : null;
+const related = allLangPosts
+  .filter((p) => p.data.postSlug !== d.postSlug)
+  .sort((a, b) => {
+    const aScore = (a.data.category === d.category ? 2 : 0) + a.data.tags.filter((x) => d.tags.includes(x)).length;
+    const bScore = (b.data.category === d.category ? 2 : 0) + b.data.tags.filter((x) => d.tags.includes(x)).length;
+    return bScore - aScore;
+  })
+  .slice(0, 3);
+
+const canonicalUrl = `https://news.artech-ict.com/${lang}/posts/${d.postSlug}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: d.title,
+  description: d.excerpt,
+  datePublished: d.date.toISOString(),
+  dateModified: d.date.toISOString(),
+  inLanguage: lang,
+  image: [`https://news.artech-ict.com${d.cover}`],
+  author: { '@type': 'Organization', name: 'Artech News' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Artech News',
+    url: 'https://news.artech-ict.com',
+  },
+  mainEntityOfPage: canonicalUrl,
+  citation: d.sourceUrl,
+};
+const pagePath = `/posts/${d.postSlug}/`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={d.title}
+  description={d.excerpt}
+  image={d.cover}
+  type="article"
+  publishedTime={d.date.toISOString()}
+  pagePath={pagePath}
+  jsonLd={jsonLd}
+>
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress" class="fixed top-0 inset-x-0 h-0.5 z-50 bg-transparent pointer-events-none">
+    <div id="reading-progress-bar" class="h-full w-0 bg-gradient-to-r from-[var(--accent)] to-[var(--signal-amber)] transition-[width] duration-75"></div>
+  </div>
+
+  <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+    <!-- Top bar: back link + reader tools -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <a
+        href={`/${lang}/`}
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors"
+      >
+        <span>←</span>
+        <span>{t.actions.backHome}</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <!-- Font size controls -->
+        <div class="inline-flex items-center rounded-lg border hairline bg-[var(--bg-elevated)] p-0.5 text-xs font-mono-tech" dir="ltr">
+          <button type="button" data-font-scale="0.92" class="px-2 py-1 rounded hover:bg-[var(--bg-soft)] cursor-pointer" title="Smaller text">A-</button>
+          <button type="button" data-font-scale="1" class="px-2 py-1 rounded hover:bg-[var(--bg-soft)] font-bold cursor-pointer" title="Default text">A</button>
+          <button type="button" data-font-scale="1.12" class="px-2 py-1 rounded hover:bg-[var(--bg-soft)] cursor-pointer" title="Larger text">A+</button>
+        </div>
+
+        <!-- Focus mode -->
+        <button
+          type="button"
+          id="focus-mode-btn"
+          data-label-enter={t.actions.readerMode}
+          data-label-exit={t.actions.exitReaderMode}
+          class="px-3 py-1.5 rounded-lg border hairline bg-[var(--bg-elevated)] hover:border-[var(--accent)] text-xs font-semibold text-[var(--ink-secondary)] cursor-pointer"
+        >
+          {t.actions.readerMode}
+        </button>
+
+        <!-- Bookmark -->
+        <button
+          type="button"
+          data-bookmark-slug={d.postSlug}
+          data-label-save={t.actions.bookmark}
+          data-label-saved={t.actions.bookmarked}
+          aria-pressed="false"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border hairline bg-[var(--bg-elevated)] hover:border-[var(--accent)] [&.is-bookmarked]:border-[var(--accent)] [&.is-bookmarked]:text-[var(--accent)] text-xs font-semibold cursor-pointer"
+        >
+          <svg data-bm-outline class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+          <svg data-bm-solid class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 3a2 2 0 0 0-2 2v16l8-4.5L20 21V5a2 2 0 0 0-2-2H6z" />
+          </svg>
+          <span data-bm-label>{t.actions.bookmark}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Main Article Column -->
+      <div class="lg:col-span-8 focus-expand min-w-0">
+        <!-- Header -->
+        <header class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class={`text-xs font-bold px-2.5 py-1 rounded-full ${getCategoryBadgeClass(d.category)}`}>
+              {t.categories[d.category]}
+            </span>
+            <span class="font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full border hairline bg-[var(--bg-soft)] text-[var(--ink-secondary)]">
+              {t.shifts[d.shift]}
+            </span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+              ✓ {t.article.verifiedBadge}
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold leading-[1.18] tracking-tight text-[var(--ink)]">
+            {d.title}
+          </h1>
+
+          <p class="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed">
+            {d.excerpt}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs text-[var(--ink-muted)] font-mono-tech">
+            <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
+            <span>·</span>
+            <span>{d.readingTime} {t.article.minRead}</span>
+            <span>·</span>
+            <a
+              href={d.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--accent)] hover:underline underline-offset-4"
+            >
+              {t.article.sourceLabel}: {d.sourceName} ↗
+            </a>
+          </div>
+        </header>
+
+        <!-- Cover -->
+        <figure class="mt-7 rounded-2xl overflow-hidden border hairline bg-[#0B0E14] shadow-lg">
+          <img src={d.cover} alt={d.title} class="w-full h-auto block" />
+        </figure>
+
+        <!-- 30-Second TL;DR -->
+        <section class="mt-8 surface-card rounded-2xl p-6 border-s-4 border-s-[var(--accent)]">
+          <div class="font-mono-tech text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent)] mb-3">
+            {t.article.tldr}
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-[15px] text-[var(--ink)] leading-relaxed">
+            {d.tldr.map((bullet) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"></span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Why It Matters -->
+        <section class="mt-4 rounded-2xl p-5 bg-[var(--bg-soft)] border hairline">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
+            {t.article.whyItMatters}
+          </div>
+          <p class="text-sm sm:text-[15px] text-[var(--ink-secondary)] leading-relaxed">
+            {d.whyItMatters}
+          </p>
+        </section>
+
+        <!-- Tool Action Card (for tool posts) -->
+        {d.toolMeta && (
+          <section class="mt-6 surface-card rounded-2xl p-6 border border-[color:color-mix(in_srgb,var(--signal-amber)_40%,var(--border))] bg-[color:color-mix(in_srgb,var(--signal-amber-soft)_45%,var(--bg-elevated))]">
+            <div class="font-mono-tech text-xs font-bold uppercase tracking-[0.14em] text-[var(--signal-amber)] mb-4">
+              {t.article.toolCardTitle}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm mb-5">
+              <div>
+                <div class="text-xs text-[var(--ink-muted)]">{t.article.pricingLabel}</div>
+                <div class="mt-1 font-bold text-[var(--ink)]">{t.pricing[d.toolMeta.pricing]}</div>
+              </div>
+              <div>
+                <div class="text-xs text-[var(--ink-muted)]">{t.article.difficultyLabel}</div>
+                <div class="mt-1 font-bold text-[var(--ink)]">{t.difficulty[d.toolMeta.difficulty]}</div>
+              </div>
+              <div>
+                <div class="text-xs text-[var(--ink-muted)]">{t.article.bestForLabel}</div>
+                <div class="mt-1 font-semibold text-[var(--ink)]">{d.toolMeta.bestFor}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              {d.toolMeta.demoUrl && (
+                <a
+                  href={d.toolMeta.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-xl bg-[var(--signal-amber)] text-[#140d02] text-xs font-bold hover:opacity-90"
+                >
+                  {t.actions.tryDemo} ↗
+                </a>
+              )}
+              {d.toolMeta.repoUrl && (
+                <a
+                  href={d.toolMeta.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-xl border hairline bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] text-xs font-bold text-[var(--ink)]"
+                >
+                  {t.actions.viewRepo} ↗
+                </a>
+              )}
+            </div>
+          </section>
+        )}
+
+        <!-- Main Body -->
+        <div class="mt-9 article-prose">
+          <Content />
+        </div>
+
+        <!-- Tags -->
+        {d.tags.length > 0 && (
+          <div class="mt-10 flex flex-wrap gap-2">
+            {d.tags.map((tag) => (
+              <span class="font-mono-tech text-xs px-3 py-1 rounded-full border hairline bg-[var(--bg-soft)] text-[var(--ink-secondary)]">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <!-- Verified Primary Sources -->
+        <section class="mt-10 surface-card rounded-2xl p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 class="text-base font-bold text-[var(--ink)]">{t.article.primarySources}</h2>
+            <span class="text-[11px] font-semibold text-[var(--accent)]">✓ {t.article.verifiedBadge}</span>
+          </div>
+          <ul class="space-y-2.5">
+            {(d.sources.length ? d.sources : [{ label: d.sourceName, url: d.sourceUrl }]).map((s) => (
+              <li class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--bg-soft)] border hairline">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-[var(--ink)] truncate">{s.label}</div>
+                  <div class="font-mono-tech text-[11px] text-[var(--ink-muted)] truncate" dir="ltr">
+                    {getDomainFromUrl(s.url)}
+                  </div>
+                </div>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-lg border hairline bg-[var(--bg-elevated)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-xs font-semibold shrink-0"
+                >
+                  ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Share & Copy Link -->
+        <section class="mt-6 flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl surface-soft">
+          <span class="text-xs font-bold text-[var(--ink-secondary)]">{t.actions.share}</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="copy-link-btn"
+              data-copied-label={t.actions.copied}
+              data-default-label={t.actions.copyLink}
+              class="px-3 py-1.5 rounded-lg border hairline bg-[var(--bg-elevated)] hover:border-[var(--accent)] text-xs font-semibold cursor-pointer"
+            >
+              {t.actions.copyLink}
+            </button>
+            <a
+              href={`https://t.me/share/url?url=${encodeURIComponent(canonicalUrl)}&text=${encodeURIComponent(d.title)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-lg border hairline bg-[var(--bg-elevated)] hover:border-[var(--accent)] text-xs font-semibold"
+            >
+              Telegram
+            </a>
+            <a
+              href={`https://bsky.app/intent/compose?text=${encodeURIComponent(`${d.title} ${canonicalUrl}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-lg border hairline bg-[var(--bg-elevated)] hover:border-[var(--accent)] text-xs font-semibold"
+            >
+              Bluesky
+            </a>
+            <a
+              href={`https://x.com/intent/tweet?text=${encodeURIComponent(d.title)}&url=${encodeURIComponent(canonicalUrl)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-lg border hairline bg-[var(--bg-elevated)] hover:border-[var(--accent)] text-xs font-semibold"
+            >
+              X
+            </a>
+          </div>
+        </section>
+
+        <!-- Prev / Next -->
+        {(prevPost || nextPost) && (
+          <nav class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {prevPost ? (
+              <a href={`/${lang}/posts/${prevPost.data.postSlug}/`} class="p-4 rounded-2xl surface-card hover:border-[var(--accent)] transition-colors">
+                <div class="text-[11px] font-mono-tech text-[var(--ink-muted)] mb-1">{t.article.prevPost}</div>
+                <div class="text-sm font-bold text-[var(--ink)] line-clamp-2">{prevPost.data.title}</div>
+              </a>
+            ) : <div />}
+            {nextPost && (
+              <a href={`/${lang}/posts/${nextPost.data.postSlug}/`} class="p-4 rounded-2xl surface-card hover:border-[var(--accent)] transition-colors sm:text-end">
+                <div class="text-[11px] font-mono-tech text-[var(--ink-muted)] mb-1">{t.article.nextPost}</div>
+                <div class="text-sm font-bold text-[var(--ink)] line-clamp-2">{nextPost.data.title}</div>
+              </a>
+            )}
+          </nav>
+        )}
+      </div>
+
+      <!-- Sticky Sidebar -->
+      <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-24 hide-in-focus">
+        {tocHeadings.length > 0 && (
+          <div class="surface-card rounded-2xl p-5">
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-3">
+              {t.article.toc}
+            </div>
+            <nav class="space-y-2 text-sm">
+              {tocHeadings.map((h) => (
+                <a
+                  href={`#${h.slug}`}
+                  class:list={[
+                    'block text-[var(--ink-secondary)] hover:text-[var(--accent)] transition-colors leading-snug',
+                    h.depth === 3 ? 'ps-4 text-xs text-[var(--ink-muted)]' : 'font-medium',
+                  ]}
+                >
+                  {h.text}
+                </a>
+              ))}
+            </nav>
+          </div>
+        )}
+
+        <!-- Switch language card -->
+        <div class="surface-card rounded-2xl p-5">
+          <div class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-3">
+            {t.article.switchLang}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            {LANGS.map((l) => (
+              <a
+                href={`/${l}/posts/${d.postSlug}/`}
+                data-set-lang={l}
+                class:list={[
+                  'px-3 py-2 rounded-xl text-xs font-semibold text-center border transition-colors',
+                  l === lang
+                    ? 'bg-[var(--accent)] border-[var(--accent)] text-[#061114]'
+                    : 'bg-[var(--bg-soft)] border-[var(--border)] text-[var(--ink-secondary)] hover:border-[var(--accent)]',
+                ]}
+              >
+                {LANG_META[l].nativeName}
+              </a>
+            ))}
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Signals -->
+    {related.length > 0 && (
+      <section class="mt-16 pt-10 border-t hairline hide-in-focus">
+        <h2 class="text-2xl font-extrabold text-[var(--ink)] mb-6">{t.article.relatedTitle}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {related.map((p) => (
+            <PostCard post={p} lang={lang} />
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    // Reading progress bar
+    var bar = document.getElementById('reading-progress-bar');
+    if (bar) {
+      window.addEventListener('scroll', function () {
+        var doc = document.documentElement;
+        var scrollTop = doc.scrollTop || document.body.scrollTop;
+        var scrollHeight = (doc.scrollHeight || document.body.scrollHeight) - doc.clientHeight;
+        var pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+        bar.style.width = pct.toFixed(1) + '%';
+      }, { passive: true });
+    }
+
+    // Font scaling
+    document.querySelectorAll('[data-font-scale]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var s = btn.getAttribute('data-font-scale') || '1';
+        document.documentElement.style.setProperty('--reader-scale', s);
+      });
+    });
+
+    // Focus / Reader mode
+    var focusBtn = document.getElementById('focus-mode-btn');
+    if (focusBtn) {
+      focusBtn.addEventListener('click', function () {
+        var active = document.body.classList.toggle('reader-focus');
+        focusBtn.textContent = active
+          ? focusBtn.getAttribute('data-label-exit')
+          : focusBtn.getAttribute('data-label-enter');
+      });
+    }
+
+    // Copy link
+    var copyBtn = document.getElementById('copy-link-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var done = function () {
+          copyBtn.textContent = copyBtn.getAttribute('data-copied-label') || 'Copied!';
+          setTimeout(function () {
+            copyBtn.textContent = copyBtn.getAttribute('data-default-label') || 'Copy link';
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).then(done).catch(done);
+        } else {
+          done();
+        }
+      });
+    }
+  })();
+</script>

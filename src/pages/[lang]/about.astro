@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DICT, LANGS, LANG_META, type Lang } from '../../lib/i18n';
+import { MONITORED_SOURCES } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = DICT[lang];
+---
+
+<BaseLayout lang={lang} title={t.aboutPage.title} description={t.aboutPage.subtitle} pagePath="/about/">
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 space-y-10">
+    <header class="space-y-3">
+      <span class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
+        ARTECH NEWS · {t.brandTagline}
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)]">
+        {t.aboutPage.title}
+      </h1>
+      <p class="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed">
+        {t.aboutPage.subtitle}
+      </p>
+    </header>
+
+    <section class="surface-card rounded-3xl p-6 sm:p-8 space-y-3">
+      <h2 class="text-xl font-bold text-[var(--ink)]">{t.aboutPage.philosophyTitle}</h2>
+      <p class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+        {t.aboutPage.philosophyBody}
+      </p>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-[var(--ink)]">{t.aboutPage.pipelineTitle}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {t.aboutPage.pipelineSteps.map((step) => (
+          <div class="surface-card rounded-2xl p-5 space-y-2">
+            <h3 class="font-mono-tech text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
+              {step.title}
+            </h3>
+            <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+              {step.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-[var(--ink)]">{t.aboutPage.sourcesTitle}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {MONITORED_SOURCES.map((src) => (
+          <a
+            href={src.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="surface-soft rounded-xl p-4 hover:border-[var(--accent)] transition-colors flex items-center justify-between gap-3"
+          >
+            <div>
+              <div class="text-sm font-bold text-[var(--ink)]">{src.name}</div>
+              <div class="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">{src.type}</div>
+            </div>
+            <span class="text-[var(--accent)] text-sm">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 space-y-4">
+      <h2 class="text-lg font-bold text-[var(--ink)]">{t.aboutPage.feedsTitle}</h2>
+      <div class="flex flex-wrap gap-2.5">
+        {LANGS.map((l) => (
+          <a
+            href={`/${l}/rss.xml`}
+            class="px-4 py-2 rounded-xl border hairline bg-[var(--bg-soft)] hover:border-[var(--signal-amber)] hover:text-[var(--signal-amber)] text-xs font-bold transition-colors"
+          >
+            {LANG_META[l].nativeName} · /{l}/rss.xml
+          </a>
+        ))}
+      </div>
+    </section>
+  </section>
+</BaseLayout>

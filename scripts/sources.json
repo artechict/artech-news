@@ -1,0 +1,46 @@
+{
+  "rss": [
+    {
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "shifts": ["news", "tool"],
+      "weight": 10
+    },
+    {
+      "name": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "shifts": ["news"],
+      "weight": 10
+    },
+    {
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "shifts": ["news", "tool"],
+      "weight": 9
+    },
+    {
+      "name": "MIT Technology Review AI",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "shifts": ["news"],
+      "weight": 8
+    },
+    {
+      "name": "The Verge AI",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "shifts": ["news", "tool"],
+      "weight": 7
+    },
+    {
+      "name": "TechCrunch AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "shifts": ["news", "tool"],
+      "weight": 7
+    }
+  ],
+  "apis": {
+    "huggingFaceDailyPapers": true,
+    "arxivCsAi": true,
+    "hackerNewsAi": true,
+    "githubTrendingAi": true
+  }
+}

@@ -1,0 +1,97 @@
+---
+import { DICT, formatDate, type Lang } from '../lib/i18n';
+import { getCategoryBadgeClass, type PostEntry } from '../lib/posts';
+
+interface Props {
+  post: PostEntry;
+  lang: Lang;
+  index?: number;
+}
+
+const { post, lang, index } = Astro.props;
+const t = DICT[lang];
+const d = post.data;
+const badgeClass = getCategoryBadgeClass(d.category);
+const href = `/${lang}/posts/${d.postSlug}/`;
+---
+
+<article
+  data-post-card
+  data-category={d.category}
+  data-slug={d.postSlug}
+  data-pricing={d.toolMeta?.pricing ?? ''}
+  class="group surface-card rounded-2xl overflow-hidden flex flex-col hover:border-[var(--border-strong)] transition-all duration-200 hover:-translate-y-0.5"
+>
+  <a href={href} class="block relative aspect-[1200/630] overflow-hidden bg-[#0B0E14] border-b hairline">
+    <img
+      src={d.cover}
+      alt={d.title}
+      loading="lazy"
+      decoding="async"
+      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+    />
+    {typeof index === 'number' && (
+      <span
+        class="absolute top-3 start-3 font-mono-tech text-[11px] font-bold px-2 py-0.5 rounded-md bg-black/60 text-white/90 border border-white/15 backdrop-blur-sm"
+        dir="ltr"
+      >
+        {String(index).padStart(2, '0')}
+      </span>
+    )}
+    <span class="absolute top-3 end-3 font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-black/65 text-white/85 border border-white/15 backdrop-blur-sm">
+      {d.sourceName}
+    </span>
+  </a>
+
+  <div class="p-5 flex-1 flex flex-col">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${badgeClass}`}>
+          {t.categories[d.category]}
+        </span>
+        {d.toolMeta && (
+          <span class="font-mono-tech text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full border hairline bg-[var(--bg-soft)] text-[var(--ink-secondary)]">
+            {t.pricing[d.toolMeta.pricing]}
+          </span>
+        )}
+      </div>
+
+      <button
+        type="button"
+        data-bookmark-slug={d.postSlug}
+        data-label-save={t.actions.bookmark}
+        data-label-saved={t.actions.bookmarked}
+        aria-label={t.actions.bookmark}
+        aria-pressed="false"
+        class="p-1.5 rounded-lg border border-transparent hover:border-[var(--border)] hover:bg-[var(--bg-soft)] text-[var(--ink-muted)] hover:text-[var(--accent)] [&.is-bookmarked]:text-[var(--accent)] cursor-pointer transition-colors"
+      >
+        <svg data-bm-outline class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        </svg>
+        <svg data-bm-solid class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 3a2 2 0 0 0-2 2v16l8-4.5L20 21V5a2 2 0 0 0-2-2H6z" />
+        </svg>
+      </button>
+    </div>
+
+    <a href={href} class="block flex-1">
+      <h3 class="text-lg font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors line-clamp-2">
+        {d.title}
+      </h3>
+      <p class="mt-2.5 text-sm text-[var(--ink-muted)] leading-relaxed line-clamp-3">
+        {d.excerpt}
+      </p>
+    </a>
+
+    <div class="mt-5 pt-3.5 border-t hairline flex items-center justify-between text-xs text-[var(--ink-muted)]">
+      <div class="flex items-center gap-2 font-mono-tech text-[11px]">
+        <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
+        <span>·</span>
+        <span>{d.readingTime} {t.article.minRead}</span>
+      </div>
+      <a href={href} class="font-semibold text-[var(--accent)] inline-flex items-center gap-1 hover:underline underline-offset-4">
+        <span>{t.actions.readMore}</span>
+      </a>
+    </div>
+  </div>
+</article>

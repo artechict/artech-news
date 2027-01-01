@@ -1,0 +1,209 @@
+---
+import { DICT, LANGS, LANG_META, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  pagePath: string;
+}
+
+const { lang, pagePath } = Astro.props;
+const t = DICT[lang];
+const normalizedPath = pagePath === '/' ? '/' : pagePath.endsWith('/') ? pagePath : `${pagePath}/`;
+
+const navItems = [
+  { href: `/${lang}/`, label: t.nav.briefing, match: normalizedPath === '/' },
+  { href: `/${lang}/tools/`, label: t.nav.tools, match: normalizedPath.startsWith('/tools') },
+  { href: `/${lang}/archive/`, label: t.nav.archive, match: normalizedPath.startsWith('/archive') },
+  { href: `/${lang}/saved/`, label: t.nav.saved, match: normalizedPath.startsWith('/saved'), isSaved: true },
+  { href: `/${lang}/about/`, label: t.nav.about, match: normalizedPath.startsWith('/about') },
+];
+---
+
+<header class="sticky top-0 z-40 border-b hairline backdrop-blur-xl bg-[color:color-mix(in_srgb,var(--bg)_84%,transparent)] hide-in-focus">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <!-- Brand -->
+    <a href={`/${lang}/`} class="flex items-center gap-2.5 shrink-0 group">
+      <span class="relative w-9 h-9 rounded-xl bg-[#0B0E14] border border-[var(--border-strong)] flex items-center justify-center shadow-sm group-hover:border-[var(--accent)] transition-colors">
+        <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" aria-hidden="true">
+          <path d="M8 23.5L16 7L24 23.5" stroke="#EEF2F6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M11.2 18.5H20.8" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="24.5" cy="8.5" r="2.4" fill="#F59E0B" />
+        </svg>
+      </span>
+      <div class="flex flex-col leading-none">
+        <span class="font-display font-bold tracking-tight text-sm sm:text-[15px] text-[var(--ink)] flex items-center gap-1.5">
+          <span>ARTECH</span>
+          <span class="text-[var(--accent)]">NEWS</span>
+        </span>
+        <span class="hidden sm:flex items-center gap-1.5 mt-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] pulse-dot"></span>
+          <span>{t.status.liveSignal}</span>
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Primary">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'px-3 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5',
+            item.match
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+              : 'text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--bg-soft)]',
+          ]}
+        >
+          <span>{item.label}</span>
+          {item.isSaved && (
+            <span
+              data-saved-count
+              class="hidden text-[10px] font-mono-tech font-bold px-1.5 py-0.5 rounded-full bg-[var(--accent)] text-[#061114] leading-none"
+            />
+          )}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <!-- Search Trigger -->
+      <button
+        type="button"
+        data-open-search
+        class="flex items-center gap-2 h-9 px-2.5 sm:px-3 rounded-lg border hairline bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+        aria-label={t.actions.search}
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span class="hidden md:inline text-xs font-medium">{t.actions.search}</span>
+        <kbd class="hidden md:inline-flex items-center font-mono-tech text-[10px] px-1.5 py-0.5 rounded border hairline bg-[var(--bg-soft)] text-[var(--ink-muted)]" dir="ltr">
+          Ctrl K
+        </kbd>
+      </button>
+
+      <!-- Language Switcher -->
+      <div class="hidden sm:flex items-center rounded-lg border hairline bg-[var(--bg-elevated)] p-0.5" role="group" aria-label="Language">
+        {LANGS.map((l) => {
+          const active = l === lang;
+          return (
+            <a
+              href={`/${l}${normalizedPath}`}
+              data-set-lang={l}
+              title={LANG_META[l].nativeName}
+              class:list={[
+                'px-2 py-1 rounded-md text-[11px] font-bold transition-all leading-none',
+                active
+                  ? 'bg-[var(--accent)] text-[#061114] shadow-xs'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
+              ]}
+            >
+              {LANG_META[l].shortLabel}
+            </a>
+          );
+        })}
+      </div>
+
+      <!-- Theme Toggle -->
+      <button
+        type="button"
+        id="theme-toggle"
+        class="w-9 h-9 rounded-lg border hairline bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+        aria-label={t.actions.themeDark}
+        title={t.actions.themeDark}
+      >
+        <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.93 7.07 1.41-1.41m11.32-11.32 1.41-1.41" />
+        </svg>
+        <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+
+      <!-- Mobile menu toggle -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="lg:hidden w-9 h-9 rounded-lg border hairline bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink)] cursor-pointer"
+        aria-label="Menu"
+        aria-expanded="false"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t hairline bg-[var(--bg-elevated)] px-4 py-4 space-y-3">
+    <nav class="flex flex-col gap-1">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between',
+            item.match
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+              : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-soft)]',
+          ]}
+        >
+          <span>{item.label}</span>
+          {item.isSaved && (
+            <span
+              data-saved-count
+              class="hidden text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded-full bg-[var(--accent)] text-[#061114]"
+            />
+          )}
+        </a>
+      ))}
+    </nav>
+    <div class="pt-3 border-t hairline flex flex-wrap gap-1.5">
+      {LANGS.map((l) => {
+        const active = l === lang;
+        return (
+          <a
+            href={`/${l}${normalizedPath}`}
+            data-set-lang={l}
+            class:list={[
+              'px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all',
+              active
+                ? 'bg-[var(--accent)] border-[var(--accent)] text-[#061114]'
+                : 'border-[var(--border)] text-[var(--ink-secondary)] bg-[var(--bg-soft)]',
+            ]}
+          >
+            {LANG_META[l].nativeName}
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('artech-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0A0D12' : '#F5F2EB');
+      });
+    }
+
+    var menuBtn = document.getElementById('mobile-menu-toggle');
+    var mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', function () {
+        var open = mobileMenu.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+  })();
+</script>

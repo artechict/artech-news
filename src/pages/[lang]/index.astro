@@ -1,0 +1,409 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { DICT, LANGS, LANG_META, formatDate, type Lang } from '../../lib/i18n';
+import { getCategoryBadgeClass, getPostsByLang, MONITORED_SOURCES } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = DICT[lang];
+const posts = await getPostsByLang(lang);
+
+const leadPost = posts.find((p) => p.data.shift === 'news') ?? posts[0];
+const toolSpotlight = posts.find((p) => p.data.shift === 'tool' && p.data.postSlug !== leadPost?.data.postSlug) ?? posts[1];
+const spotlightSlugs = new Set([leadPost?.data.postSlug, toolSpotlight?.data.postSlug].filter(Boolean));
+const remainingPosts = posts.filter((p) => !spotlightSlugs.has(p.data.postSlug));
+const latestDate = posts[0]?.data.date;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Artech News — ${t.brandTagline}`,
+  description: t.siteDescription,
+  url: `https://news.artech-ict.com/${lang}/`,
+  inLanguage: lang,
+  publisher: {
+    '@type': 'Organization',
+    name: 'Artech News',
+    url: 'https://news.artech-ict.com',
+  },
+};
+
+const categories = ['all', 'model', 'tool', 'research', 'ecosystem'] as const;
+---
+
+<BaseLayout lang={lang} pagePath="/" jsonLd={jsonLd}>
+  <!-- Signal Status Ticker -->
+  <section class="border-b hairline bg-[color:color-mix(in_srgb,var(--bg-elevated)_65%,transparent)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-3 font-mono-tech text-[11px] text-[var(--ink-muted)]">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--accent)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] pulse-dot"></span>
+          <span>{t.status.liveSignal}</span>
+        </span>
+        {latestDate && (
+          <>
+            <span class="text-[var(--border-strong)]">|</span>
+            <span>{t.status.updatedLabel}: <strong class="text-[var(--ink)]">{formatDate(latestDate, lang)}</strong></span>
+          </>
+        )}
+        <span class="hidden sm:inline text-[var(--border-strong)]">|</span>
+        <span class="hidden sm:inline">{t.status.cadence}</span>
+        <span class="hidden md:inline text-[var(--border-strong)]">|</span>
+        <span class="hidden md:inline">{t.status.sourcesMonitored}</span>
+      </div>
+
+      <a
+        href={`/${lang}/rss.xml`}
+        class="inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[var(--signal-amber)] hover:underline underline-offset-4"
+        dir="ltr"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" />
+          <circle cx="5" cy="19" r="1.5" fill="currentColor" />
+        </svg>
+        <span>RSS · {lang.toUpperCase()}</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Dual Daily Briefing Hero -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Lead Morning News Shift -->
+      {leadPost && (
+        <article class="lg:col-span-7 surface-card rounded-3xl overflow-hidden flex flex-col group hover:border-[var(--border-strong)] transition-colors">
+          <a href={`/${lang}/posts/${leadPost.data.postSlug}/`} class="relative block aspect-[1200/630] bg-[#0B0E14] border-b hairline overflow-hidden">
+            <img
+              src={leadPost.data.cover}
+              alt={leadPost.data.title}
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+            />
+            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+            <div class="absolute top-4 start-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/70 border border-white/15 text-white backdrop-blur-md text-[11px] font-semibold">
+              <span class="w-2 h-2 rounded-full bg-[var(--accent)] pulse-dot"></span>
+              <span>{t.home.leadBadge}</span>
+            </div>
+            <span class="absolute bottom-4 start-4 font-mono-tech text-[11px] uppercase tracking-wider text-white/90 bg-black/55 border border-white/15 px-2.5 py-1 rounded-md backdrop-blur-sm">
+              {t.shifts[leadPost.data.shift]}
+            </span>
+          </a>
+
+          <div class="p-6 sm:p-7 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${getCategoryBadgeClass(leadPost.data.category)}`}>
+                  {t.categories[leadPost.data.category]}
+                </span>
+                <span class="font-mono-tech text-xs text-[var(--ink-muted)]">
+                  {leadPost.data.sourceName}
+                </span>
+              </div>
+              <button
+                type="button"
+                data-bookmark-slug={leadPost.data.postSlug}
+                data-label-save={t.actions.bookmark}
+                data-label-saved={t.actions.bookmarked}
+                aria-pressed="false"
+                class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-lg border hairline bg-[var(--bg-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] [&.is-bookmarked]:text-[var(--accent)] [&.is-bookmarked]:border-[var(--accent)] cursor-pointer transition-colors"
+              >
+                <svg data-bm-outline class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+                <svg data-bm-solid class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 3a2 2 0 0 0-2 2v16l8-4.5L20 21V5a2 2 0 0 0-2-2H6z" />
+                </svg>
+                <span data-bm-label>{t.actions.bookmark}</span>
+              </button>
+            </div>
+
+            <a href={`/${lang}/posts/${leadPost.data.postSlug}/`} class="block">
+              <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                {leadPost.data.title}
+              </h1>
+              <p class="mt-3 text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+                {leadPost.data.excerpt}
+              </p>
+            </a>
+
+            <!-- Why It Matters Strip -->
+            <div class="mt-5 p-4 rounded-2xl bg-[var(--accent-soft)] border border-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]">
+              <div class="text-[11px] font-mono-tech uppercase tracking-wider font-bold text-[var(--accent)] mb-1">
+                {t.article.whyItMatters}
+              </div>
+              <p class="text-xs sm:text-sm text-[var(--ink)] leading-relaxed">
+                {leadPost.data.whyItMatters}
+              </p>
+            </div>
+
+            <div class="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--ink-muted)]">
+              <div class="flex items-center gap-2 font-mono-tech">
+                <time datetime={leadPost.data.date.toISOString()}>{formatDate(leadPost.data.date, lang)}</time>
+                <span>·</span>
+                <span>{leadPost.data.readingTime} {t.article.minRead}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a
+                  href={leadPost.data.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-lg border hairline bg-[var(--bg-soft)] hover:border-[var(--border-strong)] font-medium text-[var(--ink-secondary)]"
+                >
+                  {t.actions.openSource} ↗
+                </a>
+                <a
+                  href={`/${lang}/posts/${leadPost.data.postSlug}/`}
+                  class="px-3.5 py-1.5 rounded-lg bg-[var(--accent)] text-[#061114] font-bold hover:opacity-90 transition-opacity"
+                >
+                  {t.actions.readMore}
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      )}
+
+      <!-- Secondary Evening Tool Spotlight -->
+      {toolSpotlight && (
+        <aside class="lg:col-span-5 surface-card rounded-3xl overflow-hidden flex flex-col border-[color:color-mix(in_srgb,var(--signal-amber)_30%,var(--border))]">
+          <div class="px-6 pt-5 pb-4 border-b hairline bg-[var(--signal-amber-soft)] flex items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-2 text-xs font-bold text-[var(--signal-amber)]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+              <span>{t.home.toolSpotlightBadge}</span>
+            </span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--bg-elevated)] border hairline text-[var(--ink-secondary)]">
+              {t.shifts[toolSpotlight.data.shift]}
+            </span>
+          </div>
+
+          <a href={`/${lang}/posts/${toolSpotlight.data.postSlug}/`} class="block aspect-[16/8.2] overflow-hidden bg-[#0B0E14] border-b hairline">
+            <img
+              src={toolSpotlight.data.cover}
+              alt={toolSpotlight.data.title}
+              class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500"
+            />
+          </a>
+
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              {toolSpotlight.data.toolMeta && (
+                <>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full badge-tool">
+                    {t.pricing[toolSpotlight.data.toolMeta.pricing]}
+                  </span>
+                  <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border hairline bg-[var(--bg-soft)] text-[var(--ink-secondary)]">
+                    {t.article.difficultyLabel}: {t.difficulty[toolSpotlight.data.toolMeta.difficulty]}
+                  </span>
+                </>
+              )}
+              <span class="text-[11px] font-mono-tech text-[var(--ink-muted)] ms-auto">
+                {toolSpotlight.data.sourceName}
+              </span>
+            </div>
+
+            <a href={`/${lang}/posts/${toolSpotlight.data.postSlug}/`} class="block group">
+              <h2 class="text-xl sm:text-2xl font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--signal-amber)] transition-colors">
+                {toolSpotlight.data.title}
+              </h2>
+              <p class="mt-2.5 text-sm text-[var(--ink-muted)] leading-relaxed">
+                {toolSpotlight.data.excerpt}
+              </p>
+            </a>
+
+            <!-- Quick TL;DR Bullets -->
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-[var(--ink-secondary)]">
+              {toolSpotlight.data.tldr.slice(0, 3).map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--signal-amber)] shrink-0"></span>
+                  <span class="leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            {toolSpotlight.data.toolMeta?.bestFor && (
+              <div class="mt-4 p-3 rounded-xl bg-[var(--bg-soft)] border hairline text-xs">
+                <span class="font-bold text-[var(--ink)]">{t.article.bestForLabel}:</span>{' '}
+                <span class="text-[var(--ink-secondary)]">{toolSpotlight.data.toolMeta.bestFor}</span>
+              </div>
+            )}
+
+            <div class="mt-auto pt-5 flex flex-wrap items-center gap-2">
+              <a
+                href={`/${lang}/posts/${toolSpotlight.data.postSlug}/`}
+                class="flex-1 text-center px-3.5 py-2 rounded-xl bg-[var(--signal-amber)] text-[#140d02] text-xs font-bold hover:opacity-90 transition-opacity"
+              >
+                {t.actions.readMore}
+              </a>
+              {toolSpotlight.data.toolMeta?.repoUrl && (
+                <a
+                  href={toolSpotlight.data.toolMeta.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3.5 py-2 rounded-xl border hairline bg-[var(--bg-soft)] hover:border-[var(--border-strong)] text-xs font-semibold text-[var(--ink)]"
+                >
+                  GitHub ↗
+                </a>
+              )}
+              <button
+                type="button"
+                data-bookmark-slug={toolSpotlight.data.postSlug}
+                data-label-save={t.actions.bookmark}
+                data-label-saved={t.actions.bookmarked}
+                aria-label={t.actions.bookmark}
+                aria-pressed="false"
+                class="p-2 rounded-xl border hairline bg-[var(--bg-soft)] hover:border-[var(--accent)] [&.is-bookmarked]:text-[var(--accent)] [&.is-bookmarked]:border-[var(--accent)] cursor-pointer"
+              >
+                <svg data-bm-outline class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+                <svg data-bm-solid class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 3a2 2 0 0 0-2 2v16l8-4.5L20 21V5a2 2 0 0 0-2-2H6z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+      )}
+    </div>
+  </section>
+
+  <!-- Signal Filter Bar + Feed -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--ink)]">
+          {t.home.latestTitle}
+        </h2>
+        <p class="mt-1 text-sm text-[var(--ink-muted)]">
+          {t.home.latestSubtitle}
+        </p>
+      </div>
+
+      <!-- Instant Filter Pills -->
+      <div class="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Filter dispatches">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            role="tab"
+            data-filter-btn={cat}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer',
+              idx === 0
+                ? 'bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)]'
+                : 'border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]',
+            ]}
+          >
+            {t.categories[cat]}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div id="feed-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {(remainingPosts.length ? remainingPosts : posts).map((post, idx) => (
+        <PostCard post={post} lang={lang} index={idx + 1} />
+      ))}
+    </div>
+
+    <div id="feed-empty" class="hidden surface-soft rounded-2xl p-10 text-center text-sm text-[var(--ink-muted)] mt-6">
+      {t.home.emptyFilter}
+    </div>
+  </section>
+
+  <!-- Primary Sources Trust Strip -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+    <div class="surface-card rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
+            {t.article.verifiedBadge}
+          </span>
+          <h2 class="mt-1 text-xl sm:text-2xl font-bold text-[var(--ink)]">
+            {t.home.sourcesTitle}
+          </h2>
+          <p class="mt-1 text-sm text-[var(--ink-muted)] max-w-2xl">
+            {t.home.sourcesSubtitle}
+          </p>
+        </div>
+        <a
+          href={`/${lang}/about/`}
+          class="text-xs font-semibold text-[var(--accent)] hover:underline underline-offset-4 shrink-0"
+        >
+          {t.nav.about} →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        {MONITORED_SOURCES.map((src) => (
+          <a
+            href={src.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-3 rounded-xl border hairline bg-[var(--bg-soft)] hover:border-[var(--accent)] transition-colors flex flex-col gap-1"
+          >
+            <span class="text-xs font-bold text-[var(--ink)] truncate">{src.name}</span>
+            <span class="font-mono-tech text-[10px] text-[var(--ink-muted)] uppercase tracking-wider">{src.type}</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-6 pt-5 border-t hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-sm font-bold text-[var(--ink)]">{t.home.rssTitle}</div>
+          <div class="text-xs text-[var(--ink-muted)]">{t.home.rssDesc}</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          {LANGS.map((l) => (
+            <a
+              href={`/${l}/rss.xml`}
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold border hairline bg-[var(--bg-elevated)] hover:border-[var(--signal-amber)] hover:text-[var(--signal-amber)] transition-colors"
+            >
+              {LANG_META[l].nativeName} RSS
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var btns = document.querySelectorAll('[data-filter-btn]');
+    var cards = document.querySelectorAll('#feed-grid [data-post-card]');
+    var empty = document.getElementById('feed-empty');
+    if (!btns.length || !cards.length) return;
+
+    function setActive(cat) {
+      btns.forEach(function (b) {
+        var isActive = b.getAttribute('data-filter-btn') === cat;
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          b.className = 'px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)]';
+        } else {
+          b.className = 'px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]';
+        }
+      });
+
+      var visible = 0;
+      cards.forEach(function (card) {
+        var show = cat === 'all' || card.getAttribute('data-category') === cat;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      if (empty) empty.classList.toggle('hidden', visible > 0);
+    }
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setActive(btn.getAttribute('data-filter-btn') || 'all');
+      });
+    });
+  })();
+</script>
