@@ -1,0 +1,18 @@
+{
+  "slug": "alphafold-kinome-mapping-cellular-signaling",
+  "date": "2027-01-01T15:45:14.081Z",
+  "shift": "news",
+  "category": "research",
+  "sourceName": "Google DeepMind Blog",
+  "sourceUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
+  "en": {
+    "title": "AlphaFold Kinome: Mapping Cellular Signaling Networks",
+    "excerpt": "Google DeepMind introduces AlphaFold Kinome to predict how kinases regulate proteins, mapping cellular messaging networks across six species.",
+    "url": "https://news.artech-ict.com/en/posts/alphafold-kinome-mapping-cellular-signaling/"
+  },
+  "fa": {
+    "title": "آلفافولد کینوم: نقشه‌برداری از شبکه‌های سیگنال‌دهی سلولی",
+    "excerpt": "گوگل دیپ‌مایند آلفافولد کینوم را برای پیش‌بینی نحوه تنظیم پروتئین‌ها توسط کینازها معرفی می‌کند و شبکه‌های پیام‌رسانی سلولی را در شش گونه نقشه‌برداری می‌کند.",
+    "url": "https://news.artech-ict.com/fa/posts/alphafold-kinome-mapping-cellular-signaling/"
+  }
+}
