@@ -28,33 +28,50 @@ const nextPost = idx > 0 ? allLangPosts[idx - 1] : null;
 const related = allLangPosts.filter((p) => p.data.postSlug !== d.postSlug).slice(0, 3);
 
 const canonicalUrl = `https://news.artech-ict.com/${lang}/posts/${d.postSlug}/`;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'NewsArticle',
-  headline: d.title,
-  description: d.excerpt,
-  datePublished: d.date.toISOString(),
-  dateModified: d.date.toISOString(),
-  inLanguage: lang,
-  image: [`https://news.artech-ict.com${d.cover}`],
-  author: {
-    '@type': 'Person',
-    name: 'Aram Azarm',
-    url: 'https://artech-ict.com',
-    image: 'https://news.artech-ict.com/images/aram-azarm.webp',
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: d.title,
+    description: d.excerpt,
+    datePublished: d.date.toISOString(),
+    dateModified: d.date.toISOString(),
+    inLanguage: lang,
+    keywords: d.tags.join(', '),
+    image: [`https://news.artech-ict.com${d.cover}`],
+    author: {
+      '@type': 'Person',
+      name: 'Aram Azarm',
+      url: 'https://artech-ict.com',
+      image: 'https://news.artech-ict.com/images/aram-azarm.webp',
+      jobTitle: 'Founder & Editor, Artech',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Artech',
+      url: 'https://artech-ict.com',
+    },
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'Artech',
+      url: 'https://artech-ict.com',
+    },
+    contentLocation: {
+      '@type': 'Place',
+      name: 'Erbil, Kurdistan Region, Iraq',
+    },
+    mainEntityOfPage: canonicalUrl,
   },
-  publisher: {
-    '@type': 'Organization',
-    name: 'Artech',
-    url: 'https://artech-ict.com',
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Artech News', item: `https://news.artech-ict.com/${lang}/` },
+      { '@type': 'ListItem', position: 2, name: t.categories[d.category], item: `https://news.artech-ict.com/${lang}/archive/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: canonicalUrl },
+    ],
   },
-  isPartOf: {
-    '@type': 'WebSite',
-    name: 'Artech',
-    url: 'https://artech-ict.com',
-  },
-  mainEntityOfPage: canonicalUrl,
-};
+];
 const pagePath = `/posts/${d.postSlug}/`;
 ---
 
@@ -266,6 +283,29 @@ const pagePath = `/posts/${d.postSlug}/`;
             </ul>
           </section>
         )}
+
+        <!-- Subtle Project Inquiry CTA (Artech · Erbil, Kurdistan & Iraq) -->
+        <section class="mt-10 editorial-card rounded-[26px] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border border-[color:color-mix(in_srgb,var(--accent)_22%,var(--border))]">
+          <div class="space-y-1.5 max-w-xl">
+            <div class="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--accent)]">
+              {t.projectCta.eyebrow}
+            </div>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-[var(--ink)]">
+              {t.projectCta.title}
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
+              {t.projectCta.desc}
+            </p>
+          </div>
+          <a
+            href="https://artech-ict.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold transition-colors shrink-0 text-center"
+          >
+            {t.projectCta.button} ↗
+          </a>
+        </section>
 
         <!-- Share Row -->
         <div class="mt-8 pt-6 border-t hairline flex flex-wrap items-center justify-between gap-3">

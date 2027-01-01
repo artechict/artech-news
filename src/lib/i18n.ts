@@ -161,6 +161,12 @@ export interface Dictionary {
     rssFeeds: string;
     rights: string;
   };
+  projectCta: {
+    eyebrow: string;
+    title: string;
+    desc: string;
+    button: string;
+  };
 }
 
 export const DICT: Record<Lang, Dictionary> = {
@@ -169,7 +175,7 @@ export const DICT: Record<Lang, Dictionary> = {
     partOfBrand: 'Part of Artech',
     visitMainSite: 'Visit Artech',
     siteDescription:
-      'Independent editorial coverage of artificial intelligence, breakthrough research, and practical new software.',
+      'AI, software, and technology news by Aram Azarm & Artech — serving Erbil, Kurdistan Region, and Iraq in four languages.',
     nav: {
       briefing: 'Latest',
       tools: 'Tools',
@@ -275,6 +281,12 @@ export const DICT: Record<Lang, Dictionary> = {
       rssFeeds: 'RSS',
       rights: 'Artech',
     },
+    projectCta: {
+      eyebrow: 'Work with Artech · Erbil, Kurdistan & Iraq',
+      title: 'Building an AI product, website, or automation project?',
+      desc: 'Partner directly with Aram Azarm and Artech for custom software, web platforms, and practical AI solutions tailored to businesses in Erbil, Kurdistan Region, and Iraq.',
+      button: 'Start a project on artech-ict.com',
+    },
   },
 
   fa: {
@@ -282,7 +294,7 @@ export const DICT: Record<Lang, Dictionary> = {
     partOfBrand: 'بخشی از برند Artech',
     visitMainSite: 'وب‌سایت اصلی Artech',
     siteDescription:
-      'پوشش مستقل و گزیده اخبار هوش مصنوعی، پژوهش‌های علمی و ابزارهای کاربردی جدید به چهار زبان.',
+      'اخبار هوش مصنوعی، فناوری و نرم‌افزار توسط Aram Azarm و Artech — اربیل، اقلیم کردستان و عراق به چهار زبان.',
     nav: {
       briefing: 'تازه‌ها',
       tools: 'ابزارها',
@@ -388,6 +400,12 @@ export const DICT: Record<Lang, Dictionary> = {
       rssFeeds: 'RSS',
       rights: 'Artech',
     },
+    projectCta: {
+      eyebrow: 'همکاری با Artech · اربیل، کردستان و عراق',
+      title: 'برای پروژه وب، نرم‌افزار یا اتوماسیون هوش مصنوعی برنامه‌ریزی می‌کنید؟',
+      desc: 'با Aram Azarm و مجموعه Artech برای طراحی وب‌سایت، نرم‌افزار اختصاصی و پیاده‌سازی راهکارهای کاربردی AI در اربیل، اقلیم کردستان و عراق در تماس باشید.',
+      button: 'شروع پروژه در artech-ict.com',
+    },
   },
 
   ar: {
@@ -395,7 +413,7 @@ export const DICT: Record<Lang, Dictionary> = {
     partOfBrand: 'جزء من Artech',
     visitMainSite: 'موقع Artech الرئيسي',
     siteDescription:
-      'تغطية تحريرية مستقلة لأبرز أخبار الذكاء الاصطناعي والأبحاث العلمية والأدوات العملية بأربع لغات.',
+      'أخبار الذكاء الاصطناعي والبرمجيات والتقنية بإشراف Aram Azarm و Artech — أربيل، إقليم كردستان والعراق بأربع لغات.',
     nav: {
       briefing: 'الأحدث',
       tools: 'الأدوات',
@@ -501,6 +519,12 @@ export const DICT: Record<Lang, Dictionary> = {
       rssFeeds: 'RSS',
       rights: 'Artech',
     },
+    projectCta: {
+      eyebrow: 'تعاون مع Artech · أربيل، كردستان والعراق',
+      title: 'هل تخطط لمشروع موقع أو نظام برمجي أو أتمتة بالذكاء الاصطناعي؟',
+      desc: 'تواصل مباشرة مع Aram Azarm عبر Artech لتطوير المواقع والتطبيقات وحلول الذكاء الاصطناعي العملية في أربيل وإقليم كردستان والعراق.',
+      button: 'ابدأ مشروعك عبر artech-ict.com',
+    },
   },
 
   ckb: {
@@ -508,7 +532,7 @@ export const DICT: Record<Lang, Dictionary> = {
     partOfBrand: 'بەشێک لە Artech',
     visitMainSite: 'ماڵپەڕی سەرەکی Artech',
     siteDescription:
-      'ڕووماڵی سەربەخۆ و پوختی هەواڵەکانی ژیری دەستکرد، توێژینەوەی زانستی و ئامرازە بەسوودە نوێیەکان بە چوار زمان.',
+      'هەواڵەکانی ژیری دەستکرد، نەرمەکاڵا و تەکنەلۆجیا لەلایەن Aram Azarm و Artech — هەولێر، هەرێمی کوردستان و عێراق.',
     nav: {
       briefing: 'نوێترین',
       tools: 'ئامرازەکان',
@@ -613,6 +637,12 @@ export const DICT: Record<Lang, Dictionary> = {
       note: 'پەخشی فەرمی Artech (artech-ict.com) بۆ ژیری دەستکرد، توێژینەوە و نەرمەکاڵای نوێ.',
       rssFeeds: 'RSS',
       rights: 'Artech',
+    },
+    projectCta: {
+      eyebrow: 'هاوکاری لەگەڵ Artech · هەولێر، کوردستان و عێراق',
+      title: 'پێویستت بە ماڵپەڕ، نەرمەکاڵا یان پڕۆژەی ژیری دەستکردە؟',
+      desc: 'ڕاستەوخۆ لەگەڵ Aram Azarm و Artech کار بکە بۆ دروستکردنی ماڵپەڕ، سیستەمی تایبەت و چارەسەری AI لە هەولێر، هەرێمی کوردستان و عێراق.',
+      button: 'دەستپێکردنی پڕۆژە لە artech-ict.com',
     },
   },
 };

@@ -63,6 +63,11 @@ const t = DICT[lang];
       });
     }
 
+    function safeUrl(u) {
+      var s = String(u || '');
+      return (s.indexOf('/') === 0 || /^https?:\/\//i.test(s)) ? escapeHtml(s) : '#';
+    }
+
     function ensureIndex() {
       if (cache) return Promise.resolve(cache);
       return fetch(indexUrl)
@@ -88,7 +93,7 @@ const t = DICT[lang];
 
         resultsEl.innerHTML = matches.map(function (it) {
           return (
-            '<a href="' + escapeHtml(it.url) + '" class="block px-3.5 py-3 rounded-xl hover:bg-[var(--bg-soft)] transition-colors">' +
+            '<a href="' + safeUrl(it.url) + '" class="block px-3.5 py-3 rounded-xl hover:bg-[var(--bg-soft)] transition-colors">' +
               '<div class="flex items-center justify-between gap-3 mb-1 text-[11px]">' +
                 '<span class="font-semibold cat-label uppercase">' + escapeHtml(it.categoryLabel || it.category) + '</span>' +
                 '<span class="text-[var(--ink-muted)]">' + escapeHtml(it.dateLabel || '') + '</span>' +

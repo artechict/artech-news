@@ -19,19 +19,55 @@ const topSlugs = new Set([leadPost?.data.postSlug, ...secondaryPosts.map((p) => 
 const toolPreview = posts.filter((p) => p.data.category === 'tool' || Boolean(p.data.toolMeta)).slice(0, 3);
 const categories = ['all', 'model', 'tool', 'research', 'ecosystem'] as const;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: `Artech News — ${t.brandTagline}`,
-  description: t.siteDescription,
-  url: `https://news.artech-ict.com/${lang}/`,
-  inLanguage: lang,
-  publisher: {
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Artech',
+    alternateName: 'Artech News',
     url: ARTECH_URL,
+    founder: {
+      '@type': 'Person',
+      name: 'Aram Azarm',
+      url: ARTECH_URL,
+      image: 'https://news.artech-ict.com/images/aram-azarm.webp',
+      jobTitle: 'Founder & Editor',
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Erbil',
+      addressRegion: 'Kurdistan Region',
+      addressCountry: 'IQ',
+    },
+    areaServed: [
+      { '@type': 'City', name: 'Erbil' },
+      { '@type': 'AdministrativeArea', name: 'Kurdistan Region' },
+      { '@type': 'Country', name: 'Iraq' },
+    ],
   },
-};
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Artech News',
+    url: `https://news.artech-ict.com/${lang}/`,
+    inLanguage: lang,
+    description: t.siteDescription,
+    isPartOf: { '@type': 'WebSite', name: 'Artech', url: ARTECH_URL },
+    publisher: { '@type': 'Organization', name: 'Artech', url: ARTECH_URL },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Artech News — ${t.brandTagline}`,
+    description: t.siteDescription,
+    url: `https://news.artech-ict.com/${lang}/`,
+    inLanguage: lang,
+    contentLocation: {
+      '@type': 'Place',
+      name: 'Erbil, Kurdistan Region, Iraq',
+    },
+  },
+];
 ---
 
 <BaseLayout lang={lang} pagePath="/" jsonLd={jsonLd}>
@@ -70,6 +106,8 @@ const jsonLd = {
           <img
             src={leadPost.data.cover}
             alt={leadPost.data.title}
+            fetchpriority="high"
+            decoding="async"
             class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
           />
         </a>

@@ -12,7 +12,7 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
   publishedTime?: string;
-  jsonLd?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   pagePath?: string;
 }
 
@@ -35,6 +35,8 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://news.artec
 const normalizedPath = pagePath.startsWith('/') ? pagePath : `/${pagePath}`;
 const canonicalUrl = `${siteUrl}/${lang}${normalizedPath === '/' ? '/' : normalizedPath}`;
 const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const altLocales = LANGS.filter((l) => l !== lang).map((l) => LANG_META[l].intlLocale.replace('-', '_'));
 ---
 
 <!doctype html>
@@ -44,6 +46,10 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    <meta name="author" content="Aram Azarm" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="geo.region" content="IQ-AR" />
+    <meta name="geo.placename" content="Erbil, Kurdistan Region, Iraq" />
     <link rel="canonical" href={canonicalUrl} />
 
     {LANGS.map((l) => (
@@ -67,6 +73,9 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content={meta.intlLocale.replace('-', '_')} />
+    {altLocales.map((loc) => (
+      <meta property="og:locale:alternate" content={loc} />
+    ))}
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
@@ -80,9 +89,9 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
       rel="stylesheet"
     />
 
-    {jsonLd && (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    )}
+    {jsonLdList.map((block) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))}
 
     <script is:inline>
       (function () {

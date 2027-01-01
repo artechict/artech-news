@@ -1,0 +1,4 @@
+Contact: https://artech-ict.com
+Expires: 2028-01-01T00:00:00.000Z
+Preferred-Languages: en, fa, ar, ckb
+Canonical: https://news.artech-ict.com/.well-known/security.txt

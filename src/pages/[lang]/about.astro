@@ -9,9 +9,45 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const t = DICT[lang];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: `https://news.artech-ict.com/${lang}/about/`,
+    inLanguage: lang,
+    mainEntity: {
+      '@type': 'Person',
+      name: 'Aram Azarm',
+      jobTitle: 'Founder & Editor, Artech',
+      url: ARTECH_URL,
+      image: 'https://news.artech-ict.com/images/aram-azarm.webp',
+      knowsAbout: ['Artificial Intelligence', 'Web Development', 'Software Engineering', 'Automation'],
+      homeLocation: { '@type': 'Place', name: 'Erbil, Kurdistan Region, Iraq' },
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Artech',
+        url: ARTECH_URL,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Erbil',
+          addressRegion: 'Kurdistan Region',
+          addressCountry: 'IQ',
+        },
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Artech News', item: `https://news.artech-ict.com/${lang}/` },
+      { '@type': 'ListItem', position: 2, name: t.aboutPage.title, item: `https://news.artech-ict.com/${lang}/about/` },
+    ],
+  },
+];
 ---
 
-<BaseLayout lang={lang} title={t.aboutPage.title} description={t.aboutPage.subtitle} pagePath="/about/">
+<BaseLayout lang={lang} title={t.aboutPage.title} description={t.aboutPage.subtitle} pagePath="/about/" jsonLd={jsonLd}>
   <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 space-y-12">
     <header class="space-y-3 pb-8 border-b hairline">
       <a
@@ -85,6 +121,28 @@ const t = DICT[lang];
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="editorial-card rounded-[26px] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div class="space-y-1.5 max-w-xl">
+        <div class="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--accent)]">
+          {t.projectCta.eyebrow}
+        </div>
+        <h2 class="font-display text-xl font-bold text-[var(--ink)]">
+          {t.projectCta.title}
+        </h2>
+        <p class="text-sm text-[var(--ink-muted)] leading-relaxed">
+          {t.projectCta.desc}
+        </p>
+      </div>
+      <a
+        href={ARTECH_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-5 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold transition-colors shrink-0 text-center"
+      >
+        {t.projectCta.button} ↗
+      </a>
     </section>
 
     <section class="pt-8 border-t hairline grid grid-cols-1 sm:grid-cols-2 gap-8">

@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /*/search.json
 
 Sitemap: https://news.artech-ict.com/sitemap-index.xml
+Sitemap: https://news.artech-ict.com/en/news-sitemap.xml
+Sitemap: https://news.artech-ict.com/ckb/news-sitemap.xml
+Sitemap: https://news.artech-ict.com/ar/news-sitemap.xml
+Sitemap: https://news.artech-ict.com/fa/news-sitemap.xml
