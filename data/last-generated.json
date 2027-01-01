@@ -1,18 +1,18 @@
 {
-  "slug": "gemini-decision-2-frontier-decision-model",
-  "date": "2027-01-01T20:45:35.721Z",
-  "shift": "news",
-  "category": "model",
-  "sourceName": "Google DeepMind Blog",
-  "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+  "slug": "oy-ai-konyok-rust-llm-inference-engine-apple-silicon",
+  "date": "2027-01-01T20:46:47.664Z",
+  "shift": "tool",
+  "category": "tool",
+  "sourceName": "GitHub",
+  "sourceUrl": "https://github.com/oy-ai/konyok",
   "en": {
-    "title": "Gemini Decision 2: A Frontier Decision Model",
-    "excerpt": "Google DeepMind has released Gemini Decision 2, offering native multimodality, faster speeds, and a score of 79 on the Artificial Analysis Decision Index.",
-    "url": "https://news.artech-ict.com/en/posts/gemini-decision-2-frontier-decision-model/"
+    "title": "oy-ai/konyok: Fast Local LLM Inference for Apple Silicon",
+    "excerpt": "A high-performance local LLM inference engine written in Rust, purpose-built for Macs with Apple silicon and GGUF models.",
+    "url": "https://news.artech-ict.com/en/posts/oy-ai-konyok-rust-llm-inference-engine-apple-silicon/"
   },
   "fa": {
-    "title": "مدل تصمیم‌گیری Gemini Decision 2: یک مدل تصمیم‌گیری پیشرو",
-    "excerpt": "شرکت Google DeepMind مدل Gemini Decision 2 را منتشر کرده است که قابلیت چندوجهی بومی، سرعت بالاتر و امتیاز ۷۹ را در شاخص تصمیم‌گیری Artificial Analysis ارائه می‌دهد.",
-    "url": "https://news.artech-ict.com/fa/posts/gemini-decision-2-frontier-decision-model/"
+    "title": "oy-ai/konyok: استنتاج محلی سریع مدل‌های زبانی بزرگ برای Apple Silicon",
+    "excerpt": "یک موتور استنتاج محلی با عملکرد بالا برای مدل‌های زبانی بزرگ که با زبان Rust نوشته شده و به‌طور اختصاصی برای مک‌های دارای تراشه Apple silicon و مدل‌های GGUF ساخته شده است.",
+    "url": "https://news.artech-ict.com/fa/posts/oy-ai-konyok-rust-llm-inference-engine-apple-silicon/"
   }
 }

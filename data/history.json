@@ -2,9 +2,18 @@
   "seenUrls": [
     "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
     "https://github.com/PycKamil/skyfall",
-    "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model"
+    "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+    "https://github.com/oy-ai/konyok"
   ],
   "posts": [
+    {
+      "slug": "oy-ai-konyok-rust-llm-inference-engine-apple-silicon",
+      "date": "2027-01-01T20:46:47.664Z",
+      "shift": "tool",
+      "category": "tool",
+      "sourceUrl": "https://github.com/oy-ai/konyok",
+      "title": "oy-ai/konyok: Fast Local LLM Inference for Apple Silicon"
+    },
     {
       "slug": "gemini-decision-2-frontier-decision-model",
       "date": "2027-01-01T20:45:35.721Z",
