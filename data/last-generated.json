@@ -1,18 +1,18 @@
 {
-  "slug": "alphafold-kinome-mapping-cellular-signaling",
-  "date": "2027-01-01T15:45:14.081Z",
-  "shift": "news",
-  "category": "research",
-  "sourceName": "Google DeepMind Blog",
-  "sourceUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
+  "slug": "pyckamil-skyfall-macos-computer-use-agent",
+  "date": "2027-01-01T15:52:52.253Z",
+  "shift": "tool",
+  "category": "tool",
+  "sourceName": "GitHub",
+  "sourceUrl": "https://github.com/PycKamil/skyfall",
   "en": {
-    "title": "AlphaFold Kinome: Mapping Cellular Signaling Networks",
-    "excerpt": "Google DeepMind introduces AlphaFold Kinome to predict how kinases regulate proteins, mapping cellular messaging networks across six species.",
-    "url": "https://news.artech-ict.com/en/posts/alphafold-kinome-mapping-cellular-signaling/"
+    "title": "PycKamil/skyfall: A local-first macOS computer-use agent",
+    "excerpt": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI, designed to understand your screen and propose actions privately.",
+    "url": "https://news.artech-ict.com/en/posts/pyckamil-skyfall-macos-computer-use-agent/"
   },
   "fa": {
-    "title": "آلفافولد کینوم: نقشه‌برداری از شبکه‌های سیگنال‌دهی سلولی",
-    "excerpt": "گوگل دیپ‌مایند آلفافولد کینوم را برای پیش‌بینی نحوه تنظیم پروتئین‌ها توسط کینازها معرفی می‌کند و شبکه‌های پیام‌رسانی سلولی را در شش گونه نقشه‌برداری می‌کند.",
-    "url": "https://news.artech-ict.com/fa/posts/alphafold-kinome-mapping-cellular-signaling/"
+    "title": "PycKamil/skyfall: یک عامل خودکار رایانه محلی برای مک‌اواس",
+    "excerpt": "یک عامل خودکار محلی برای مک‌اواس که با Gemma و Apple Core AI قدرت گرفته است و برای درک صفحه نمایش و پیشنهاد اقدامات به صورت خصوصی طراحی شده است.",
+    "url": "https://news.artech-ict.com/fa/posts/pyckamil-skyfall-macos-computer-use-agent/"
   }
 }

@@ -1,15 +1,24 @@
 {
-    "seenUrls":  [
-                     "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell"
-                 ],
-    "posts":  [
-                  {
-                      "slug":  "alphafold-kinome-mapping-cellular-signaling",
-                      "date":  "2027-01-01T15:45:14.081Z",
-                      "shift":  "news",
-                      "category":  "research",
-                      "sourceUrl":  "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
-                      "title":  "AlphaFold Kinome: Mapping Cellular Signaling Networks"
-                  }
-              ]
+  "seenUrls": [
+    "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
+    "https://github.com/PycKamil/skyfall"
+  ],
+  "posts": [
+    {
+      "slug": "pyckamil-skyfall-macos-computer-use-agent",
+      "date": "2027-01-01T15:52:52.253Z",
+      "shift": "tool",
+      "category": "tool",
+      "sourceUrl": "https://github.com/PycKamil/skyfall",
+      "title": "PycKamil/skyfall: A local-first macOS computer-use agent"
+    },
+    {
+      "slug": "alphafold-kinome-mapping-cellular-signaling",
+      "date": "2027-01-01T15:45:14.081Z",
+      "shift": "news",
+      "category": "research",
+      "sourceUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
+      "title": "AlphaFold Kinome: Mapping Cellular Signaling Networks"
+    }
+  ]
 }
