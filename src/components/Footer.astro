@@ -10,80 +10,33 @@ const t = DICT[lang];
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t hairline mt-20 bg-[color:color-mix(in_srgb,var(--bg-elevated)_70%,transparent)] hide-in-focus">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-      <div class="md:col-span-5 space-y-3">
-        <a href={`/${lang}/`} class="inline-flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-lg bg-[#0B0E14] border border-[var(--border-strong)] flex items-center justify-center">
-            <svg viewBox="0 0 32 32" class="w-4 h-4" fill="none" aria-hidden="true">
-              <path d="M8 23.5L16 7L24 23.5" stroke="#EEF2F6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M11.2 18.5H20.8" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" />
-              <circle cx="24.5" cy="8.5" r="2.4" fill="#F59E0B" />
-            </svg>
-          </span>
-          <span class="font-display font-bold tracking-tight text-base text-[var(--ink)]">
-            ARTECH <span class="text-[var(--accent)]">NEWS</span>
-          </span>
+<footer class="border-t hairline mt-24 hide-in-focus">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="space-y-1.5">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-sm text-[var(--ink)]">Artech News</span>
+        <span class="text-[var(--border-strong)]">·</span>
+        <span class="text-xs text-[var(--ink-muted)]">{t.brandTagline}</span>
+      </div>
+      <p class="text-xs text-[var(--ink-muted)]">{t.footer.note}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--ink-muted)]">
+      <a href={`/${lang}/about/`} class="hover:text-[var(--ink)] transition-colors">{t.nav.about}</a>
+      <a href={`/${lang}/archive/`} class="hover:text-[var(--ink)] transition-colors">{t.nav.archive}</a>
+      {LANGS.map((l) => (
+        <a href={`/${l}/rss.xml`} class="hover:text-[var(--ink)] transition-colors">
+          {LANG_META[l].shortLabel} RSS
         </a>
-        <p class="text-sm text-[var(--ink-muted)] max-w-md leading-relaxed">
-          {t.footer.note}
-        </p>
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <a
-            href={`/${lang}/about/`}
-            class="text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--accent)] underline underline-offset-4"
-          >
-            {t.nav.about}
-          </a>
-          <span class="text-[var(--border-strong)]">·</span>
-          <a
-            href="https://artech-ict.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-xs font-mono-tech text-[var(--ink-muted)] hover:text-[var(--accent)]"
-          >
-            artech-ict.com
-          </a>
-          <button
-            type="button"
-            id="pwa-install-btn"
-            class="hidden ms-2 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent-soft)] cursor-pointer"
-          >
-            {t.actions.installApp}
-          </button>
-        </div>
-      </div>
-
-      <div class="md:col-span-4 space-y-3">
-        <div class="text-xs font-mono-tech uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-          {t.footer.rssFeeds}
-        </div>
-        <div class="flex flex-wrap gap-2">
-          {LANGS.map((l) => (
-            <a
-              href={`/${l}/rss.xml`}
-              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border hairline bg-[var(--bg-elevated)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-            >
-              <svg class="w-3.5 h-3.5 text-[var(--signal-amber)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" />
-                <circle cx="5" cy="19" r="1.5" fill="currentColor" />
-              </svg>
-              <span>{LANG_META[l].nativeName}</span>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div class="md:col-span-3 md:text-end space-y-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border hairline bg-[var(--bg-elevated)] font-mono-tech text-[11px] text-[var(--ink-muted)]" dir="ltr">
-          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
-          <span>news.artech-ict.com</span>
-        </div>
-        <p class="text-xs text-[var(--ink-muted)]">
-          © {year} {t.footer.rights}
-        </p>
-      </div>
+      ))}
+      <button
+        type="button"
+        id="pwa-install-btn"
+        class="hidden text-[var(--accent)] hover:underline cursor-pointer"
+      >
+        {t.actions.installApp}
+      </button>
+      <span class="text-[var(--ink-muted)]">© {year} {t.footer.rights}</span>
     </div>
   </div>
 </footer>

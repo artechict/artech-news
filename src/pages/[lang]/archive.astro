@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { DICT, LANGS, formatDate, getMonthKey, type Lang } from '../../lib/i18n';
-import { getCategoryBadgeClass, getPostsByLang } from '../../lib/posts';
+import { getEditorForCategory, getPostsByLang } from '../../lib/posts';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -22,30 +22,27 @@ const categories = ['all', 'model', 'tool', 'research', 'ecosystem'] as const;
 ---
 
 <BaseLayout lang={lang} title={t.archive.title} description={t.archive.subtitle} pagePath="/archive/">
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
-    <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12">
+    <div class="pb-6 border-b hairline mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div>
-        <span class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
-          {posts.length} {t.archive.totalPosts}
-        </span>
-        <h1 class="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)]">
+        <h1 class="text-3xl font-extrabold tracking-tight text-[var(--ink)]">
           {t.archive.title}
         </h1>
-        <p class="mt-2 text-sm sm:text-base text-[var(--ink-muted)] max-w-2xl">
+        <p class="mt-2 text-sm text-[var(--ink-muted)]">
           {t.archive.subtitle}
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-1.5">
+      <div class="flex flex-wrap gap-4">
         {categories.map((cat, idx) => (
           <button
             type="button"
             data-archive-filter={cat}
             class:list={[
-              'px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer',
+              'pb-1.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer',
               idx === 0
-                ? 'bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)]'
-                : 'border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)]',
+                ? 'border-[var(--ink)] text-[var(--ink)]'
+                : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]',
             ]}
           >
             {t.categories[cat]}
@@ -54,42 +51,45 @@ const categories = ['all', 'model', 'tool', 'research', 'ecosystem'] as const;
       </div>
     </div>
 
-    <div class="space-y-10">
+    <div class="space-y-12">
       {[...groups.entries()].map(([monthLabel, monthPosts]) => (
         <div data-archive-group>
-          <h2 class="font-display text-lg font-bold text-[var(--ink)] mb-4 pb-2 border-b hairline">
+          <h2 class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)] mb-4">
             {monthLabel}
           </h2>
-          <ol class="relative border-s hairline ms-2 ps-6 space-y-4">
-            {monthPosts.map((p) => (
-              <li data-archive-item data-category={p.data.category} class="relative">
-                <span class="absolute -start-[29px] top-4 w-2.5 h-2.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg)]"></span>
+          <div class="divide-y divide-[var(--border)] border-t border-b hairline">
+            {monthPosts.map((p) => {
+              const ed = getEditorForCategory(p.data.category);
+              return (
                 <a
+                  data-archive-item
+                  data-category={p.data.category}
                   href={`/${lang}/posts/${p.data.postSlug}/`}
-                  class="block surface-card rounded-2xl p-4 sm:p-5 hover:border-[var(--accent)] transition-colors"
+                  class="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 group"
                 >
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <div class="flex items-center gap-2">
-                      <span class={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${getCategoryBadgeClass(p.data.category)}`}>
-                        {t.categories[p.data.category]}
-                      </span>
-                      <span class="font-mono-tech text-[11px] text-[var(--ink-muted)]">{p.data.sourceName}</span>
+                  <div class="min-w-0">
+                    <span class="text-[11px] font-semibold uppercase tracking-wide cat-label">
+                      {t.categories[p.data.category]}
+                    </span>
+                    <h3 class="mt-1 text-base font-bold text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                      {p.data.title}
+                    </h3>
+                    <div class="mt-1 text-xs text-[var(--ink-muted)]">
+                      {ed.name[lang]} · {p.data.readingTime} {t.article.minRead}
                     </div>
-                    <time class="font-mono-tech text-[11px] text-[var(--ink-muted)]" datetime={p.data.date.toISOString()}>
-                      {formatDate(p.data.date, lang)}
-                    </time>
                   </div>
-                  <h3 class="text-base sm:text-lg font-bold text-[var(--ink)]">{p.data.title}</h3>
-                  <p class="mt-1 text-xs sm:text-sm text-[var(--ink-muted)] line-clamp-2">{p.data.excerpt}</p>
+                  <time class="text-xs text-[var(--ink-muted)] shrink-0" datetime={p.data.date.toISOString()}>
+                    {formatDate(p.data.date, lang)}
+                  </time>
                 </a>
-              </li>
-            ))}
-          </ol>
+              );
+            })}
+          </div>
         </div>
       ))}
     </div>
 
-    <div id="archive-empty" class="hidden surface-soft rounded-2xl p-10 text-center text-sm text-[var(--ink-muted)] mt-6">
+    <div id="archive-empty" class="hidden py-16 text-center text-sm text-[var(--ink-muted)]">
       {t.archive.noResults}
     </div>
   </section>
@@ -107,8 +107,8 @@ const categories = ['all', 'model', 'tool', 'research', 'ecosystem'] as const;
         btns.forEach(function (b) {
           var active = b === btn;
           b.className = active
-            ? 'px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)]'
-            : 'px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)]';
+            ? 'pb-1.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer border-[var(--ink)] text-[var(--ink)]'
+            : 'pb-1.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]';
         });
         var totalVisible = 0;
         groups.forEach(function (g) {

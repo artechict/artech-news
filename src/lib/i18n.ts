@@ -75,7 +75,7 @@ export interface Dictionary {
     copyLink: string;
     copied: string;
     share: string;
-    openSource: string;
+    openLink: string;
     tryDemo: string;
     viewRepo: string;
     readerMode: string;
@@ -83,17 +83,6 @@ export interface Dictionary {
     clearAll: string;
     installApp: string;
     backHome: string;
-  };
-  status: {
-    liveSignal: string;
-    updatedLabel: string;
-    cadence: string;
-    sourcesMonitored: string;
-    dispatchesCount: string;
-  };
-  shifts: {
-    news: string;
-    tool: string;
   };
   categories: {
     all: string;
@@ -115,22 +104,16 @@ export interface Dictionary {
     advanced: string;
   };
   home: {
-    leadBadge: string;
-    toolSpotlightBadge: string;
+    featuredLabel: string;
+    latestSidebarTitle: string;
     latestTitle: string;
-    latestSubtitle: string;
     emptyFilter: string;
-    sourcesTitle: string;
-    sourcesSubtitle: string;
-    rssTitle: string;
-    rssDesc: string;
   };
   article: {
     tldr: string;
     whyItMatters: string;
     toc: string;
-    primarySources: string;
-    verifiedBadge: string;
+    references: string;
     toolCardTitle: string;
     pricingLabel: string;
     difficultyLabel: string;
@@ -140,7 +123,7 @@ export interface Dictionary {
     prevPost: string;
     nextPost: string;
     switchLang: string;
-    sourceLabel: string;
+    byLabel: string;
   };
   archive: {
     title: string;
@@ -159,78 +142,65 @@ export interface Dictionary {
     emptyTitle: string;
     emptyDesc: string;
     exploreBtn: string;
-    localNotice: string;
   };
   aboutPage: {
     title: string;
     subtitle: string;
-    philosophyTitle: string;
-    philosophyBody: string;
-    pipelineTitle: string;
-    pipelineSteps: { title: string; desc: string }[];
-    sourcesTitle: string;
-    feedsTitle: string;
+    missionTitle: string;
+    missionBody: string;
+    teamTitle: string;
+    teamSubtitle: string;
+    editionsTitle: string;
+    contactTitle: string;
+    contactBody: string;
   };
   footer: {
     note: string;
     rssFeeds: string;
     rights: string;
   };
-  langDetectTitle: string;
-  langDetectSubtitle: string;
 }
 
 export const DICT: Record<Lang, Dictionary> = {
   en: {
-    brandTagline: 'AI Signal Lab',
+    brandTagline: 'AI & Technology',
     siteDescription:
-      'Two verified AI dispatches every day — major breakthroughs and practical new tools — distilled with primary sources.',
+      'Independent editorial coverage of artificial intelligence, breakthrough research, and practical new software.',
     nav: {
-      briefing: 'Briefing',
+      briefing: 'Latest',
       tools: 'Tools',
       archive: 'Archive',
       saved: 'Saved',
-      about: 'Methodology',
+      about: 'About',
     },
     actions: {
       search: 'Search',
-      searchPlaceholder: 'Search models, tools, papers, tags...',
-      searchEmpty: 'No matching dispatches found.',
-      searchHint: 'Press Esc to close',
-      themeDark: 'Dark mode',
-      themeLight: 'Light mode',
+      searchPlaceholder: 'Search stories, tools, topics...',
+      searchEmpty: 'No matching articles found.',
+      searchHint: 'Esc to close',
+      themeDark: 'Dark theme',
+      themeLight: 'Light theme',
       bookmark: 'Save',
       bookmarked: 'Saved',
-      readMore: 'Read briefing',
+      readMore: 'Read article',
       copyLink: 'Copy link',
-      copied: 'Copied!',
+      copied: 'Copied',
       share: 'Share',
-      openSource: 'Primary source',
-      tryDemo: 'Open official site',
-      viewRepo: 'GitHub repo',
+      openLink: 'Visit link',
+      tryDemo: 'Official website',
+      viewRepo: 'View on GitHub',
       readerMode: 'Focus',
       exitReaderMode: 'Exit focus',
       clearAll: 'Clear all',
       installApp: 'Install app',
-      backHome: 'Back to briefing',
-    },
-    status: {
-      liveSignal: 'Signal active',
-      updatedLabel: 'Latest',
-      cadence: '2 dispatches / day',
-      sourcesMonitored: '10 primary feeds',
-      dispatchesCount: 'dispatches',
-    },
-    shifts: {
-      news: 'Morning Shift · News',
-      tool: 'Evening Shift · Tool',
+      backHome: 'All stories',
     },
     categories: {
-      all: 'All Signals',
+      all: 'All',
       model: 'Models',
-      tool: 'Tools & Apps',
+      tool: 'Tools',
       research: 'Research',
-      ecosystem: 'Ecosystem',
+      ecosystem: 'Industry',
     },
     pricing: {
       all: 'All',
@@ -245,139 +215,103 @@ export const DICT: Record<Lang, Dictionary> = {
       advanced: 'Advanced',
     },
     home: {
-      leadBadge: 'Lead Signal · Today',
-      toolSpotlightBadge: 'Practical Tool Spotlight',
-      latestTitle: 'Recent Dispatches',
-      latestSubtitle: 'Curated, source-grounded AI coverage — zero filler, zero rewritten hype.',
-      emptyFilter: 'No dispatches match this filter yet.',
-      sourcesTitle: 'Primary Signal Network',
-      sourcesSubtitle: 'Every dispatch traces back to an official blog, repository, paper, or primary announcement.',
-      rssTitle: 'Subscribe via RSS',
-      rssDesc: 'Dedicated feeds for English, Persian, Arabic, and Sorani Kurdish.',
+      featuredLabel: 'Featured',
+      latestSidebarTitle: 'Editors’ Picks',
+      latestTitle: 'Latest Stories',
+      emptyFilter: 'No stories in this section yet.',
     },
     article: {
-      tldr: '30-Second TL;DR',
+      tldr: 'Key Takeaways',
       whyItMatters: 'Why It Matters',
-      toc: 'On This Page',
-      primarySources: 'Verified Primary Sources',
-      verifiedBadge: 'Source-checked',
-      toolCardTitle: 'Quick Launch · Tool Card',
-      pricingLabel: 'License / Price',
-      difficultyLabel: 'Setup Level',
+      toc: 'In This Article',
+      references: 'References',
+      toolCardTitle: 'At a Glance',
+      pricingLabel: 'License',
+      difficultyLabel: 'Level',
       bestForLabel: 'Best For',
       minRead: 'min read',
-      relatedTitle: 'Related Signals',
-      prevPost: 'Previous dispatch',
-      nextPost: 'Next dispatch',
-      switchLang: 'Read in another language',
-      sourceLabel: 'Source',
+      relatedTitle: 'More from Artech News',
+      prevPost: 'Previous',
+      nextPost: 'Next',
+      switchLang: 'Read in',
+      byLabel: 'By',
     },
     archive: {
-      title: 'Signal Archive',
-      subtitle: 'Chronological timeline of every Artech News briefing, model launch, paper, and tool.',
-      totalPosts: 'total dispatches',
-      noResults: 'No dispatches found for the selected category.',
+      title: 'Archive',
+      subtitle: 'Browse every story, research note, and tool review published on Artech News.',
+      totalPosts: 'articles',
+      noResults: 'No articles found in this category.',
     },
     toolsPage: {
-      title: 'Tools & Apps Directory',
-      subtitle: 'Practical AI apps, open-source repositories, and workflows tested for real daily utility.',
-      empty: 'No tools match this pricing filter yet.',
+      title: 'Tools & Software',
+      subtitle: 'Selected AI applications, libraries, and open-source projects worth exploring.',
+      empty: 'No tools match this filter yet.',
     },
     savedPage: {
-      title: 'My Reading List',
-      subtitle: 'Dispatches you bookmarked for later reference.',
-      emptyTitle: 'Nothing saved yet',
-      emptyDesc: 'Click the bookmark icon on any briefing or tool card to keep it right here.',
-      exploreBtn: 'Explore briefings',
-      localNotice: 'Stored privately in your browser — no account or database required.',
+      title: 'Saved Articles',
+      subtitle: 'Stories you bookmarked to read or revisit anytime.',
+      emptyTitle: 'Your reading list is empty',
+      emptyDesc: 'Tap the bookmark icon on any article to keep it here for later.',
+      exploreBtn: 'Browse latest stories',
     },
     aboutPage: {
-      title: 'Editorial Methodology',
-      subtitle: 'How Artech News filters signal from noise twice every day without a server.',
-      philosophyTitle: 'Built to be read daily',
-      philosophyBody:
-        'Most automated AI blogs simply rewrite trending headlines. Artech News runs a strict two-shift daily editorial pipeline powered by GitHub Actions and Cloudflare Pages: one morning briefing focused on major shifts or research, and one evening spotlight on a practical tool, app, or open-source repository worth trying.',
-      pipelineTitle: 'Four-stage automated pipeline',
-      pipelineSteps: [
-        {
-          title: '01 · Primary Source Collection',
-          desc: 'Monitors official AI lab blogs, Hugging Face Daily Papers, arXiv, Hacker News, and trending GitHub repositories.',
-        },
-        {
-          title: '02 · Deduplication & Scoring',
-          desc: 'Checks history to prevent repeat coverage, then ranks candidates by credibility, novelty, and hands-on utility.',
-        },
-        {
-          title: '03 · Grounded Verification',
-          desc: 'Writes an English master briefing strictly from fetched primary content and validates every external URL programmatically.',
-        },
-        {
-          title: '04 · Four-Language Localization',
-          desc: 'Adapts the verified briefing into Persian, Arabic, and Sorani Kurdish, commits directly to GitHub, and publishes on Cloudflare Pages.',
-        },
-      ],
-      sourcesTitle: 'Monitored Primary Sources',
-      feedsTitle: 'Language RSS Feeds',
+      title: 'About Artech News',
+      subtitle: 'Clear, independent coverage of artificial intelligence and emerging software — published in four languages.',
+      missionTitle: 'What we cover',
+      missionBody:
+        'Artech News focuses on developments that genuinely matter to builders, researchers, and curious readers. We cut through noise to bring thoughtful briefings on model releases, scientific papers, industry shifts, and practical tools across English, Persian, Arabic, and Sorani Kurdish.',
+      teamTitle: 'Editorial Desk',
+      teamSubtitle: 'The editors covering each beat at Artech News.',
+      editionsTitle: 'Editions & RSS',
+      contactTitle: 'Part of Artech',
+      contactBody: 'Artech News is an independent editorial publication under artech-ict.com.',
     },
     footer: {
-      note: 'Zero-server automated AI intelligence hub powered by GitHub Actions & Cloudflare Pages.',
-      rssFeeds: 'RSS Feeds',
-      rights: 'Artech News · Part of artech-ict.com',
+      note: 'Independent coverage of AI, research, and emerging software.',
+      rssFeeds: 'RSS',
+      rights: 'Artech News',
     },
-    langDetectTitle: 'Artech News',
-    langDetectSubtitle: 'Detecting your language and opening your AI briefing...',
   },
 
   fa: {
-    brandTagline: 'آزمایشگاه سیگنال هوش مصنوعی',
+    brandTagline: 'هوش مصنوعی و فناوری',
     siteDescription:
-      'هر روز دو گزارش مستند هوش مصنوعی — یک تحول مهم و یک ابزار کاربردی جدید — با لینک مستقیم به منابع اصلی.',
+      'پوشش مستقل و گزیده اخبار هوش مصنوعی، پژوهش‌های علمی و ابزارهای کاربردی جدید به چهار زبان.',
     nav: {
-      briefing: 'گزارش روز',
+      briefing: 'تازه‌ها',
       tools: 'ابزارها',
       archive: 'آرشیو',
-      saved: 'ذخیره‌شده‌ها',
-      about: 'روش کار',
+      saved: 'ذخیره‌ها',
+      about: 'درباره ما',
     },
     actions: {
       search: 'جست‌وجو',
-      searchPlaceholder: 'جست‌وجوی مدل‌ها، ابزارها، مقالات و برچسب‌ها...',
-      searchEmpty: 'موردی با این عبارت پیدا نشد.',
-      searchHint: 'برای بستن Esc را بزنید',
-      themeDark: 'حالت شب',
-      themeLight: 'حالت روز',
+      searchPlaceholder: 'جست‌وجوی مقالات، ابزارها و موضوعات...',
+      searchEmpty: 'مقاله‌ای با این عبارت پیدا نشد.',
+      searchHint: 'برای بستن Esc',
+      themeDark: 'تم شب',
+      themeLight: 'تم روز',
       bookmark: 'ذخیره',
       bookmarked: 'ذخیره شد',
-      readMore: 'مطالعه کامل',
+      readMore: 'مطالعه مقاله',
       copyLink: 'کپی لینک',
-      copied: 'کپی شد!',
+      copied: 'کپی شد',
       share: 'اشتراک‌گذاری',
-      openSource: 'منبع اصلی',
-      tryDemo: 'باز کردن سایت رسمی',
-      viewRepo: 'ریپوی GitHub',
+      openLink: 'مشاهده لینک',
+      tryDemo: 'وب‌سایت رسمی',
+      viewRepo: 'صفحه GitHub',
       readerMode: 'تمرکز',
-      exitReaderMode: 'خروج از تمرکز',
+      exitReaderMode: 'خروج',
       clearAll: 'پاک‌کردن همه',
       installApp: 'نصب اپ',
-      backHome: 'بازگشت به گزارش روز',
-    },
-    status: {
-      liveSignal: 'سیگنال فعال',
-      updatedLabel: 'آخرین آپدیت',
-      cadence: '۲ پست در روز',
-      sourcesMonitored: '۱۰ منبع معتبر',
-      dispatchesCount: 'گزارش',
-    },
-    shifts: {
-      news: 'نوبت صبح · خبر مهم',
-      tool: 'نوبت عصر · ابزار کاربردی',
+      backHome: 'همه مطالب',
     },
     categories: {
-      all: 'همه سیگنال‌ها',
+      all: 'همه',
       model: 'مدل‌ها',
-      tool: 'ابزارها و اپ‌ها',
+      tool: 'ابزارها',
       research: 'پژوهش',
-      ecosystem: 'اکوسیستم',
+      ecosystem: 'صنعت',
     },
     pricing: {
       all: 'همه',
@@ -392,139 +326,103 @@ export const DICT: Record<Lang, Dictionary> = {
       advanced: 'پیشرفته',
     },
     home: {
-      leadBadge: 'سیگنال اصلی امروز',
-      toolSpotlightBadge: 'ابزار کاربردی منتخب',
-      latestTitle: 'آخرین گزارش‌ها',
-      latestSubtitle: 'پوشش گزیده و مستند هوش مصنوعی — بدون حاشیه‌گویی و بازنویسی خبرهای زرد.',
-      emptyFilter: 'هنوز گزارشی در این دسته‌بندی ثبت نشده است.',
-      sourcesTitle: 'شبکه منابع اصلی',
-      sourcesSubtitle: 'هر گزارش مستقیماً به وبلاگ رسمی، ریپوی GitHub، مقاله پژوهشی یا بیانیه اصلی متصل است.',
-      rssTitle: 'اشتراک از طریق RSS',
-      rssDesc: 'فید اختصاصی برای فارسی، انگلیسی، عربی و کوردی سورانی.',
+      featuredLabel: 'برگزیده',
+      latestSidebarTitle: 'انتخاب تحریریه',
+      latestTitle: 'آخرین مطالب',
+      emptyFilter: 'هنوز مطلبی در این بخش منتشر نشده است.',
     },
     article: {
-      tldr: 'خلاصه ۳۰ ثانیه‌ای',
-      whyItMatters: 'چرا این موضوع مهم است؟',
-      toc: 'فهرست مطالب',
-      primarySources: 'منابع اصلی و معتبر',
-      verifiedBadge: 'بررسی‌شده با منبع',
-      toolCardTitle: 'کارت اجرای سریع ابزار',
-      pricingLabel: 'مجوز / قیمت',
-      difficultyLabel: 'سطح راه‌اندازی',
+      tldr: 'نکات کلیدی',
+      whyItMatters: 'چرا مهم است؟',
+      toc: 'در این مقاله',
+      references: 'منابع و ارجاعات',
+      toolCardTitle: 'در یک نگاه',
+      pricingLabel: 'مجوز',
+      difficultyLabel: 'سطح',
       bestForLabel: 'مناسب برای',
       minRead: 'دقیقه مطالعه',
-      relatedTitle: 'سیگنال‌های مرتبط',
-      prevPost: 'گزارش قبلی',
-      nextPost: 'گزارش بعدی',
-      switchLang: 'مطالعه به زبان دیگر',
-      sourceLabel: 'منبع',
+      relatedTitle: 'مطالب دیگر Artech News',
+      prevPost: 'قبلی',
+      nextPost: 'بعدی',
+      switchLang: 'مطالعه به زبان',
+      byLabel: 'نویسنده:',
     },
     archive: {
-      title: 'آرشیو سیگنال‌ها',
-      subtitle: 'خط زمانی همه گزارش‌ها، مدل‌های جدید، مقالات و ابزارهای معرفی‌شده در Artech News.',
-      totalPosts: 'گزارش کل',
-      noResults: 'گزارشی در این دسته‌بندی پیدا نشد.',
+      title: 'آرشیو',
+      subtitle: 'مرور همه گزارش‌ها، یادداشت‌های پژوهشی و معرفی ابزارهای منتشرشده در Artech News.',
+      totalPosts: 'مطلب',
+      noResults: 'مطلبی در این دسته پیدا نشد.',
     },
     toolsPage: {
-      title: 'دایرکتوری ابزارها و اپ‌ها',
-      subtitle: 'اپلیکیشن‌ها، پروژه‌های متن‌باز و ورک‌فلوهای هوش مصنوعی که واقعاً ارزش امتحان کردن دارند.',
-      empty: 'هنوز ابزاری با این مدل قیمت‌گذاری ثبت نشده است.',
+      title: 'ابزارها و نرم‌افزارها',
+      subtitle: 'گزیده‌ای از اپلیکیشن‌ها، کتابخانه‌ها و پروژه‌های متن‌باز کاربردی در دنیای هوش مصنوعی.',
+      empty: 'هنوز ابزاری در این فیلتر ثبت نشده است.',
     },
     savedPage: {
-      title: 'فهرست مطالعه من',
-      subtitle: 'گزارش‌ها و ابزارهایی که برای مراجعه بعدی ذخیره کرده‌اید.',
-      emptyTitle: 'هنوز چیزی ذخیره نکرده‌اید',
-      emptyDesc: 'روی آیکون ذخیره در هر کارت یا مقاله کلیک کنید تا همیشه اینجا در دسترس باشد.',
-      exploreBtn: 'مشاهده گزارش‌ها',
-      localNotice: 'به‌صورت خصوصی در مرورگر شما ذخیره می‌شود — بدون نیاز به حساب کاربری یا دیتابیس.',
+      title: 'مطالب ذخیره‌شده',
+      subtitle: 'مقاله‌ها و ابزارهایی که برای مطالعه بعدی نشانه‌گذاری کرده‌اید.',
+      emptyTitle: 'فهرست مطالعه شما خالی است',
+      emptyDesc: 'روی آیکون ذخیره در هر مقاله کلیک کنید تا همیشه اینجا در دسترس باشد.',
+      exploreBtn: 'مشاهده تازه‌ها',
     },
     aboutPage: {
-      title: 'روش کار و شفافیت تحریریه',
-      subtitle: 'چطور Artech News بدون سرور و دو بار در روز، سیگنال واقعی را از هیاهو جدا می‌کند.',
-      philosophyTitle: 'ساخته‌شده برای مطالعه هرروزه',
-      philosophyBody:
-        'اکثر سایت‌های خودکار فقط تیترهای ترند را بازنویسی می‌کنند. Artech News با کمک GitHub Actions و Cloudflare Pages در دو نوبت روزانه کار می‌کند: نوبت صبح برای مهم‌ترین تحول یا پژوهش هوش مصنوعی، و نوبت عصر برای معرفی یک ابزار یا پروژه متن‌باز کاربردی.',
-      pipelineTitle: 'پایپ‌لاین چهارمرحله‌ای خودکار',
-      pipelineSteps: [
-        {
-          title: '۰۱ · جمع‌آوری از منابع اولیه',
-          desc: 'پایش وبلاگ‌های رسمی شرکت‌های AI، مقالات روزانه Hugging Face، arXiv، Hacker News و ریپوهای ترند GitHub.',
-        },
-        {
-          title: '۰۲ · حذف تکرار و امتیازدهی',
-          desc: 'بررسی تاریخچه برای جلوگیری از خبر تکراری و امتیازدهی بر اساس اعتبار منبع، تازگی و کاربرد عملی.',
-        },
-        {
-          title: '۰۳ · نگارش مستند و راستی‌آزمایی',
-          desc: 'تولید نسخه مرجع انگلیسی فقط بر اساس متن واقعی منابع و اعتبارسنجی خودکار همه لینک‌های خروجی.',
-        },
-        {
-          title: '۰۴ · بومی‌سازی چهارزبانه و انتشار',
-          desc: 'ترجمه و بومی‌سازی دقیق به فارسی، عربی و کوردی سورانی، ثبت در گیتهاب و انتشار آنی روی Cloudflare Pages.',
-        },
-      ],
-      sourcesTitle: 'منابع اصلی تحت پایش',
-      feedsTitle: 'فیدهای RSS به تفکیک زبان',
+      title: 'درباره Artech News',
+      subtitle: 'پوشش روشن، دقیق و مستقل هوش مصنوعی و نرم‌افزارهای نوظهور — به چهار زبان.',
+      missionTitle: 'چه چیزهایی را پوشش می‌دهیم؟',
+      missionBody:
+        'Artech News بر تحولاتی تمرکز دارد که واقعاً برای برنامه‌نویسان، پژوهشگران و خوانندگان علاقه‌مند به فناوری اهمیت دارند. ما به‌دور از هیاهو، گزارش‌های گزیده‌ای از مدل‌های جدید، مقالات علمی، تغییرات صنعت و ابزارهای کاربردی را به فارسی، انگلیسی، عربی و کوردی سورانی منتشر می‌کنیم.',
+      teamTitle: 'تحریریه',
+      teamSubtitle: 'اعضای تیم تحریریه و دبیران بخش‌های مختلف Artech News.',
+      editionsTitle: 'نسخه‌ها و RSS',
+      contactTitle: 'بخشی از Artech',
+      contactBody: 'Artech News رسانه مستقل زیرمجموعه artech-ict.com است.',
     },
     footer: {
-      note: 'مرجع هوشمند و بدون سرور هوش مصنوعی — مبتنی بر GitHub Actions و Cloudflare Pages.',
-      rssFeeds: 'فیدهای RSS',
-      rights: 'Artech News · زیرمجموعه artech-ict.com',
+      note: 'پوشش مستقل هوش مصنوعی، پژوهش و نرم‌افزارهای نوظهور.',
+      rssFeeds: 'RSS',
+      rights: 'Artech News',
     },
-    langDetectTitle: 'Artech News',
-    langDetectSubtitle: 'در حال تشخیص زبان مرورگر و باز کردن گزارش روز شما...',
   },
 
   ar: {
-    brandTagline: 'مختبر إشارات الذكاء الاصطناعي',
+    brandTagline: 'الذكاء الاصطناعي والتقنية',
     siteDescription:
-      'تقريران موثّقان يومياً في الذكاء الاصطناعي — أهم التحولات التقنية وأحدث الأدوات العملية — مع روابط مباشرة للمصادر الأصلية.',
+      'تغطية تحريرية مستقلة لأبرز أخبار الذكاء الاصطناعي والأبحاث العلمية والأدوات العملية بأربع لغات.',
     nav: {
-      briefing: 'النشرة',
+      briefing: 'الأحدث',
       tools: 'الأدوات',
       archive: 'الأرشيف',
       saved: 'المحفوظات',
-      about: 'المنهجية',
+      about: 'من نحن',
     },
     actions: {
       search: 'بحث',
-      searchPlaceholder: 'ابحث عن النماذج والأدوات والأبحاث والوسوم...',
+      searchPlaceholder: 'ابحث في المقالات والأدوات والمواضيع...',
       searchEmpty: 'لم يتم العثور على نتائج مطابقة.',
       searchHint: 'اضغط Esc للإغلاق',
       themeDark: 'الوضع الليلي',
       themeLight: 'الوضع النهاري',
       bookmark: 'حفظ',
       bookmarked: 'محفوظ',
-      readMore: 'قراءة التقرير',
+      readMore: 'قراءة المقال',
       copyLink: 'نسخ الرابط',
-      copied: 'تم النسخ!',
+      copied: 'تم النسخ',
       share: 'مشاركة',
-      openSource: 'المصدر الأصلي',
-      tryDemo: 'زيارة الموقع الرسمي',
-      viewRepo: 'مستودع GitHub',
+      openLink: 'فتح الرابط',
+      tryDemo: 'الموقع الرسمي',
+      viewRepo: 'صفحة GitHub',
       readerMode: 'تركيز',
-      exitReaderMode: 'إنهاء التركيز',
+      exitReaderMode: 'خروج',
       clearAll: 'مسح الكل',
       installApp: 'تثبيت التطبيق',
-      backHome: 'العودة إلى النشرة',
-    },
-    status: {
-      liveSignal: 'الإشارة نشطة',
-      updatedLabel: 'آخر تحديث',
-      cadence: 'منشوران يومياً',
-      sourcesMonitored: '10 مصادر موثوقة',
-      dispatchesCount: 'تقرير',
-    },
-    shifts: {
-      news: 'نشرة الصباح · خبر رئيسي',
-      tool: 'نشرة المساء · أداة عملية',
+      backHome: 'كل المقالات',
     },
     categories: {
-      all: 'كل الإشارات',
-      model: 'نماذج',
-      tool: 'أدوات وتطبيقات',
-      research: 'أبحاث',
-      ecosystem: 'المنظومة',
+      all: 'الكل',
+      model: 'النماذج',
+      tool: 'الأدوات',
+      research: 'الأبحاث',
+      ecosystem: 'الصناعة',
     },
     pricing: {
       all: 'الكل',
@@ -539,139 +437,103 @@ export const DICT: Record<Lang, Dictionary> = {
       advanced: 'متقدم',
     },
     home: {
-      leadBadge: 'الإشارة الرئيسية اليوم',
-      toolSpotlightBadge: 'أداة اليوم المختارة',
-      latestTitle: 'أحدث التقارير',
-      latestSubtitle: 'تغطية منتقاة وموثّقة بالذكاء الاصطناعي — دون حشو أو إعادة صياغة سطحية.',
-      emptyFilter: 'لا توجد تقارير في هذا التصنيف بعد.',
-      sourcesTitle: 'شبكة المصادر الأصلية',
-      sourcesSubtitle: 'كل تقرير يعود مباشرة إلى مدونة رسمية أو مستودع GitHub أو ورقة بحثية معتمدة.',
-      rssTitle: 'الاشتراك عبر RSS',
-      rssDesc: 'خلاصات مخصصة للعربية والإنجليزية والفارسية والكردية السورانية.',
+      featuredLabel: 'مختار',
+      latestSidebarTitle: 'اختيارات التحرير',
+      latestTitle: 'أحدث المقالات',
+      emptyFilter: 'لا توجد مقالات في هذا القسم حالياً.',
     },
     article: {
-      tldr: 'ملخص في 30 ثانية',
+      tldr: 'أبرز النقاط',
       whyItMatters: 'لماذا هذا مهم؟',
-      toc: 'محتويات المقال',
-      primarySources: 'المصادر الأصلية الموثّقة',
-      verifiedBadge: 'موثّق بالمصدر',
-      toolCardTitle: 'بطاقة التشغيل السريع',
-      pricingLabel: 'الترخيص / السعر',
-      difficultyLabel: 'مستوى الإعداد',
+      toc: 'في هذا المقال',
+      references: 'المراجع',
+      toolCardTitle: 'لمحة سريعة',
+      pricingLabel: 'الترخيص',
+      difficultyLabel: 'المستوى',
       bestForLabel: 'الأفضل لـ',
       minRead: 'دقيقة قراءة',
-      relatedTitle: 'إشارات ذات صلة',
-      prevPost: 'التقرير السابق',
-      nextPost: 'التقرير التالي',
-      switchLang: 'اقرأ بلغة أخرى',
-      sourceLabel: 'المصدر',
+      relatedTitle: 'المزيد من Artech News',
+      prevPost: 'السابق',
+      nextPost: 'التالي',
+      switchLang: 'اقرأ باللغة',
+      byLabel: 'بقلم',
     },
     archive: {
-      title: 'أرشيف الإشارات',
-      subtitle: 'خط زمني لجميع نشرات Artech News والنماذج والأبحاث والأدوات.',
-      totalPosts: 'إجمالي التقارير',
-      noResults: 'لا توجد تقارير ضمن هذا التصنيف.',
+      title: 'الأرشيف',
+      subtitle: 'تصفح جميع المقالات والتقارير البحثية ومراجعات الأدوات في Artech News.',
+      totalPosts: 'مقال',
+      noResults: 'لا توجد مقالات في هذا القسم.',
     },
     toolsPage: {
-      title: 'دليل الأدوات والتطبيقات',
-      subtitle: 'تطبيقات ومستودعات مفتوحة المصدر ومسارات عمل عملية تستحق التجربة.',
+      title: 'الأدوات والبرمجيات',
+      subtitle: 'مجموعة مختارة من تطبيقات الذكاء الاصطناعي والمشاريع مفتوحة المصدر الجديرة بالتجربة.',
       empty: 'لا توجد أدوات تطابق هذا الفلتر حالياً.',
     },
     savedPage: {
-      title: 'قائمة القراءة الخاصة بي',
-      subtitle: 'التقارير والأدوات التي قمت بحفظها للرجوع إليها لاحقاً.',
-      emptyTitle: 'لا توجد محفوظات بعد',
-      emptyDesc: 'اضغط على أيقونة الحفظ في أي بطاقة أو مقال لإضافته هنا.',
-      exploreBtn: 'تصفح النشرات',
-      localNotice: 'محفوظة محلياً داخل متصفحك — دون حساب أو قاعدة بيانات.',
+      title: 'المقالات المحفوظة',
+      subtitle: 'المقالات والأدوات التي حفظتها للرجوع إليها لاحقاً.',
+      emptyTitle: 'قائمة القراءة فارغة',
+      emptyDesc: 'اضغط على أيقونة الحفظ في أي مقال لإضافته هنا.',
+      exploreBtn: 'تصفح الأحدث',
     },
     aboutPage: {
-      title: 'منهجية التحرير',
-      subtitle: 'كيف يفصل Artech News الإشارات المهمة عن الضجيج مرتين يومياً دون خادم.',
-      philosophyTitle: 'مصمم ليكون مرجعك اليومي',
-      philosophyBody:
-        'تكتفي معظم المواقع المؤتمتة بإعادة صياغة العناوين. يعمل Artech News عبر GitHub Actions و Cloudflare Pages في فترتين يومياً: نشرة صباحية لأبرز التطورات أو الأبحاث، ونشرة مسائية لأداة عملية أو مشروع مفتوح المصدر.',
-      pipelineTitle: 'خط معالجة مؤتمت من 4 مراحل',
-      pipelineSteps: [
-        {
-          title: '01 · الجمع من المصادر الأولية',
-          desc: 'مراقبة مدونات مختبرات الذكاء الاصطناعي الرسمية، Hugging Face Daily Papers، arXiv، Hacker News، ومستودعات GitHub الرائجة.',
-        },
-        {
-          title: '02 · إزالة التكرار والتقييم',
-          desc: 'مقارنة السجل لمنع التكرار وترتيب المرشحين حسب الموثوقية والحداثة والفائدة العملية.',
-        },
-        {
-          title: '03 · التحقق والكتابة الموثقة',
-          desc: 'إعداد النسخة المرجعية بالإنجليزية من النص الأصلي فقط والتحقق البرمجي من صحة كل رابط.',
-        },
-        {
-          title: '04 · الترجمة والنشر بأربع لغات',
-          desc: 'توطين التقرير بدقة إلى العربية والفارسية والكردية السورانية والنشر الفوري على Cloudflare Pages.',
-        },
-      ],
-      sourcesTitle: 'المصادر الأساسية المراقَبة',
-      feedsTitle: 'خلاصات RSS حسب اللغة',
+      title: 'حول Artech News',
+      subtitle: 'تغطية واضحة ومستقلة للذكاء الاصطناعي والبرمجيات الناشئة بأربع لغات.',
+      missionTitle: 'ما الذي نغطيه',
+      missionBody:
+        'يركّز Artech News على التطورات التي تهمّ المطورين والباحثين والقراء المهتمين بالتقنية. نبتعد عن الضجيج لنقدم تقارير رصينة حول النماذج الجديدة والأبحاث العلمية وتحولات الصناعة والأدوات العملية بالعربية والإنجليزية والفارسية والكردية السورانية.',
+      teamTitle: 'هيئة التحرير',
+      teamSubtitle: 'المحررون المسؤولون عن أقسام Artech News.',
+      editionsTitle: 'النسخ و RSS',
+      contactTitle: 'جزء من Artech',
+      contactBody: 'Artech News منصة تحريرية مستقلة تابعة لـ artech-ict.com.',
     },
     footer: {
-      note: 'مركز معلومات ذكاء اصطناعي مؤتمت بلا خادم — يعمل عبر GitHub Actions و Cloudflare Pages.',
-      rssFeeds: 'خلاصات RSS',
-      rights: 'Artech News · تابع لـ artech-ict.com',
+      note: 'تغطية مستقلة للذكاء الاصطناعي والأبحاث والبرمجيات.',
+      rssFeeds: 'RSS',
+      rights: 'Artech News',
     },
-    langDetectTitle: 'Artech News',
-    langDetectSubtitle: 'جاري التعرف على لغة المتصفح وفتح النشرة المناسبة...',
   },
 
   ckb: {
-    brandTagline: 'تاقیگەی سیگناڵی ژیری دەستکرد',
+    brandTagline: 'ژیری دەستکرد و تەکنەلۆجیا',
     siteDescription:
-      'هەموو ڕۆژێک دوو ڕاپۆرتی پشتڕاستکراوی ژیری دەستکرد — گۆڕانکارییە گرنگەکان و ئامرازە بەسوودە نوێیەکان — بە بەستەری ڕاستەوخۆ بۆ سەرچاوەی سەرەکی.',
+      'ڕووماڵی سەربەخۆ و پوختی هەواڵەکانی ژیری دەستکرد، توێژینەوەی زانستی و ئامرازە بەسوودە نوێیەکان بە چوار زمان.',
     nav: {
-      briefing: 'ڕاپۆرتی ڕۆژ',
+      briefing: 'نوێترین',
       tools: 'ئامرازەکان',
       archive: 'ئەرشیف',
-      saved: 'پاشەکەوتکراوەکان',
-      about: 'شێوازی کار',
+      saved: 'پاشەکەوتکراو',
+      about: 'دەربارە',
     },
     actions: {
       search: 'گەڕان',
-      searchPlaceholder: 'گەڕان بەدوای مۆدێل، ئامراز، توێژینەوە و تاگەکان...',
-      searchEmpty: 'هیچ ئەنجامێک نەدۆزرایەوە.',
-      searchHint: 'بۆ داخستن Esc دابگرە',
+      searchPlaceholder: 'گەڕان لە بابەت و ئامرازەکاندا...',
+      searchEmpty: 'هیچ بابەتێک نەدۆزرایەوە.',
+      searchHint: 'بۆ داخستن Esc',
       themeDark: 'دۆخی شەو',
       themeLight: 'دۆخی ڕۆژ',
       bookmark: 'پاشەکەوت',
       bookmarked: 'پاشەکەوت کرا',
-      readMore: 'خوێندنەوەی تەواو',
+      readMore: 'خوێندنەوە',
       copyLink: 'کۆپیکردنی بەستەر',
-      copied: 'کۆپی کرا!',
+      copied: 'کۆپی کرا',
       share: 'هاوبەشکردن',
-      openSource: 'سەرچاوەی سەرەکی',
-      tryDemo: 'کردنەوەی ماڵپەڕی فەرمی',
-      viewRepo: 'ڕیپۆی GitHub',
+      openLink: 'کردنەوەی بەستەر',
+      tryDemo: 'ماڵپەڕی فەرمی',
+      viewRepo: 'پەڕەی GitHub',
       readerMode: 'تەرکیز',
-      exitReaderMode: 'دەرچوون لە تەرکیز',
+      exitReaderMode: 'دەرچوون',
       clearAll: 'سڕینەوەی هەموو',
       installApp: 'دامەزراندنی ئەپ',
-      backHome: 'گەڕانەوە بۆ ڕاپۆرتی ڕۆژ',
-    },
-    status: {
-      liveSignal: 'سیگناڵ چالاکە',
-      updatedLabel: 'دواین نوێکردنەوە',
-      cadence: '٢ بابەت لە ڕۆژێکدا',
-      sourcesMonitored: '١٠ سەرچاوەی باوەڕپێکراو',
-      dispatchesCount: 'ڕاپۆرت',
-    },
-    shifts: {
-      news: 'نۆرەی بەیانی · هەواڵی گرنگ',
-      tool: 'نۆرەی ئێوارە · ئامرازی بەسوود',
+      backHome: 'هەموو بابەتەکان',
     },
     categories: {
-      all: 'هەموو سیگناڵەکان',
+      all: 'هەموو',
       model: 'مۆدێلەکان',
-      tool: 'ئامراز و ئەپ',
+      tool: 'ئامرازەکان',
       research: 'توێژینەوە',
-      ecosystem: 'ئیکۆسیستەم',
+      ecosystem: 'پیشەسازی',
     },
     pricing: {
       all: 'هەموو',
@@ -686,87 +548,62 @@ export const DICT: Record<Lang, Dictionary> = {
       advanced: 'پێشکەوتوو',
     },
     home: {
-      leadBadge: 'سیگناڵی سەرەکی ئەمڕۆ',
-      toolSpotlightBadge: 'ئامرازی هەڵبژێردراوی ڕۆژ',
-      latestTitle: 'دواین ڕاپۆرتەکان',
-      latestSubtitle: 'پوختە و ڕووماڵی باوەڕپێکراوی ژیری دەستکرد — بەبێ دووبارەکردنەوەی هەواڵی ڕووکەش.',
-      emptyFilter: 'هێشتا هیچ ڕاپۆرتێک لەم بەشەدا نییە.',
-      sourcesTitle: 'تۆڕی سەرچاوە سەرەکییەکان',
-      sourcesSubtitle: 'هەموو ڕاپۆرتێک ڕاستەوخۆ دەگەڕێتەوە بۆ بلۆگی فەرمی، ڕیپۆی GitHub، یان توێژینەوەی سەرەکی.',
-      rssTitle: 'بەشداربوون لە ڕێگەی RSS',
-      rssDesc: 'فیدی تایبەت بۆ کوردی سۆرانی، فارسی، عەرەبی و ئینگلیزی.',
+      featuredLabel: 'هەڵبژێردراو',
+      latestSidebarTitle: 'هەڵبژاردەی سەرنووسەر',
+      latestTitle: 'دواین بابەتەکان',
+      emptyFilter: 'هێشتا هیچ بابەتێک لەم بەشەدا نییە.',
     },
     article: {
-      tldr: 'پوختە لە ٣٠ چرکەدا',
-      whyItMatters: 'بۆچی ئەمە گرنگە؟',
-      toc: 'ناوەڕۆکی بابەت',
-      primarySources: 'سەرچاوە سەرەکی و پشتڕاستکراوەکان',
-      verifiedBadge: 'بە سەرچاوە پشتڕاستکراوە',
-      toolCardTitle: 'کارتی خێرای ئامراز',
-      pricingLabel: 'مۆڵەت / نرخ',
-      difficultyLabel: 'ئاستی دامەزراندن',
+      tldr: 'خاڵە سەرەکییەکان',
+      whyItMatters: 'بۆچی گرنگە؟',
+      toc: 'لەم بابەتەدا',
+      references: 'سەرچاوەکان',
+      toolCardTitle: 'لە نیگایەکدا',
+      pricingLabel: 'مۆڵەت',
+      difficultyLabel: 'ئاست',
       bestForLabel: 'باشترینە بۆ',
       minRead: 'خولەک خوێندنەوە',
-      relatedTitle: 'سیگناڵە پەیوەندیدارەکان',
-      prevPost: 'ڕاپۆرتی پێشوو',
-      nextPost: 'ڕاپۆرتی دواتر',
-      switchLang: 'خوێندنەوە بە زمانێکی تر',
-      sourceLabel: 'سەرچاوە',
+      relatedTitle: 'بابەتی تر لە Artech News',
+      prevPost: 'پێشوو',
+      nextPost: 'دواتر',
+      switchLang: 'خوێندنەوە بە',
+      byLabel: 'نووسین:',
     },
     archive: {
-      title: 'ئەرشیفی سیگناڵەکان',
-      subtitle: 'ڕیزبەندی کاتی هەموو ڕاپۆرت، مۆدێل، توێژینەوە و ئامرازەکانی Artech News.',
-      totalPosts: 'کۆی ڕاپۆرتەکان',
-      noResults: 'هیچ ڕاپۆرتێک لەم پۆلەدا نەدۆزرایەوە.',
+      title: 'ئەرشیف',
+      subtitle: 'بینینی هەموو ڕاپۆرت، توێژینەوە و ناساندنی ئامرازەکانی Artech News.',
+      totalPosts: 'بابەت',
+      noResults: 'هیچ بابەتێک لەم بەشەدا نەدۆزرایەوە.',
     },
     toolsPage: {
-      title: 'پێڕستی ئامراز و ئەپەکان',
-      subtitle: 'ئەپ، پڕۆژەی سەرچاوەکراوە و شێوازە کردارییەکانی ژیری دەستکرد کە شایەنی تاقیکردنەوەن.',
+      title: 'ئامراز و نەرمەکاڵاکان',
+      subtitle: 'هەڵبژاردەیەک لە ئەپ، کتێبخانە و پڕۆژە سەرچاوەکراوە بەسوودەکانی ژیری دەستکرد.',
       empty: 'هیچ ئامرازێک لەم فلتەرەدا نەدۆزرایەوە.',
     },
     savedPage: {
-      title: 'لیستی خوێندنەوەی من',
-      subtitle: 'ئەو ڕاپۆرت و ئامرازانەی بۆ دواتر پاشەکەوتت کردوون.',
-      emptyTitle: 'هێشتا هیچ پاشەکەوت نەکراوە',
-      emptyDesc: 'لەسەر ئایکۆنی پاشەکەوت لە هەر کارتێک یان بابەتێک کلیک بکە تا لێرە بمێنێتەوە.',
-      exploreBtn: 'بینینی ڕاپۆرتەکان',
-      localNotice: 'بە تایبەتی لە ناو وێبگەڕەکەتدا پاشەکەوت دەکرێت — بەبێ هەژمار یان بنکەدراوە.',
+      title: 'بابەتە پاشەکەوتکراوەکان',
+      subtitle: 'ئەو بابەت و ئامرازانەی بۆ خوێندنەوەی دواتر هەڵتگرتوون.',
+      emptyTitle: 'لیستی خوێندنەوەت بەتاڵە',
+      emptyDesc: 'لەسەر ئایکۆنی پاشەکەوت لە هەر بابەتێک کلیک بکە تا لێرە بمێنێتەوە.',
+      exploreBtn: 'بینینی نوێترینەکان',
     },
     aboutPage: {
-      title: 'شێوازی کار و ڕوونی سەرنووسەری',
-      subtitle: 'چۆن Artech News بەبێ سێرڤەر ڕۆژی دوو جار سیگناڵی ڕاستەقینە جیا دەکاتەوە.',
-      philosophyTitle: 'دروستکراوە بۆ خوێندنەوەی ڕۆژانە',
-      philosophyBody:
-        'زۆربەی ماڵپەڕە ئۆتۆماتیکییەکان تەنها ناونیشانەکان دووبارە دەنووسنەوە. Artech News بە یارمەتی GitHub Actions و Cloudflare Pages لە دوو نۆرەی ڕۆژانەدا کار دەکات: نۆرەی بەیانی بۆ گۆڕانکاری یان توێژینەوەی گرنگ، و نۆرەی ئێوارە بۆ ئامرازێکی کرداری یان پڕۆژەی سەرچاوەکراوە.',
-      pipelineTitle: 'پڕۆسەی ئۆتۆماتیکی چوار قۆناغی',
-      pipelineSteps: [
-        {
-          title: '٠١ · کۆکردنەوە لە سەرچاوە سەرەکییەکان',
-          desc: 'چاودێریکردنی بلۆگە فەرمییەکانی AI، Hugging Face Daily Papers، arXiv، Hacker News و ڕیپۆ ترێندەکانی GitHub.',
-        },
-        {
-          title: '٠٢ · لابردنی دووبارەبوونەوە و هەڵسەنگاندن',
-          desc: 'پشکنینی مێژوو بۆ ڕێگری لە دووبارەبوونەوە و خاڵدان بەپێی متمانە، نوێبوون و سوودی کرداری.',
-        },
-        {
-          title: '٠٣ · نووسینی پشتڕاستکراو',
-          desc: 'نووسینی وەشانی سەرەکی ئینگلیزی تەنها لە دەقی سەرچاوە ڕاستەقینەکان و پشکنینی ئۆتۆماتیکی هەموو بەستەرەکان.',
-        },
-        {
-          title: '٠٤ · وەرگێڕان و بڵاوکردنەوە بە چوار زمان',
-          desc: 'وەرگێڕان و گونجاندن بۆ کوردی سۆرانی، فارسی و عەرەبی و بڵاوکردنەوەی خێرا لەسەر Cloudflare Pages.',
-        },
-      ],
-      sourcesTitle: 'سەرچاوە سەرەکییە چاودێریکراوەکان',
-      feedsTitle: 'فیدەکانی RSS بەپێی زمان',
+      title: 'دەربارەی Artech News',
+      subtitle: 'ڕووماڵی ڕوون، ورد و سەربەخۆی ژیری دەستکرد و نەرمەکاڵا نوێیەکان بە چوار زمان.',
+      missionTitle: 'چی دەخەینە ڕوو؟',
+      missionBody:
+        'Artech News تیشک دەخاتە سەر ئەو پێشکەوتنانەی کە بەڕاستی گرنگن بۆ گەشەپێدەر، توێژەر و خوێنەرانی تەکنەلۆجیا. دوور لە هەڵڵا، ڕاپۆرتی پوخت لەسەر مۆدێلە نوێیەکان، توێژینەوەی زانستی و ئامرازە کردارییەکان بە کوردی سۆرانی، فارسی، عەرەبی و ئینگلیزی بڵاو دەکەینەوە.',
+      teamTitle: 'دەستەی نووسەران',
+      teamSubtitle: 'سەرنووسەرانی بەشە جیاوازەکانی Artech News.',
+      editionsTitle: 'وەشانەکان و RSS',
+      contactTitle: 'بەشێک لە Artech',
+      contactBody: 'Artech News بڵاوکراوەیەکی سەربەخۆی سەر بە artech-ict.comە.',
     },
     footer: {
-      note: 'ناوەندی ئۆتۆماتیکی و بێسێرڤەری ژیری دەستکرد — بە GitHub Actions و Cloudflare Pages.',
-      rssFeeds: 'فیدەکانی RSS',
-      rights: 'Artech News · بەشێک لە artech-ict.com',
+      note: 'ڕووماڵی سەربەخۆی ژیری دەستکرد، توێژینەوە و نەرمەکاڵای نوێ.',
+      rssFeeds: 'RSS',
+      rights: 'Artech News',
     },
-    langDetectTitle: 'Artech News',
-    langDetectSubtitle: 'دیاریکردنی زمانی وێبگەڕ و کردنەوەی ڕاپۆرتی ڕۆژ...',
   },
 };
 
@@ -783,17 +620,6 @@ export function formatDate(date: Date, lang: Lang): string {
     }).format(date);
   } catch {
     return date.toISOString().slice(0, 10);
-  }
-}
-
-export function formatShortDate(date: Date, lang: Lang): string {
-  try {
-    return new Intl.DateTimeFormat(LANG_META[lang].intlLocale, {
-      month: 'short',
-      day: 'numeric',
-    }).format(date);
-  } catch {
-    return date.toISOString().slice(5, 10);
   }
 }
 

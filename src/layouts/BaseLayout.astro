@@ -13,7 +13,6 @@ interface Props {
   type?: 'website' | 'article';
   publishedTime?: string;
   jsonLd?: Record<string, unknown>;
-  /** Path suffix after `/{lang}` so language switcher keeps users on the same page */
   pagePath?: string;
 }
 
@@ -59,9 +58,8 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#0A0D12" />
+    <meta name="theme-color" content="#0C0E11" />
 
-    <!-- Open Graph / Twitter -->
     <meta property="og:site_name" content="Artech News" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={pageTitle} />
@@ -75,11 +73,10 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Fonts: crisp Latin + full Persian/Arabic/Sorani Kurdish glyph coverage -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -87,7 +84,6 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
       <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
 
-    <!-- Zero-FOUC theme init -->
     <script is:inline>
       (function () {
         try {
@@ -96,7 +92,7 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
           var useDark = saved ? saved === 'dark' : prefersDark !== false;
           document.documentElement.classList.toggle('dark', useDark);
           var metaTheme = document.querySelector('meta[name="theme-color"]');
-          if (metaTheme) metaTheme.setAttribute('content', useDark ? '#0A0D12' : '#F5F2EB');
+          if (metaTheme) metaTheme.setAttribute('content', useDark ? '#0C0E11' : '#FAF9F6');
         } catch (e) {}
       })();
     </script>
@@ -109,7 +105,6 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
     <Footer lang={lang} />
     <SearchModal lang={lang} />
 
-    <!-- Shared bookmark & theme & language utilities -->
     <script is:inline>
       (function () {
         var STORAGE_KEY = 'artech-bookmarks-v1';
@@ -196,7 +191,6 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
         document.addEventListener('DOMContentLoaded', syncBookmarkButtons);
         syncBookmarkButtons();
 
-        // Remember user manual language choice
         document.addEventListener('click', function (ev) {
           var langLink = ev.target && ev.target.closest ? ev.target.closest('[data-set-lang]') : null;
           if (!langLink) return;

@@ -16,30 +16,27 @@ const pricings = ['all', 'open-source', 'free', 'freemium', 'paid'] as const;
 ---
 
 <BaseLayout lang={lang} title={t.toolsPage.title} description={t.toolsPage.subtitle} pagePath="/tools/">
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b hairline mb-10">
       <div>
-        <span class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--signal-amber)]">
-          {t.shifts.tool}
-        </span>
-        <h1 class="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)]">
+        <h1 class="text-3xl font-extrabold tracking-tight text-[var(--ink)]">
           {t.toolsPage.title}
         </h1>
-        <p class="mt-2 text-sm sm:text-base text-[var(--ink-muted)] max-w-2xl">
+        <p class="mt-2 text-sm text-[var(--ink-muted)] max-w-xl">
           {t.toolsPage.subtitle}
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-1.5">
+      <div class="flex flex-wrap gap-4">
         {pricings.map((pr, idx) => (
           <button
             type="button"
             data-price-filter={pr}
             class:list={[
-              'px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer',
+              'pb-1.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer',
               idx === 0
-                ? 'bg-[var(--signal-amber)] text-[#140d02] border-[var(--signal-amber)]'
-                : 'border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]',
+                ? 'border-[var(--ink)] text-[var(--ink)]'
+                : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]',
             ]}
           >
             {t.pricing[pr]}
@@ -48,13 +45,13 @@ const pricings = ['all', 'open-source', 'free', 'freemium', 'paid'] as const;
       </div>
     </div>
 
-    <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {toolPosts.map((post, idx) => (
-        <PostCard post={post} lang={lang} index={idx + 1} />
+    <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+      {toolPosts.map((post) => (
+        <PostCard post={post} lang={lang} />
       ))}
     </div>
 
-    <div id="tools-empty" class:list={['surface-soft rounded-2xl p-10 text-center text-sm text-[var(--ink-muted)] mt-6', toolPosts.length > 0 && 'hidden']}>
+    <div id="tools-empty" class:list={['py-16 text-center text-sm text-[var(--ink-muted)]', toolPosts.length > 0 && 'hidden']}>
       {t.toolsPage.empty}
     </div>
   </section>
@@ -73,8 +70,8 @@ const pricings = ['all', 'open-source', 'free', 'freemium', 'paid'] as const;
         btns.forEach(function (b) {
           var active = b === btn;
           b.className = active
-            ? 'px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-[var(--signal-amber)] text-[#140d02] border-[var(--signal-amber)]'
-            : 'px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]';
+            ? 'pb-1.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer border-[var(--ink)] text-[var(--ink)]'
+            : 'pb-1.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]';
         });
         var visible = 0;
         cards.forEach(function (c) {

@@ -10,10 +10,10 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://news.artec
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Artech News — AI Signal Lab</title>
+    <title>Artech News — AI & Technology</title>
     <meta
       name="description"
-      content="Artech News: Daily source-grounded AI briefings and practical tools in English, Persian, Arabic, and Sorani Kurdish."
+      content="Independent coverage of artificial intelligence, breakthrough research, and emerging software."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -23,7 +23,6 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://news.artec
     ))}
     <link rel="alternate" hreflang="x-default" href={`${siteUrl}/en/`} />
 
-    <!-- Auto-detect user's browser/OS language (respecting manual saved override) -->
     <script is:inline>
       (function () {
         var SUPPORTED = ['en', 'fa', 'ar', 'ckb'];
@@ -46,9 +45,7 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://news.artec
         var target = null;
         try {
           var saved = localStorage.getItem('artech-lang');
-          if (saved && SUPPORTED.indexOf(saved) !== -1) {
-            target = saved;
-          }
+          if (saved && SUPPORTED.indexOf(saved) !== -1) target = saved;
         } catch (e) {}
 
         if (!target) {
@@ -57,10 +54,7 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://news.artec
             : [navigator.language || navigator.userLanguage || 'en'];
           for (var i = 0; i < langs.length; i++) {
             var matched = mapLang(langs[i]);
-            if (matched) {
-              target = matched;
-              break;
-            }
+            if (matched) { target = matched; break; }
           }
         }
 
@@ -73,45 +67,29 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://news.artec
     </noscript>
   </head>
   <body class="min-h-screen flex items-center justify-center p-6">
-    <main class="max-w-xl w-full surface-card rounded-3xl p-8 sm:p-10 text-center space-y-6">
-      <div class="mx-auto w-14 h-14 rounded-2xl bg-[#0B0E14] border border-[var(--border-strong)] flex items-center justify-center">
-        <svg viewBox="0 0 32 32" class="w-8 h-8" fill="none" aria-hidden="true">
-          <path d="M8 23.5L16 7L24 23.5" stroke="#EEF2F6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M11.2 18.5H20.8" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" />
-          <circle cx="24.5" cy="8.5" r="2.4" fill="#F59E0B" />
-        </svg>
+    <main class="max-w-md w-full editorial-card rounded-2xl p-8 text-center space-y-6">
+      <div class="space-y-1.5">
+        <h1 class="font-display text-2xl font-bold tracking-tight">Artech News</h1>
+        <p class="text-sm text-[var(--ink-muted)]">Select your edition</p>
       </div>
-
-      <div class="space-y-2">
-        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">
-          ARTECH <span class="text-[var(--accent)]">NEWS</span>
-        </h1>
-        <p class="text-sm text-[var(--ink-muted)]">
-          Detecting your browser language · Choose your edition below
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3 pt-2">
+      <div class="grid grid-cols-2 gap-2.5">
         {LANGS.map((l) => (
           <a
             href={`/${l}/`}
             data-pick={l}
             dir={LANG_META[l].dir}
-            class="px-4 py-3 rounded-xl border hairline bg-[var(--bg-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] font-semibold text-sm transition-colors"
+            class="px-4 py-2.5 rounded-xl border hairline hover:border-[var(--border-strong)] font-medium text-sm transition-colors"
           >
             {LANG_META[l].nativeName}
           </a>
         ))}
       </div>
     </main>
-
     <script is:inline>
       document.addEventListener('click', function (ev) {
         var el = ev.target && ev.target.closest ? ev.target.closest('[data-pick]') : null;
         if (!el) return;
-        try {
-          localStorage.setItem('artech-lang', el.getAttribute('data-pick'));
-        } catch (e) {}
+        try { localStorage.setItem('artech-lang', el.getAttribute('data-pick')); } catch (e) {}
       });
     </script>
   </body>
