@@ -6,9 +6,18 @@
     "https://github.com/oy-ai/konyok",
     "https://huggingface.co/blog/tokenizers-v1-release",
     "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents"
+    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+    "https://huggingface.co/blog/qwen4-harness-adapters"
   ],
   "posts": [
+    {
+      "slug": "huggingface-qwen4-harness-adapter-lora",
+      "date": "2027-01-02T12:34:06.883Z",
+      "shift": "tool",
+      "category": "tool",
+      "sourceUrl": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "title": "Hugging Face Releases Qwen4 Harness Adapter for Agentic Coding"
+    },
     {
       "slug": "bringing-real-time-security-oversight-to-ai-agents",
       "date": "2027-01-01T20:53:12.585Z",

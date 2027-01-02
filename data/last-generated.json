@@ -1,18 +1,18 @@
 {
-  "slug": "bringing-real-time-security-oversight-to-ai-agents",
-  "date": "2027-01-01T20:53:12.585Z",
-  "shift": "news",
-  "category": "ecosystem",
-  "sourceName": "Google DeepMind Blog",
-  "sourceUrl": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+  "slug": "huggingface-qwen4-harness-adapter-lora",
+  "date": "2027-01-02T12:34:06.883Z",
+  "shift": "tool",
+  "category": "tool",
+  "sourceName": "Hugging Face Blog",
+  "sourceUrl": "https://huggingface.co/blog/qwen4-harness-adapters",
   "en": {
-    "title": "Google DeepMind Details Real-Time Security Oversight for AI Agents",
-    "excerpt": "Google DeepMind shares an early assessment of its built-in security oversight agent designed to protect autonomous workflows.",
-    "url": "https://news.artech-ict.com/en/posts/bringing-real-time-security-oversight-to-ai-agents/"
+    "title": "Hugging Face Releases Qwen4 Harness Adapter for Agentic Coding",
+    "excerpt": "Hugging Face introduces a LoRA harness adapter for Qwen4-35B-A3B, optimizing agentic coding efficiency across all reasoning levels in the Pi agent harness.",
+    "url": "https://news.artech-ict.com/en/posts/huggingface-qwen4-harness-adapter-lora/"
   },
   "fa": {
-    "title": "گوگل دیپ‌مایند جزئیات نظارت امنیتی بلادرنگ برای ایجنت‌های هوش مصنوعی را منتشر کرد",
-    "excerpt": "گوگل دیپ‌مایند ارزیابی اولیه‌ای از ایجنت نظارت امنیتی توکار خود را که برای محافظت از جریان‌های کاری مستقل طراحی شده است، به اشتراک گذاشت.",
-    "url": "https://news.artech-ict.com/fa/posts/bringing-real-time-security-oversight-to-ai-agents/"
+    "title": "هگینگ فیس آداپتور هارنس Qwen4 را برای کدنویسی عاملی منتشر کرد",
+    "excerpt": "هگینگ فیس یک آداپتور هارنس LoRA برای Qwen4-35B-A3B معرفی کرد که کارایی کدنویسی عاملی را در تمامی سطوح استدلال در هارنس عامل Pi بهینه‌سازی می‌کند.",
+    "url": "https://news.artech-ict.com/fa/posts/huggingface-qwen4-harness-adapter-lora/"
   }
 }
